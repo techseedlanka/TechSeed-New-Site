@@ -57,7 +57,7 @@ You will represent our custom software engineering services and ready-made busin
 
 ## How to Apply
 
-Please email **careers@techseed.lk** with the subject line **Business Development Executive** and include:
+Please email **hr@techseed.lk** with the subject line **Business Development Executive** and include:
 
 1. Your updated CV.
 2. Your expected monthly basic salary.
