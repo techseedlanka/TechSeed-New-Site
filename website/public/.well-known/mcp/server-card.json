@@ -1,0 +1,17 @@
+{
+  "name": "techseed-lanka",
+  "version": "1.0.0",
+  "description": "TechSeed Lanka — custom software engineering and connected business software products (PayMaster, WorkForce, SupplyMaster, PointGuard, DineStream, TechSeed POS) for Sri Lankan SMEs and enterprises.",
+  "website": "https://techseed.lk",
+  "endpoint": "https://techseed.lk/api/mcp",
+  "documentation": "https://techseed.lk/llms.txt",
+  "capabilities": {
+    "tools": true,
+    "resources": true,
+    "prompts": false
+  },
+  "contact": {
+    "email": "hello@techseed.lk",
+    "url": "https://techseed.lk/contact"
+  }
+}

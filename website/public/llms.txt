@@ -1,0 +1,33 @@
+# TechSeed Lanka
+
+> Sri Lankan custom software engineering and digital transformation agency (founded 2015) offering bespoke enterprise platforms alongside a connected suite of ready-made business software products for SMEs and enterprises.
+
+## Core Agency Services
+- [Custom Software & Digital Transformation](https://techseed.lk/solutions/custom-software): Bespoke web, desktop, and cloud platforms, legacy workflow modernization, and API integrations.
+- [Web Development](https://techseed.lk/solutions/web-development): High-speed, SEO/AEO-ready business websites engineered to convert leads.
+
+## Ready-Made Business Software Suite
+- [PayMaster (Payroll & HR)](https://techseed.lk/solutions/payroll-hr): Enterprise payroll and shift workforce platform scaling from 50 to 5,000+ employees with EPF/ETF/APIT compliance, loan management, 3-stage salary hold, and NIC-validated exit blacklisting.
+- [WorkForce (Field Ops App)](https://techseed.lk/solutions/workforce): Mobile-ready PWA companion app for PayMaster covering shift attendance, live cadre guardrails, Hik-Connect biometrics, GPS site visits, Wialon fleet tracking, and Ceypetco fuel costing.
+- [SupplyMaster (Procurement & Inventory)](https://techseed.lk/solutions/supplymaster): PayMaster ecosystem app featuring 3-level PO approvals, SSCL/VAT purchasing, GRN/SRN gatekeeping, uniform loans (outbox payroll deductions), barrack/site issuance, and month-end period locks.
+- [PointGuard (Guard Patrol App)](https://techseed.lk/solutions/pointguard): Standalone GPS & QR checkpoint patrolling and monitoring platform with checklists, proactive missed-punch alerts, escalations, and a live Client Portal.
+- [DineStream (Restaurant POS)](https://techseed.lk/solutions/restaurant-pos): Commercial restaurant POS with 6 independent pricing channels (Dine-In, Takeaway, Delivery, BYOB, PickMe, Uber Eats), locked KOT/BOT printing, Bain-Marie portion control, and 4-tab Dual-COGS P&L.
+- [TechSeed POS (Retail & Grocery POS)](https://techseed.lk/solutions/retail-pos): Fast retail POS tuned for 4 GB RAM Windows PCs with 50,000+ SKU sub-100ms billing, English & 203-DPI Sinhala thermal receipts, pack auto-break WAC, mobile billing, web back-office, cloud multi-branch sync, and pharmacy FEFO mode.
+
+## Proof, Guides & Company
+- [All Solutions](https://techseed.lk/solutions)
+- [Industries We Serve](https://techseed.lk/industries)
+- [Case Studies](https://techseed.lk/case-studies)
+- [Security Workforce & Payroll Case Study](https://techseed.lk/case-studies/security-workforce-payroll-transformation): 1,500+ guards across 500+ client sites — payroll cut from 7–10 days to 1–2 days.
+- [Blog](https://techseed.lk/blog)
+- [About TechSeed](https://techseed.lk/about)
+- [Careers](https://techseed.lk/careers)
+- [Privacy Policy](https://techseed.lk/privacy-policy)
+- [Terms of Service](https://techseed.lk/terms-of-service)
+
+## Contact
+- Website: https://techseed.lk/contact
+- Email: hello@techseed.lk
+- Phone / WhatsApp: +94 77 240 51 77 (https://wa.me/94772405177)
+- Address: 109B, Hanwella Road, Pallegama, Pepiliyawela, Western Province, Sri Lanka. 11741
+- Sitemap: https://techseed.lk/sitemap-index.xml

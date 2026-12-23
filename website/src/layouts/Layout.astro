@@ -93,6 +93,58 @@ const { title, description, image, type, aeoSummary, headerStyle = 'transparent'
           }, 220);
         });
       }
+
+      // Guarded WebMCP tool registration for in-browser AI agents
+      if (
+        !(window as unknown as { __tsWebMcpBound?: boolean }).__tsWebMcpBound &&
+        typeof navigator !== 'undefined' &&
+        'modelContext' in navigator
+      ) {
+        const mc = (navigator as unknown as { modelContext?: { registerTool?: (tool: unknown) => void } }).modelContext;
+        if (typeof mc?.registerTool === 'function') {
+          (window as unknown as { __tsWebMcpBound?: boolean }).__tsWebMcpBound = true;
+          try {
+            mc.registerTool({
+              name: 'list_techseed_solutions',
+              description: 'List TechSeed Lanka custom software engineering services and ready-made business software products with URLs.',
+              inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+              execute: async () => ({
+                agency: 'TechSeed Lanka',
+                founded: 2015,
+                services: [
+                  { name: 'Custom Software & Digital Transformation', url: 'https://techseed.lk/solutions/custom-software' },
+                  { name: 'Web Development', url: 'https://techseed.lk/solutions/web-development' }
+                ],
+                products: [
+                  { name: 'PayMaster', category: 'Payroll & HR (50–5,000+ staff)', url: 'https://techseed.lk/solutions/payroll-hr' },
+                  { name: 'WorkForce', category: 'Field Operations & Attendance PWA', url: 'https://techseed.lk/solutions/workforce' },
+                  { name: 'SupplyMaster', category: 'Procurement, PO Approvals & Inventory', url: 'https://techseed.lk/solutions/supplymaster' },
+                  { name: 'PointGuard', category: 'Standalone GPS & QR Guard Patrolling', url: 'https://techseed.lk/solutions/pointguard' },
+                  { name: 'DineStream', category: 'Commercial Restaurant POS', url: 'https://techseed.lk/solutions/restaurant-pos' },
+                  { name: 'TechSeed POS', category: 'Retail, Grocery & Supermarket POS', url: 'https://techseed.lk/solutions/retail-pos' }
+                ]
+              })
+            });
+
+            mc.registerTool({
+              name: 'get_techseed_contact',
+              description: 'Get TechSeed Lanka official contact details, headquarters address, WhatsApp Business link, and booking URLs.',
+              inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+              execute: async () => ({
+                company: 'TechSeed Lanka (Pvt) Ltd',
+                email: 'hello@techseed.lk',
+                phone: '+94 77 240 51 77',
+                whatsapp: 'https://wa.me/94772405177',
+                address: '109B, Hanwella Road, Pallegama, Pepiliyawela, Western Province, Sri Lanka. 11741',
+                bookDemoUrl: 'https://techseed.lk/contact?intent=demo',
+                customProjectUrl: 'https://techseed.lk/contact?intent=custom'
+              })
+            });
+          } catch {
+            // Silently ignore if browser rejects duplicate registration
+          }
+        }
+      }
     </script>
   </body>
 </html>

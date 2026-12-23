@@ -177,3 +177,11 @@
   * Replaced default Astro favicons with the official TechSeed infinity mark on `#0A0A0A` (`public/favicon.svg`, `favicon.ico`, `favicon-48x48.png`, `apple-touch-icon.png`, `icon-512.png`, and `site.webmanifest`).
   * Upgraded `website/src/components/SEO.astro`: changed default title suffix to `| TechSeed`, added `WebSite` JSON-LD (`name: "TechSeed"`, `alternateName: "TechSeed Lanka"`), updated `Organization.logo` to `/icon-512.png`, added `robots`, `theme-color`, `sitemap`, `og:site_name`, `og:locale`, `og:image:width/height/alt`, and fixed `name="twitter:*"` tags.
   * Standardized browser tab `<title>` props across core & product pages and removed the visible `"TechSeed "` prefix from `PayMaster`, `WorkForce`, `SupplyMaster`, `PointGuard`, and `DineStream` in UI components/cards/headers/footers while keeping `"TechSeed"` inside SEO meta tags, `aeoSummary`, and JSON-LD (and keeping `TechSeed POS` intact).
+* **Published Flagship Security Case Study**:
+  * Created `website/src/content/case-studies/security-workforce-payroll-transformation.md` featuring an anonymized leading Sri Lankan security services group (1,500+ guards, 500+ client sites) using **PayMaster** + **WorkForce**, including challenge/solution breakdown, Before vs. After impact table, and `industry_security_1785081590729.png` cover image.
+  * Removed the sample placeholder `website/src/content/case-studies/fintech-transformation.md`.
+* **Agent-Readiness Upgrades (Hostinger Audit)**:
+  * Updated `website/public/robots.txt` with `Content-Signal: search=yes, ai-input=yes, ai-train=no` and both `sitemap-index.xml` and `sitemap.xml` directives; added `website/src/pages/sitemap.xml.ts` (`301` → `/sitemap-index.xml`).
+  * Published `website/public/llms.txt` and `website/public/.well-known/mcp/server-card.json` (SEP-1649).
+  * Added `website/src/middleware.ts` serving `text/markdown` on `GET /` when `Accept: text/markdown` is preferred, and emitting RFC 8288 `Link` + `Vary: Accept` headers on HTML responses.
+  * Added guarded WebMCP tool registration (`list_techseed_solutions`, `get_techseed_contact`) in `Layout.astro` and `toolname`/`tooldescription` annotations on the `/contact` form.
