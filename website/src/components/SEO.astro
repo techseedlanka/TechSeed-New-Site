@@ -17,16 +17,18 @@ const {
 
 const siteUrl = Astro.site || new URL('https://techseed.lk');
 const canonicalURL = new URL(Astro.url.pathname, siteUrl);
-const formattedTitle = /techseed/i.test(title) ? title : `${title} | TechSeed Lanka`;
+const formattedTitle = /techseed/i.test(title) ? title : `${title} | TechSeed`;
 const ogImageUrl = new URL(image, siteUrl);
 
 // Base Organization Structured Data
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": "TechSeed Lanka",
+  "name": "TechSeed",
+  "legalName": "TechSeed Lanka (Pvt) Ltd",
+  "alternateName": "TechSeed Lanka",
   "url": siteUrl.toString(),
-  "logo": new URL('/favicon.svg', siteUrl).toString(),
+  "logo": new URL('/icon-512.png', siteUrl).toString(),
   "contactPoint": {
     "@type": "ContactPoint",
     "telephone": "+94772405177",
@@ -47,6 +49,15 @@ const organizationSchema = {
   ]
 };
 
+// WebSite Schema for Google Site Name ("TechSeed")
+const webSiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "TechSeed",
+  "alternateName": "TechSeed Lanka",
+  "url": siteUrl.toString()
+};
+
 // WebPage specific schema, leveraging AEO summary if available
 const webPageSchema = {
   "@context": "https://schema.org",
@@ -57,14 +68,23 @@ const webPageSchema = {
   ...(aeoSummary && { "abstract": aeoSummary })
 };
 
-const schemas = [organizationSchema, webPageSchema];
+const schemas = [organizationSchema, webSiteSchema, webPageSchema];
 ---
 
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="theme-color" content="#0A0A0A" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <meta name="generator" content={Astro.generator} />
+
+<!-- Favicons & App Icons -->
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="sitemap" href="/sitemap-index.xml" />
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />
@@ -78,19 +98,24 @@ const schemas = [organizationSchema, webPageSchema];
 <!-- Answer Engine Optimization (AEO) Tag -->
 {aeoSummary && <meta name="abstract" content={aeoSummary} />}
 
-<!-- Open Graph / Facebook -->
+<!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
+<meta property="og:site_name" content="TechSeed" />
+<meta property="og:locale" content="en_LK" />
 <meta property="og:type" content={type} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={formattedTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={ogImageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={formattedTitle} />
 
-<!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={canonicalURL} />
-<meta property="twitter:title" content={formattedTitle} />
-<meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={ogImageUrl} />
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={canonicalURL} />
+<meta name="twitter:title" content={formattedTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
 
 <!-- JSON-LD Structured Data -->
 <script type="application/ld+json" set:html={JSON.stringify(schemas)} />

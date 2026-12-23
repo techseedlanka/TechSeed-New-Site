@@ -169,3 +169,11 @@
 * **Git Repository Initialized**:
   * Added root `.gitignore` (protecting `.env`, `.env.*`, `node_modules/`, `dist/`, `.astro/`, logs, and editor files).
   * Initialized local Git repo on `main`, added remote `origin` (`https://github.com/techseedlanka/TechSeed-New-Site.git`), and created the initial commit (leaving `git push` to be run manually).
+* **SEO Sitemap Integration (`@astrojs/sitemap`)**:
+  * Installed `@astrojs/sitemap` and configured `website/astro.config.mjs` to auto-generate `sitemap-index.xml` and `sitemap-0.xml` (all 21 unique public routes auto-discovered, excluding `/insights` and `/api/`).
+* **Careers Detail Page Cleanup**:
+  * Removed the redundant `"Ready to Build With Us?"` CTA card from `website/src/pages/careers/[slug].astro`.
+* **Official Favicons, SEO Meta Upgrade & Clean UI Product Names**:
+  * Replaced default Astro favicons with the official TechSeed infinity mark on `#0A0A0A` (`public/favicon.svg`, `favicon.ico`, `favicon-48x48.png`, `apple-touch-icon.png`, `icon-512.png`, and `site.webmanifest`).
+  * Upgraded `website/src/components/SEO.astro`: changed default title suffix to `| TechSeed`, added `WebSite` JSON-LD (`name: "TechSeed"`, `alternateName: "TechSeed Lanka"`), updated `Organization.logo` to `/icon-512.png`, added `robots`, `theme-color`, `sitemap`, `og:site_name`, `og:locale`, `og:image:width/height/alt`, and fixed `name="twitter:*"` tags.
+  * Standardized browser tab `<title>` props across core & product pages and removed the visible `"TechSeed "` prefix from `PayMaster`, `WorkForce`, `SupplyMaster`, `PointGuard`, and `DineStream` in UI components/cards/headers/footers while keeping `"TechSeed"` inside SEO meta tags, `aeoSummary`, and JSON-LD (and keeping `TechSeed POS` intact).

@@ -1,5 +1,5 @@
 ---
-title: "TechSeed PayMaster"
+title: "PayMaster"
 description: "Enterprise payroll and shift-based workforce management system built for Sri Lankan organizations managing 50 to 5,000+ employees — with EPF/ETF compliance, OTP security, and modular expansion."
 icon: "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /><circle cx=\"9\" cy=\"7\" r=\"4\" /><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /><path d=\"M16 3.13a4 4 0 0 1 0 7.75\" />"
 logo: "../../assets/logos/PayMaster.png"

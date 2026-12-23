@@ -69,19 +69,6 @@ const { Content } = await render(career);
         <Content />
       </div>
 
-      <div class="mt-14 rounded-2xl border border-white/12 bg-gradient-to-br from-[#141519] to-[#0D0E11] p-8 text-center">
-        <h2 class="text-2xl font-bold tracking-[-0.02em] text-white mb-3">Ready to Build With Us?</h2>
-        <p class="text-sm text-text-secondary mb-6 max-w-md mx-auto">
-          If you meet the requirements and enjoy shipping practical software, send us your CV.
-        </p>
-        <a
-          href={`mailto:careers@techseed.lk?subject=${encodeURIComponent(`Application for ${career.data.title}`)}`}
-          class="inline-flex items-center justify-center rounded-full bg-white text-[#0A0A0A] hover:bg-slate-200 px-7 py-3 text-sm font-semibold transition-colors min-h-[44px]"
-        >
-          Apply Now →
-        </a>
-      </div>
-
       <div class="mt-10 pt-8 border-t border-white/10">
         <a href="/careers" class="inline-flex items-center gap-2 text-sm font-medium text-text-secondary hover:text-white transition-colors min-h-[44px]">
           <span aria-hidden="true">←</span> View all open positions
