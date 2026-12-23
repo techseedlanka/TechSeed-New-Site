@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets';
+
+export interface Logo {
+  name: string;
+  src: any;
+}
+
+export interface Props {
+  logos: Logo[];
+}
+
+const { logos } = Astro.props;
+
+// Ensure a sufficient base set for seamless infinite CSS marquee looping
+let baseLogos = [...logos];
+while (baseLogos.length > 0 && baseLogos.length < 8) {
+  baseLogos = [...baseLogos, ...logos];
+}
+---
+
+<div
+  class="logo-strip-wrapper flex w-full overflow-hidden relative py-6 bg-transparent"
+  aria-label="Trusted by Sri Lankan businesses"
+  role="region"
+>
+  <!-- Fade Edges matching Obsidian #0A0A0A -->
+  <div class="absolute inset-y-0 left-0 w-16 md:w-28 bg-gradient-to-r from-[#0A0A0A] to-transparent z-10 pointer-events-none" aria-hidden="true"></div>
+  <div class="absolute inset-y-0 right-0 w-16 md:w-28 bg-gradient-to-l from-[#0A0A0A] to-transparent z-10 pointer-events-none" aria-hidden="true"></div>
+
+  <!-- First Track (Non-stop continuous scroll) -->
+  <div class="animate-logo-strip flex items-center shrink-0">
+    {baseLogos.map((logo) => (
+      <div class="group/slot shrink-0 flex items-center gap-3.5 h-16 px-4 mx-2.5 border border-white/10 bg-[#111111]/80 hover:border-white/25 hover:bg-white/[0.05] transition-colors duration-200">
+        <div class="w-10 h-10 shrink-0 flex items-center justify-center rounded-sm bg-white/[0.04] p-1.5 border border-white/[0.06]">
+          <Image
+            src={logo.src}
+            alt={`${logo.name} logo`}
+            loading="eager"
+            class="w-full h-full object-contain grayscale brightness-150 opacity-80 group-hover/slot:grayscale-0 group-hover/slot:brightness-100 group-hover/slot:opacity-100 transition-all duration-200"
+          />
+        </div>
+        <span class="font-sans text-sm font-medium tracking-[-0.015em] text-white/80 group-hover/slot:text-white whitespace-nowrap transition-colors duration-200">
+          {logo.name}
+        </span>
+      </div>
+    ))}
+  </div>
+
+  <!-- Second Track (Duplicate for seamless infinite loop) -->
+  <div class="animate-logo-strip flex items-center shrink-0" aria-hidden="true">
+    {baseLogos.map((logo) => (
+      <div class="group/slot shrink-0 flex items-center gap-3.5 h-16 px-4 mx-2.5 border border-white/10 bg-[#111111]/80 hover:border-white/25 hover:bg-white/[0.05] transition-colors duration-200">
+        <div class="w-10 h-10 shrink-0 flex items-center justify-center rounded-sm bg-white/[0.04] p-1.5 border border-white/[0.06]">
+          <Image
+            src={logo.src}
+            alt=""
+            loading="eager"
+            class="w-full h-full object-contain grayscale brightness-150 opacity-80 group-hover/slot:grayscale-0 group-hover/slot:brightness-100 group-hover/slot:opacity-100 transition-all duration-200"
+          />
+        </div>
+        <span class="font-sans text-sm font-medium tracking-[-0.015em] text-white/80 group-hover/slot:text-white whitespace-nowrap transition-colors duration-200">
+          {logo.name}
+        </span>
+      </div>
+    ))}
+  </div>
+</div>

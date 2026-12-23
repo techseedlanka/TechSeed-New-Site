@@ -1,0 +1,283 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CtaSection from '../components/CtaSection.astro';
+import { Image } from 'astro:assets';
+
+import imgHospitality from '../assets/images/industry_hospitality_1785081536031.png';
+import imgRetail from '../assets/images/industry_retail_1785081547667.png';
+import imgFinance from '../assets/images/industry_finance_1785081558931.png';
+import imgHealthcare from '../assets/images/industry_healthcare_1785081569267.png';
+import imgManufacturing from '../assets/images/industry_manufacturing_1785081580839.png';
+import imgSecurity from '../assets/images/industry_security_1785081590729.png';
+import imgEcommerce from '../assets/images/industry_ecommerce_1785081600771.png';
+import imgTravel from '../assets/images/industry_travel_1785081612525.png';
+import imgAutomotive from '../assets/images/industry_automotive_1785081622123.png';
+import imgMedia from '../assets/images/industry_media_1785081634605.png';
+import imgPrinting from '../assets/images/industry_printing_1785081646743.png';
+
+const title = "Industries We Serve | Software Solutions Across Sectors";
+const description = "TechSeed builds payroll, POS, inventory, patrol, and custom software for businesses in hospitality, retail, healthcare, finance, manufacturing, and more across Sri Lanka.";
+const aeoSummary = "Since 2015, TechSeed has delivered tailored software and connected products — Payroll & HR, Field Operations, Inventory, Patrol Monitoring, Restaurant POS, and Retail POS — across 11+ Sri Lankan industries.";
+
+const faqs = [
+  {
+    q: "Does TechSeed build software for specific industries, or general-purpose systems?",
+    a: "TechSeed builds both. Our core solutions — Payroll & HR, Inventory, Patrol Operations, and POS — are adaptable across industries, and we also offer Custom Software Development for businesses with industry-specific needs that off-the-shelf systems can't address."
+  },
+  {
+    q: "Which industries has TechSeed worked with?",
+    a: "TechSeed has delivered software solutions for businesses in hospitality, retail, e-commerce, finance, healthcare, manufacturing, security services, automotive, media & publishing, travel & tourism, and printing."
+  },
+  {
+    q: "Can TechSeed build a solution for an industry not listed here?",
+    a: "Yes. Our Custom Software Development service is built specifically for businesses with unique operational needs, regardless of industry."
+  },
+  {
+    q: "Do your solutions handle industry-specific compliance requirements?",
+    a: "Yes, particularly TechSeed PayMaster, which is built with Sri Lankan labor and statutory EPF/ETF/APIT regulations in mind and adapts to shift-based staffing in hospitality, manufacturing, and security services."
+  }
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((faq) => ({
+    "@type": "Question",
+    "name": faq.q,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.a
+    }
+  }))
+};
+
+const industries = [
+  {
+    title: "Hospitality",
+    tag: "POS & Shifts",
+    image: imgHospitality,
+    description: "Restaurants, cafés, and hospitality venues need speed at every table and till. TechSeed DineStream handles 6 pricing channels, locked KOT/BOT routing, Bain-Marie portion control, and 4-tab P&L, while PayMaster manages shift-based staffing.",
+    linkText: "Explore DineStream →",
+    linkUrl: "/solutions/restaurant-pos"
+  },
+  {
+    title: "Retail",
+    tag: "Multi-Branch",
+    image: imgRetail,
+    description: "Retail businesses need inventory accuracy and fast checkout across single or multiple locations. TechSeed POS supports multi-branch operations, live stock control, Sinhala/English thermal receipts, and mobile aisle billing.",
+    linkText: "Explore TechSeed POS →",
+    linkUrl: "/solutions/retail-pos"
+  },
+  {
+    title: "Finance",
+    tag: "Compliance",
+    image: imgFinance,
+    description: "Financial services businesses require accuracy, compliance, and strict record-keeping. Our Custom Software and Payroll & HR Suite handle detailed operational reporting, audit trails, and regulatory controls.",
+    linkText: "Explore Custom Solutions →",
+    linkUrl: "/solutions/custom-software"
+  },
+  {
+    title: "Healthcare",
+    tag: "Workforce",
+    image: imgHealthcare,
+    description: "Healthcare providers need dependable systems for staff management and back-office operations without disrupting patient care. TechSeed PayMaster handles complex shift scheduling, while Custom Development solves specialized workflows.",
+    linkText: "Explore PayMaster →",
+    linkUrl: "/solutions/payroll-hr"
+  },
+  {
+    title: "Manufacturing",
+    tag: "ERP & Labor",
+    image: imgManufacturing,
+    description: "Manufacturers need systems connecting workforce management with operational data. PayMaster, SupplyMaster, and Custom Software help manage shift-based labor, stock controls, and executive reporting in one ecosystem.",
+    linkText: "Explore Custom Solutions →",
+    linkUrl: "/solutions/custom-software"
+  },
+  {
+    title: "Security & Man Power",
+    tag: "Flagship Fit",
+    image: imgSecurity,
+    description: "Security and manpower agencies manage large, distributed teams with complex shift patterns. PayMaster, WorkForce, SupplyMaster, and PointGuard unite payroll, GPS attendance, uniform issuance, and live guard patrols.",
+    linkText: "Explore PayMaster →",
+    linkUrl: "/solutions/payroll-hr"
+  },
+  {
+    title: "E-commerce",
+    tag: "Omnichannel",
+    image: imgEcommerce,
+    description: "E-commerce businesses need sales, inventory, and orders aligned across channels. TechSeed POS and our Web Development engineering keep online storefronts and physical stock synchronized in real time.",
+    linkText: "Explore Web Development →",
+    linkUrl: "/solutions/web-development"
+  },
+  {
+    title: "Travel & Tourism",
+    tag: "Platforms",
+    image: imgTravel,
+    description: "Travel and tourism operators depend on smooth guest-facing platforms and back-office control. We engineer custom booking portals, customer platforms, and internal management tools built for peak-season reliability.",
+    linkText: "Explore Custom Solutions →",
+    linkUrl: "/solutions/custom-software"
+  },
+  {
+    title: "Automotive",
+    tag: "Parts & Sales",
+    image: imgAutomotive,
+    description: "Dealerships and service centers need reliable systems for sales, spare-parts inventory, and staff. TechSeed POS, SupplyMaster, and PayMaster support day-to-day counter billing, stock tracking, and payroll.",
+    linkText: "Explore TechSeed POS →",
+    linkUrl: "/solutions/retail-pos"
+  },
+  {
+    title: "Media & Publishing",
+    tag: "Digital Ops",
+    image: imgMedia,
+    description: "Media and publishing teams often require tailored digital platforms and internal production tools that off-the-shelf software cannot cover. We build fast web platforms and workflow software around content operations.",
+    linkText: "Explore Custom Solutions →",
+    linkUrl: "/solutions/custom-software"
+  },
+  {
+    title: "Printing",
+    tag: "Workflows",
+    image: imgPrinting,
+    description: "Printing businesses benefit from streamlined order processing, stock control, and billing accuracy. TechSeed POS and SupplyMaster handle daily stock and sales, while Custom Development powers production tracking.",
+    linkText: "Explore SupplyMaster →",
+    linkUrl: "/solutions/supplymaster"
+  }
+];
+---
+
+<Layout title={title} description={description} aeoSummary={aeoSummary}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+  <!-- 1. Hero Section (Full Obsidian Monochrome) -->
+  <section class="relative bg-[#0A0A0A] text-white pt-24 sm:pt-28 pb-16 border-b border-white/10 overflow-hidden">
+    <div
+      class="absolute inset-0 bg-grid-dark pointer-events-none"
+      style="mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%);"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="absolute -top-36 left-1/3 w-[640px] h-[360px] rounded-full bg-blue-600/15 blur-[120px] pointer-events-none"
+      aria-hidden="true"
+    ></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7">
+          <p class="eyebrow-mono text-blue-400 mb-3">Sector Expertise · Est. 2015</p>
+          <h1 class="text-3xl sm:text-4xl lg:text-[3rem] font-extrabold tracking-[-0.035em] leading-[1.08] text-white mb-6">
+            Industries We Serve. <span class="text-text-secondary">Built for Real Operations.</span>
+          </h1>
+          <div class="aeo-summary-box border border-white/10 border-l-2 border-l-blue-500 bg-[#111111]/90 p-5 rounded-r-xl max-w-2xl">
+            <p class="text-sm sm:text-base text-zinc-200 leading-relaxed">
+              {aeoSummary}
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Monochrome Coverage Summary Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl border border-white/12 bg-gradient-to-br from-[#141519] to-[#0D0E11] p-5 sm:p-6 shadow-[0_28px_70px_rgba(0,0,0,0.65)]">
+            <div class="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10">
+              <span class="font-mono text-[10.5px] uppercase tracking-wider text-zinc-300">Deployment Coverage</span>
+              <span class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-zinc-300">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                11 Sectors
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 mb-4">
+              <div class="rounded-xl border border-white/[0.08] bg-white/[0.025] p-3.5">
+                <div class="text-xl font-bold text-white tabular-nums">50<span class="text-blue-400">+</span></div>
+                <div class="font-mono text-[9.5px] uppercase tracking-wider text-text-secondary mt-0.5">Active Clients</div>
+              </div>
+              <div class="rounded-xl border border-white/[0.08] bg-white/[0.025] p-3.5">
+                <div class="text-xl font-bold text-white tabular-nums">70<span class="text-blue-400">+</span></div>
+                <div class="font-mono text-[9.5px] uppercase tracking-wider text-text-secondary mt-0.5">Systems Live</div>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-blue-400/25 bg-blue-500/[0.06] p-3.5 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-mono text-[10px] uppercase tracking-wider text-blue-300">Custom Fit Guarantee</div>
+                <div class="text-xs sm:text-sm font-semibold text-white mt-0.5">Don't see your industry? We build custom.</div>
+              </div>
+              <a href="/contact?intent=custom" class="text-xs font-semibold text-blue-300 hover:text-white shrink-0 transition-colors">
+                Talk →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Industries Grid -->
+  <section class="bg-[#0F1014] text-white py-16 lg:py-20 border-b border-white/10" aria-label="Industries grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {industries.map((industry) => (
+          <article class="group rounded-2xl overflow-hidden border border-white/10 bg-[#111111] hover:border-white/25 transition-all flex flex-col">
+            <div class="relative h-52 overflow-hidden border-b border-white/10">
+              <Image
+                src={industry.image}
+                alt={`${industry.title} software solutions by TechSeed`}
+                class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
+                width={720}
+                height={420}
+                format="webp"
+                quality={86}
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#111111]/85 via-transparent to-transparent pointer-events-none" aria-hidden="true"></div>
+              <span class="absolute top-3 left-3 font-mono text-[9.5px] uppercase tracking-wider text-zinc-200 border border-white/15 bg-[#0A0A0A]/80 backdrop-blur-md px-2.5 py-1 rounded-full">
+                {industry.tag}
+              </span>
+            </div>
+
+            <div class="p-6 flex flex-col flex-grow">
+              <h2 class="text-lg font-bold tracking-[-0.015em] text-white mb-2.5">
+                {industry.title}
+              </h2>
+              <p class="text-xs sm:text-sm text-text-secondary leading-relaxed mb-6 flex-grow">
+                {industry.description}
+              </p>
+
+              <a
+                href={industry.linkUrl}
+                class="inline-flex items-center text-xs font-semibold text-blue-400 group-hover:text-blue-300 transition-colors min-h-[32px]"
+              >
+                {industry.linkText}
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. AEO FAQ Accordions -->
+  <section class="bg-[#0A0A0A] text-white py-16 lg:py-20 border-b border-white/10" aria-labelledby="industries-faq-heading">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <p class="eyebrow-mono text-blue-400 mb-2">FAQ</p>
+        <h2 id="industries-faq-heading" class="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white">
+          Frequently Asked Questions
+        </h2>
+      </div>
+
+      <div class="divide-y divide-white/10 border-y border-white/10">
+        {faqs.map((faq) => (
+          <details class="group py-4">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-sm font-semibold text-white hover:text-blue-300 transition-colors min-h-[44px]">
+              <span>{faq.q}</span>
+              <span class="font-mono text-base text-text-muted group-open:rotate-45 transition-transform shrink-0" aria-hidden="true">+</span>
+            </summary>
+            <p class="pt-3 pr-6 text-sm text-text-secondary leading-relaxed">
+              {faq.a}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaSection />
+</Layout>

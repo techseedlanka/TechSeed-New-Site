@@ -1,0 +1,110 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+
+const caseStudies = await getCollection('case-studies');
+const sortedCaseStudies = caseStudies.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<Layout
+  title="Case Studies"
+  description="Explore our portfolio of custom software systems, workforce deployments, and digital transformations for Sri Lankan businesses."
+  aeoSummary="TechSeed Lanka's case studies highlight real-world software engineering deliveries, detailing technical architecture, operational impact, and measurable improvements."
+>
+  <!-- Hero Section -->
+  <section class="relative bg-[#0A0A0A] text-white pt-24 sm:pt-28 pb-14 border-b border-white/10 overflow-hidden">
+    <div
+      class="absolute inset-0 bg-grid-dark pointer-events-none"
+      style="mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%);"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="absolute -top-36 right-1/4 w-[620px] h-[340px] rounded-full bg-blue-600/15 blur-[120px] pointer-events-none"
+      aria-hidden="true"
+    ></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-3xl">
+        <p class="eyebrow-mono text-blue-400 mb-3">Selected Work</p>
+        <h1 class="text-3xl sm:text-4xl lg:text-[3rem] font-extrabold tracking-[-0.035em] leading-[1.08] text-white mb-5">
+          Case Studies. <span class="text-text-secondary">Proven in Production.</span>
+        </h1>
+        <p class="text-sm sm:text-base text-text-secondary leading-relaxed max-w-2xl">
+          Real-world applications of our engineering capabilities across Sri Lankan SMEs, mid-market teams, and enterprise organizations.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case Studies Grid -->
+  <section class="bg-[#0F1014] text-white py-16 lg:py-20 border-b border-white/10" aria-label="Case studies list">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        {sortedCaseStudies.map((study, index) => {
+          const isFeatured = index === 0 && sortedCaseStudies.length > 1;
+          const colSpan = isFeatured ? 'lg:col-span-8' : sortedCaseStudies.length === 1 ? 'lg:col-span-8' : 'lg:col-span-4';
+
+          return (
+            <a
+              href={`/case-studies/${study.id}`}
+              class={`group ${colSpan} rounded-2xl overflow-hidden border border-white/10 bg-[#111111] hover:border-white/25 transition-all flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light`}
+            >
+              <div class={`w-full ${isFeatured || sortedCaseStudies.length === 1 ? 'h-64 sm:h-80' : 'h-52'} relative overflow-hidden border-b border-white/10 bg-[#0A0A0C]`}>
+                {study.data.coverImage ? (
+                  <Image
+                    src={study.data.coverImage}
+                    alt={study.data.coverImageAlt || study.data.title}
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    width={isFeatured ? 1100 : 720}
+                    height={isFeatured ? 620 : 420}
+                    format="webp"
+                    quality={86}
+                  />
+                ) : (
+                  <div class="w-full h-full bg-grid-dark flex items-center justify-center">
+                    <span class="font-mono text-[10.5px] uppercase tracking-widest text-zinc-500">TechSeed Case Study</span>
+                  </div>
+                )}
+                <div class="absolute inset-0 bg-gradient-to-t from-[#111111]/85 via-transparent to-transparent pointer-events-none" aria-hidden="true"></div>
+                <span class="absolute top-3 left-3 font-mono text-[9.5px] uppercase tracking-wider text-zinc-200 border border-white/15 bg-[#0A0A0A]/80 backdrop-blur-md px-2.5 py-1 rounded-full">
+                  {study.data.industry}
+                </span>
+              </div>
+
+              <div class="p-6 flex flex-col flex-grow justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 font-mono text-[10.5px] text-text-muted mb-2.5">
+                    <span class="truncate">{study.data.client}</span>
+                    <time datetime={study.data.date.toISOString()} class="shrink-0">
+                      {study.data.date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
+                    </time>
+                  </div>
+                  <h2 class={`font-bold tracking-[-0.02em] text-white mb-2.5 ${isFeatured ? 'text-xl sm:text-2xl' : 'text-lg'}`}>
+                    {study.data.title}
+                  </h2>
+                  <p class="text-xs sm:text-sm text-text-secondary line-clamp-3 leading-relaxed">
+                    {study.data.description}
+                  </p>
+                </div>
+
+                <span class="mt-5 inline-flex items-center text-xs font-semibold text-blue-400 group-hover:text-blue-300 transition-colors">
+                  Read Case Study →
+                </span>
+              </div>
+            </a>
+          );
+        })}
+
+        {caseStudies.length === 0 && (
+          <div class="lg:col-span-12 rounded-2xl border border-white/10 bg-[#111111] p-12 text-center text-sm text-text-secondary">
+            Case studies are currently being curated. Please check back shortly.
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <CtaSection />
+</Layout>

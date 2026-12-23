@@ -1,0 +1,764 @@
+---
+export const prerender = true;
+
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import payMasterLogo from '../../assets/logos/PayMaster.png';
+import workForceLogo from '../../assets/logos/WorkForce.png';
+import supplyMasterLogo from '../../assets/logos/SupplyMaster.png';
+
+const title = "TechSeed PayMaster — Enterprise Payroll & Shift Workforce System";
+const description = "Enterprise payroll and shift-based workforce management system built for Sri Lankan organizations managing 50 to 5,000+ employees — with EPF/ETF compliance, OTP security, and modular expansion.";
+const aeoSummary = "TechSeed PayMaster is a customizable Sri Lankan payroll and workforce management platform scaling from 50 to 5,000+ employees, featuring shift duty clash detection, EPF/ETF reporting, 3-stage salary hold approvals, loan management, and NIC-validated exit workflows.";
+
+const coreModules = [
+  {
+    id: 'employee',
+    num: '01',
+    shortTitle: 'Employee Mgmt',
+    title: 'Advanced Employee Management',
+    summary: 'One centralized digital personnel database for field, administrative, and management staff across every company location.',
+    features: [
+      { label: 'Complete Profiles', desc: 'Employment details, joining history & full personnel records.' },
+      { label: 'Digital Document Vault', desc: 'Store employee documents & build paperless personnel files.' },
+      { label: 'Structure & Locations', desc: 'Organize departments, designations, sites & staff categories.' },
+      { label: 'Lifecycle & Contacts', desc: 'Active/Resigned/Suspended statuses, family & emergency contacts.' }
+    ],
+    benefits: ['Centralized database', 'Instant HR lookups', 'Structured staff records']
+  },
+  {
+    id: 'attendance',
+    num: '02',
+    shortTitle: 'Attendance & Shifts',
+    title: 'Advanced Attendance & Duty Management',
+    summary: 'Purpose-built for complex rotating shifts, multi-site duty rosters, and field workforces with automatic error validation.',
+    features: [
+      { label: 'Shift & Overtime Support', desc: 'Day, night, extra shifts & special overtime duty tracking.' },
+      { label: 'Duty Clash Detection', desc: 'Automatically catches overlapping shifts & invalid entries.' },
+      { label: 'Cadre Validation', desc: 'Location-based headcount checks for disciplined planning.' },
+      { label: 'Auto OT & Adjustments', desc: 'Automatic OT math from duty logs with correction controls.' }
+    ],
+    benefits: ['Fewer attendance errors', 'Disciplined site rosters', 'Accurate payroll input']
+  },
+  {
+    id: 'payroll',
+    num: '03',
+    shortTitle: 'Payroll Engine',
+    title: 'Payroll Processing & Salary Management',
+    summary: 'Automates complex monthly and multi-schedule salary runs directly from verified attendance data with zero spreadsheet math.',
+    features: [
+      { label: 'Attendance-Driven Runs', desc: 'Automated salary computation synced with verified duties.' },
+      { label: 'Flexible Structures', desc: 'Custom salary categories, allowances, advances & deductions.' },
+      { label: 'Hold & Release Controls', desc: 'Built-in salary stop payment & controlled release handling.' },
+      { label: 'Payslips & Ledgers', desc: 'Automated payslip generation, ledgers & multi-schedule support.' }
+    ],
+    benefits: ['Faster monthly close', 'Zero spreadsheet errors', 'Consistent calculations']
+  },
+  {
+    id: 'compliance',
+    num: '04',
+    shortTitle: 'EPF / ETF & Reports',
+    title: 'Compliance & Statutory Reporting',
+    summary: 'Keeps finance teams, auditors, and leadership aligned with Sri Lankan statutory returns and bank-ready payment files.',
+    features: [
+      { label: 'EPF & ETF Reports', desc: 'Built-in Sri Lankan EPF, ETF & government statutory reports.' },
+      { label: 'Bank Transfer Files', desc: 'Ready-to-upload bank disbursement files for salary runs.' },
+      { label: 'Executive Analytics', desc: 'Payroll summaries, workforce trends & cost-center breakdowns.' },
+      { label: 'Audit Archives', desc: 'Historical payroll & compliance reporting on demand.' }
+    ],
+    benefits: ['Effortless filings', 'Audit transparency', 'Instant finance reports']
+  }
+];
+
+const governanceAccordions = [
+  {
+    num: '01',
+    title: 'Data Access Control, OTP Security & Audit Trails',
+    subtitle: 'OTP login, role permissions, activity logs & complete transaction history.',
+    open: true,
+    type: 'grid',
+    items: [
+      { title: 'OTP Secure Login', desc: 'One-Time Password verification ensures only authorized staff access sensitive payroll data.' },
+      { title: 'Role & Permission Control', desc: 'Restrict screens, locations, and actions strictly by job responsibility.' },
+      { title: 'Structured Approval Workflows', desc: 'Controlled multi-user sign-off for sensitive payroll and operational edits.' },
+      { title: 'Activity Logs & Audit Trail', desc: 'Tracks every modification with responsible user and timestamp for internal audits.' }
+    ]
+  },
+  {
+    num: '02',
+    title: 'Salary Stop Payment & Release (3-Stage Approval)',
+    subtitle: 'Finance-approved bank file generation with full hold/release tracking.',
+    open: false,
+    type: 'workflow',
+    items: [
+      { title: 'Three-Stage Approval Controls', desc: 'Stage-based status tracking enforces proper authorization before any held salary is released.' },
+      { title: 'Finance-Approved Bank Files', desc: 'Bank upload files automatically include only salary payments cleared by the Finance stage.' },
+      { title: 'Stop & Release Reporting', desc: 'Dedicated Salary Stop Status and Salary Release History reports for complete oversight.' }
+    ]
+  },
+  {
+    num: '03',
+    title: 'Advanced Employee Exit Management & NIC Blacklisting',
+    subtitle: 'Clearance checklists, asset returns, final settlement & blocked-NIC validation.',
+    open: false,
+    type: 'grid',
+    items: [
+      { title: 'Exit Requests (HR / VO / RSM)', desc: 'Initiate exits with reasons, effective dates, attachments & recommended adjustments.' },
+      { title: 'Department Clearance Checklists', desc: 'Assign clearance officers per department and track pending items & remarks.' },
+      { title: 'Access Revocation & Asset Returns', desc: 'Log revoked access dates and inspect company assets for missing or damaged items.' },
+      { title: 'Final Settlement Automation', desc: 'Computes loans, advances, held salaries & deductions with Finance adjustment support.' },
+      { title: 'Re-Enlistment & NIC Blacklisting', desc: 'Flag eligibility and block blacklisted NIC numbers automatically during new registrations.' },
+      { title: 'Complete Exit Audit Trail', desc: 'Full timestamped log of clearances, asset returns, settlements & blacklist updates.' }
+    ]
+  },
+  {
+    num: '04',
+    title: 'Advanced Employee Loan Management',
+    subtitle: 'Multi-method interest, auto payroll deductions & exit settlement recovery.',
+    open: false,
+    type: 'grid',
+    items: [
+      { title: 'Flexible Interest Methods', desc: 'Interest-free or Flat, Monthly, Yearly & Reducing Balance configurations.' },
+      { title: 'Approval & Disbursement', desc: 'Accounts approval history with bank-file, cash, or cheque disbursement recording.' },
+      { title: 'Auto Repayment Schedules', desc: 'Instant installment schedules showing principal, interest, due dates & balances.' },
+      { title: 'Auto Payroll Deductions', desc: 'Scheduled installments deduct automatically each month with live balance updates.' },
+      { title: 'Early Settlement & Write-Off', desc: 'Supports partial payments, early closures, write-offs & full loan ledgers.' },
+      { title: 'Exit Settlement Integration', desc: 'Pending loan balances auto-populate inside final settlements during employee exit.' }
+    ]
+  }
+];
+
+const optionalModules = [
+  {
+    title: 'Invoicing',
+    desc: 'Client billing & payment tracking connected to your workforce sites.',
+    icon: `<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>`
+  },
+  {
+    title: 'Inventory Management',
+    desc: 'Track uniforms, equipment & site stock issued across teams.',
+    icon: `<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>`
+  },
+  {
+    title: 'SMS Notifications',
+    desc: 'Automated salary alerts, shift reminders & staff announcements.',
+    icon: `<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>`
+  },
+  {
+    title: 'KPI Performance Tracking',
+    desc: 'Measure site performance, attendance scores & staff appraisals.',
+    icon: `<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>`
+  },
+  {
+    title: 'Employee Self-Service Portal',
+    desc: 'Staff view payslips, leave balances & submit requests directly.',
+    icon: `<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>`
+  },
+  {
+    title: 'Mobile Attendance Tracking',
+    desc: 'Capture field and site check-ins accurately from mobile devices.',
+    icon: `<rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>`
+  }
+];
+
+const faqs = [
+  {
+    q: "How many employees can TechSeed PayMaster handle?",
+    a: "TechSeed PayMaster scales smoothly from growing teams of 50 employees to large multi-location enterprises managing 5,000+ staff without compromising performance."
+  },
+  {
+    q: "Does PayMaster support complex shift-based and field workforces?",
+    a: "Yes. It supports day shifts, night shifts, extra shifts, and special overtime across multiple duty locations — with built-in duty clash detection and location-based cadre validation."
+  },
+  {
+    q: "Is TechSeed PayMaster compliant with Sri Lankan EPF and ETF reporting?",
+    a: "Yes. PayMaster includes built-in statutory reporting tools to generate EPF, ETF, and other government compliance reports accurately, alongside bank-ready salary transfer files."
+  },
+  {
+    q: "How does the 3-stage salary stop payment and release workflow work?",
+    a: "Salary holds and releases pass through three configurable approval stages with full status tracking. Bank transfer file generation automatically includes only salary payments approved by the Finance stage."
+  },
+  {
+    q: "Can PayMaster prevent blacklisted employees from being re-hired?",
+    a: "Yes. Authorized staff can record re-enlistment eligibility or blacklist employees during exit processing. PayMaster validates NIC numbers automatically on new registrations and re-enlistments to block restricted records."
+  },
+  {
+    q: "Can we attach extra modules later as our business grows?",
+    a: "Yes. Start with core PayMaster and attach optional modules anytime — including Invoicing, Inventory Management, SMS Notifications, KPI Performance Tracking, Employee Self-Service Portals, and Mobile Attendance Tracking."
+  }
+];
+
+const allServices = (await getCollection('services')).sort(
+  (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)
+);
+const otherServices = allServices.filter((s) => s.id !== 'payroll-hr');
+
+const siteUrl = Astro.site || new URL('https://techseed.lk');
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
+
+const schemas = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TechSeed PayMaster",
+    "description": description,
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, Windows",
+    "url": canonicalUrl,
+    "provider": {
+      "@type": "Organization",
+      "name": "TechSeed Lanka",
+      "url": siteUrl.toString()
+    },
+    "featureList": [
+      "50 to 5,000+ employee scalability",
+      "Shift duty clash detection & cadre validation",
+      "Sri Lankan EPF & ETF statutory reporting",
+      "OTP secure login & audit trails",
+      "3-stage salary stop/release approval workflow",
+      "Employee exit clearance & NIC blacklisting",
+      "Advanced employee loan management"
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map((faq) => ({
+      "@type": "Question",
+      "name": faq.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.a
+      }
+    }))
+  }
+];
+---
+
+<Layout title={title} description={description} aeoSummary={aeoSummary}>
+  <script type="application/ld+json" set:html={JSON.stringify(schemas)} />
+
+  <!-- 1. Flagship Product Hero (Mobile-First 2-Column) -->
+  <section class="relative bg-[#0A0A0A] text-white pt-24 sm:pt-28 pb-14 lg:pb-16 border-b border-white/10 overflow-hidden">
+    <div
+      class="absolute inset-0 bg-grid-dark pointer-events-none"
+      style="mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%);"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="absolute -top-36 right-1/4 w-[640px] h-[360px] rounded-full bg-blue-600/15 blur-[120px] pointer-events-none"
+      aria-hidden="true"
+    ></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 font-mono text-[10.5px] uppercase tracking-wider text-text-muted mb-7">
+        <a href="/solutions" class="hover:text-white transition-colors">Solutions</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-zinc-300">TechSeed PayMaster</span>
+      </nav>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Column: Brand Lockup + Value Prop + CTAs -->
+        <div class="lg:col-span-7">
+          <!-- Official PayMaster Logo Lockup -->
+          <div class="inline-flex flex-wrap items-center gap-3 mb-6 p-2 pr-4 rounded-2xl border border-white/10 bg-[#111111]/90">
+            <div class="shrink-0" transition:name="product-logo-payroll-hr">
+              <Image
+                src={payMasterLogo}
+                alt="TechSeed PayMaster official product logo"
+                width={48}
+                height={48}
+                densities={[1, 2, 3]}
+                format="png"
+                loading="eager"
+                class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl object-contain shrink-0"
+              />
+            </div>
+            <div>
+              <div class="text-sm sm:text-base font-bold tracking-[-0.02em] text-white leading-tight">TechSeed PayMaster</div>
+              <div class="font-mono text-[10px] uppercase tracking-wider text-blue-400 mt-0.5">Flagship Product</div>
+            </div>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.035em] leading-[1.08] text-white mb-5">
+            Enterprise Payroll &amp; Shift Workforce, <span class="text-text-secondary">Built to Scale.</span>
+          </h1>
+
+          <!-- Concise Answer-First AEO Node -->
+          <div class="aeo-summary-box border border-white/10 border-l-2 border-l-blue-500 bg-[#111111]/85 p-4 rounded-r-xl mb-7 max-w-2xl">
+            <p class="text-sm text-zinc-200 leading-relaxed">
+              {aeoSummary}
+            </p>
+          </div>
+
+          <!-- Mobile-Friendly Full-Width CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-9">
+            <a
+              href="/contact?intent=demo"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-white text-[#0A0A0A] hover:bg-slate-200 px-6 py-3 text-sm font-semibold transition-colors"
+            >
+              Book a Live Demo <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="https://wa.me/94772405177"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.08] text-white px-6 py-3 text-sm font-medium transition-colors"
+            >
+              WhatsApp Direct
+            </a>
+          </div>
+
+          <!-- Proof Strip -->
+          <div class="grid grid-cols-3 border-t border-white/10 pt-5 max-w-lg gap-3 sm:gap-5">
+            <div>
+              <div class="text-lg sm:text-2xl font-bold text-white tabular-nums tracking-tight">50–5,000<span class="text-blue-400">+</span></div>
+              <div class="font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-wider text-text-secondary mt-0.5">Employees</div>
+            </div>
+            <div class="border-l border-white/10 pl-3 sm:pl-5">
+              <div class="text-lg sm:text-2xl font-bold text-white tracking-tight">EPF / ETF</div>
+              <div class="font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-wider text-text-secondary mt-0.5">Native Reports</div>
+            </div>
+            <div class="border-l border-white/10 pl-3 sm:pl-5">
+              <div class="text-lg sm:text-2xl font-bold text-white tracking-tight">3-Stage</div>
+              <div class="font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-wider text-text-secondary mt-0.5">Finance Control</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Monochrome PayMaster Control Panel Preview -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl border border-white/12 bg-gradient-to-br from-[#141519] to-[#0D0E11] p-5 sm:p-6 shadow-[0_28px_70px_rgba(0,0,0,0.65)]">
+            <div class="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <Image
+                  src={payMasterLogo}
+                  alt=""
+                  width={26}
+                  height={26}
+                  densities={[1, 2, 3]}
+                  format="png"
+                  class="w-6.5 h-6.5 rounded-md object-contain shrink-0"
+                />
+                <span class="text-xs font-semibold text-white truncate">PayMaster Control View</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-zinc-300 shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                Verified
+              </span>
+            </div>
+
+            <div class="space-y-3">
+              <!-- Shift Validation Row -->
+              <div class="rounded-xl border border-white/[0.08] bg-white/[0.025] p-3.5">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-text-muted">Shift Validation</span>
+                  <span class="font-mono text-[10px] text-zinc-200 border border-white/10 bg-white/[0.04] px-2 py-0.5 rounded">0 Duty Clashes</span>
+                </div>
+                <div class="text-sm font-semibold text-white">Day, Night &amp; Extra OT Synced</div>
+                <div class="h-1.5 w-full rounded-full bg-white/10 mt-2.5 overflow-hidden">
+                  <div class="h-full w-full rounded-full bg-white/70"></div>
+                </div>
+              </div>
+
+              <!-- 3-Stage Release Row -->
+              <div class="rounded-xl border border-blue-400/25 bg-blue-500/[0.06] p-3.5">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-blue-300">Salary Release Flow</span>
+                  <span class="font-mono text-[10px] text-blue-200">3-Stage</span>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5 text-center font-mono text-[9.5px] sm:text-[10px]">
+                  <div class="rounded-md border border-white/10 bg-[#0A0A0D]/70 py-1.5 px-1 text-zinc-200">1. HR ✓</div>
+                  <div class="rounded-md border border-white/10 bg-[#0A0A0D]/70 py-1.5 px-1 text-zinc-200">2. Mgr ✓</div>
+                  <div class="rounded-md border border-blue-400/40 bg-blue-500/20 py-1.5 px-1 text-white font-semibold">3. Finance</div>
+                </div>
+              </div>
+
+              <!-- Statutory Output Row -->
+              <div class="rounded-xl border border-white/[0.08] bg-white/[0.025] p-3.5 flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-text-muted">Statutory Output</div>
+                  <div class="text-sm font-semibold text-white mt-0.5">EPF · ETF · Bank Upload</div>
+                </div>
+                <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded border border-white/10 bg-white/[0.05] text-zinc-200 shrink-0">
+                  Ready
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Core Module Explorer (Mobile 2x2 Grid → Desktop Vertical Rail) -->
+  <section class="bg-[#0F1014] text-white py-16 lg:py-20 border-b border-white/10" aria-labelledby="core-modules-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-9 max-w-2xl">
+        <p class="eyebrow-mono text-blue-400 mb-2">01 / Core System Modules</p>
+        <h2 id="core-modules-heading" class="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white mb-2">
+          Explore the Complete Payroll Lifecycle
+        </h2>
+        <p class="text-sm text-text-secondary">
+          Select any module to inspect key capabilities without endless scrolling.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start" data-pm-explorer>
+        <!-- Touch-Friendly 2x2 Mobile Tab Grid / Vertical Desktop Rail -->
+        <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-2.5" role="tablist" aria-label="PayMaster core modules">
+          {coreModules.map((mod, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              aria-controls={`pm-panel-${mod.id}`}
+              data-pm-tab={mod.id}
+              class={`pm-tab text-left rounded-xl border p-3.5 sm:p-4 min-h-[56px] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light ${
+                idx === 0
+                  ? 'border-blue-400/45 bg-blue-500/[0.10] text-white'
+                  : 'border-white/10 bg-[#111111]/80 text-text-secondary hover:border-white/25 hover:text-white'
+              }`}
+            >
+              <span class="font-mono text-[10px] uppercase tracking-wider text-blue-400 block mb-1">{mod.num}</span>
+              <span class="text-xs sm:text-sm font-semibold block leading-tight">{mod.shortTitle}</span>
+            </button>
+          ))}
+        </div>
+
+        <!-- Module Detail Stage -->
+        <div class="lg:col-span-8">
+          {coreModules.map((mod, idx) => (
+            <div
+              id={`pm-panel-${mod.id}`}
+              role="tabpanel"
+              data-pm-panel={mod.id}
+              class={`rounded-2xl border border-white/10 bg-[#111111] p-5 sm:p-7 ${idx === 0 ? '' : 'hidden'}`}
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10">
+                <span class="font-mono text-[10.5px] uppercase tracking-widest text-blue-400">Module {mod.num}</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400 border border-white/10 bg-white/[0.03] px-2.5 py-0.5 rounded-full">
+                  Core PayMaster
+                </span>
+              </div>
+
+              <h3 class="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-white mb-2">
+                {mod.title}
+              </h3>
+              <p class="text-sm text-text-secondary leading-relaxed mb-6">
+                {mod.summary}
+              </p>
+
+              <!-- 2-Column Scannable Feature Grid -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                {mod.features.map((feat) => (
+                  <div class="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4">
+                    <div class="text-sm font-semibold text-white mb-1">{feat.label}</div>
+                    <p class="text-xs text-text-secondary leading-relaxed">{feat.desc}</p>
+                  </div>
+                ))}
+              </div>
+
+              <!-- Outcome Benefit Pills -->
+              <div class="pt-4 border-t border-white/[0.08] flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-text-muted mr-1">Benefits:</span>
+                {mod.benefits.map((benefit) => (
+                  <span class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-zinc-200">
+                    <span class="text-blue-400 font-bold" aria-hidden="true">✓</span>
+                    {benefit}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Enterprise Governance & Deep Controls (Zero-JS Collapsible Accordions) -->
+  <section class="bg-[#0A0A0A] text-white py-16 lg:py-20 border-b border-white/10" aria-labelledby="governance-heading">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10 max-w-2xl">
+        <p class="eyebrow-mono text-blue-400 mb-2">02 / Enterprise Governance</p>
+        <h2 id="governance-heading" class="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white mb-2">
+          Built for Audit Controls &amp; Large-Scale Accountability
+        </h2>
+        <p class="text-sm text-text-secondary">
+          Tap any control layer below to inspect the exact workflow, approval stages, and safeguards.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        {governanceAccordions.map((section) => (
+          <details open={section.open} class="group rounded-2xl border border-white/10 bg-[#111111]/90 overflow-hidden">
+            <summary class="flex items-start sm:items-center justify-between gap-4 p-5 sm:p-6 cursor-pointer list-none min-h-[64px] hover:bg-white/[0.03] transition-colors">
+              <div class="flex items-start gap-3.5 min-w-0">
+                <span class="font-mono text-xs font-semibold text-blue-400 bg-blue-500/12 border border-blue-400/25 px-2 py-0.5 rounded shrink-0 mt-0.5 sm:mt-0">
+                  {section.num}
+                </span>
+                <div class="min-w-0">
+                  <h3 class="text-sm sm:text-base font-bold text-white leading-snug">{section.title}</h3>
+                  <p class="text-xs text-text-secondary mt-1">{section.subtitle}</p>
+                </div>
+              </div>
+              <span class="font-mono text-lg text-text-muted group-open:rotate-45 transition-transform shrink-0 leading-none pt-0.5" aria-hidden="true">+</span>
+            </summary>
+
+            <div class="px-5 sm:px-6 pb-6 pt-2 border-t border-white/[0.07]">
+              {section.type === 'workflow' && (
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 my-4">
+                  <div class="rounded-lg border border-white/10 bg-white/[0.025] p-3 text-center">
+                    <span class="font-mono text-[10px] text-text-muted block">Stage 01</span>
+                    <span class="text-xs font-semibold text-white">Request / Hold Entry</span>
+                  </div>
+                  <div class="rounded-lg border border-white/10 bg-white/[0.025] p-3 text-center">
+                    <span class="font-mono text-[10px] text-text-muted block">Stage 02</span>
+                    <span class="text-xs font-semibold text-white">Management Review</span>
+                  </div>
+                  <div class="rounded-lg border border-blue-400/35 bg-blue-500/10 p-3 text-center">
+                    <span class="font-mono text-[10px] text-blue-300 block">Stage 03</span>
+                    <span class="text-xs font-semibold text-white">Finance Bank File</span>
+                  </div>
+                </div>
+              )}
+
+              <div class={`grid grid-cols-1 ${section.items.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-3 mt-3`}>
+                {section.items.map((item) => (
+                  <div class="rounded-xl border border-white/[0.07] bg-[#0A0A0D]/70 p-4">
+                    <div class="text-xs sm:text-sm font-semibold text-white mb-1">{item.title}</div>
+                    <p class="text-xs text-text-secondary leading-relaxed">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Tightly Coupled Ecosystem Apps: WorkForce & SupplyMaster -->
+  <section class="bg-[#0F1014] text-white py-14 border-b border-white/10" aria-labelledby="companion-apps-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-7">
+        <p class="eyebrow-mono text-blue-400 mb-2">PayMaster Ecosystem</p>
+        <h2 id="companion-apps-heading" class="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white">
+          Tightly Coupled Companion Apps
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- WorkForce Companion Card -->
+        <a
+          href="/solutions/workforce"
+          class="group rounded-2xl border border-white/10 bg-gradient-to-br from-[#141720] to-[#0D0E12] hover:border-blue-400/40 p-6 flex flex-col justify-between transition-all"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl border border-white/10 bg-[#0A0A0D]">
+                <Image src={payMasterLogo} alt="TechSeed PayMaster logo" width={24} height={24} densities={[1, 2, 3]} format="png" class="w-6 h-6 rounded object-contain" />
+                <span class="font-mono text-xs text-blue-400" aria-hidden="true">↔</span>
+                <Image src={workForceLogo} alt="TechSeed WorkForce logo" width={24} height={24} densities={[1, 2, 3]} format="png" class="w-6 h-6 rounded object-contain bg-white/[0.04]" />
+              </div>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-blue-300 border border-blue-400/30 bg-blue-500/12 px-2.5 py-0.5 rounded-full">
+                Field Ops
+              </span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">TechSeed WorkForce</h3>
+            <p class="text-sm text-text-secondary leading-relaxed mb-4">
+              Shift attendance, cadre guardrails, Hik-Connect biometrics, geofenced visits, Wialon fleet tracking &amp; bilingual advance vouchers synced live to PayMaster.
+            </p>
+          </div>
+          <span class="text-xs font-semibold text-blue-400 group-hover:text-blue-300 transition-colors">
+            Explore TechSeed WorkForce →
+          </span>
+        </a>
+
+        <!-- SupplyMaster Companion Card -->
+        <a
+          href="/solutions/supplymaster"
+          class="group rounded-2xl border border-white/10 bg-gradient-to-br from-[#141720] to-[#0D0E12] hover:border-blue-400/40 p-6 flex flex-col justify-between transition-all"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl border border-white/10 bg-[#0A0A0D]">
+                <Image src={payMasterLogo} alt="TechSeed PayMaster logo" width={24} height={24} densities={[1, 2, 3]} format="png" class="w-6 h-6 rounded object-contain" />
+                <span class="font-mono text-xs text-blue-400" aria-hidden="true">↔</span>
+                <span class="w-6 h-6 rounded bg-white/95 p-0.5 flex items-center justify-center shrink-0">
+                  <Image src={supplyMasterLogo} alt="TechSeed SupplyMaster logo" width={22} height={22} densities={[1, 2, 3]} format="png" class="w-full h-full object-contain" />
+                </span>
+              </div>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-blue-300 border border-blue-400/30 bg-blue-500/12 px-2.5 py-0.5 rounded-full">
+                Procurement &amp; Stock
+              </span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">TechSeed SupplyMaster</h3>
+            <p class="text-sm text-text-secondary leading-relaxed mb-4">
+              3-level PO approvals, SSCL/VAT purchasing, GRN/SRN gatekeeping, uniform loans (outbox payroll deductions) &amp; barrack/site issuance synced to PayMaster.
+            </p>
+          </div>
+          <span class="text-xs font-semibold text-blue-400 group-hover:text-blue-300 transition-colors">
+            Explore TechSeed SupplyMaster →
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Optional Attachable Modules -->
+  <section class="bg-[#0F1014] text-white py-16 lg:py-20 border-b border-white/10" aria-labelledby="optional-modules-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
+        <div class="max-w-2xl">
+          <p class="eyebrow-mono text-blue-400 mb-2">03 / Modular Expansion</p>
+          <h2 id="optional-modules-heading" class="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white mb-1.5">
+            Optional Attachable Modules
+          </h2>
+          <p class="text-sm text-text-secondary">
+            Start with core PayMaster and plug in operational modules as your organization grows.
+          </p>
+        </div>
+        <a href="/contact?intent=demo" class="text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors shrink-0">
+          Customize Your Bundle →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        {optionalModules.map((mod) => (
+          <div class="flex items-start gap-3.5 p-5 rounded-xl border border-white/10 bg-[#111111]/85">
+            <div class="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/10 text-zinc-200 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={mod.icon} />
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold text-white mb-1">{mod.title}</h3>
+              <p class="text-xs text-text-secondary leading-relaxed">{mod.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. AEO FAQ Accordions -->
+  <section class="bg-[#0A0A0A] text-white py-16 lg:py-20 border-b border-white/10" aria-labelledby="pm-faq-heading">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <p class="eyebrow-mono text-blue-400 mb-2">FAQ</p>
+        <h2 id="pm-faq-heading" class="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white">
+          Frequently Asked Questions
+        </h2>
+      </div>
+
+      <div class="divide-y divide-white/10 border-y border-white/10">
+        {faqs.map((faq) => (
+          <details class="group py-4">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-sm font-semibold text-white hover:text-blue-300 transition-colors min-h-[32px]">
+              <span>{faq.q}</span>
+              <span class="font-mono text-base text-text-muted group-open:rotate-45 transition-transform shrink-0" aria-hidden="true">+</span>
+            </summary>
+            <p class="pt-3 pr-6 text-sm text-text-secondary leading-relaxed">
+              {faq.a}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Explore Other Solutions -->
+  <section class="bg-[#0F1014] text-white py-16" aria-labelledby="other-solutions-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="eyebrow-mono text-blue-400 mb-2">More Capabilities</p>
+          <h2 id="other-solutions-heading" class="text-2xl font-bold tracking-[-0.025em] text-white">
+            Explore Other Solutions
+          </h2>
+        </div>
+        <a href="/solutions" class="text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors">
+          View All Solutions →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+        {otherServices.map((other) => (
+          <a
+            href={`/solutions/${other.id}`}
+            class="group p-5 rounded-xl border border-white/10 bg-[#111111]/90 hover:border-white/25 hover:bg-[#15161A] transition-all flex flex-col justify-between"
+          >
+            <div>
+              <div class="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/10 text-zinc-300 group-hover:text-white flex items-center justify-center mb-3.5 transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={other.data.icon} />
+              </div>
+              <h3 class="text-sm font-semibold text-white mb-1">{other.data.title}</h3>
+              <p class="text-xs text-text-secondary line-clamp-2 leading-relaxed">{other.data.description}</p>
+            </div>
+            <span class="mt-4 text-xs font-medium text-blue-400 group-hover:text-blue-300 transition-colors">
+              Explore →
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaSection />
+</Layout>
+
+<script>
+  let pmController: AbortController | null = null;
+
+  const initPayMasterExplorer = () => {
+    if (pmController) pmController.abort();
+    const explorer = document.querySelector('[data-pm-explorer]');
+    if (!explorer) return;
+
+    pmController = new AbortController();
+    const { signal } = pmController;
+
+    const tabs = Array.from(explorer.querySelectorAll<HTMLButtonElement>('[data-pm-tab]'));
+    const panels = Array.from(explorer.querySelectorAll<HTMLElement>('[data-pm-panel]'));
+
+    const activate = (id: string) => {
+      tabs.forEach((tab) => {
+        const isActive = tab.getAttribute('data-pm-tab') === id;
+        tab.setAttribute('aria-selected', String(isActive));
+        tab.classList.toggle('border-blue-400/45', isActive);
+        tab.classList.toggle('bg-blue-500/[0.10]', isActive);
+        tab.classList.toggle('text-white', isActive);
+        tab.classList.toggle('border-white/10', !isActive);
+        tab.classList.toggle('bg-[#111111]/80', !isActive);
+        tab.classList.toggle('text-text-secondary', !isActive);
+      });
+
+      panels.forEach((panel) => {
+        panel.classList.toggle('hidden', panel.getAttribute('data-pm-panel') !== id);
+      });
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener(
+        'click',
+        () => {
+          const targetId = tab.getAttribute('data-pm-tab');
+          if (targetId) activate(targetId);
+        },
+        { signal }
+      );
+    });
+  };
+
+  document.addEventListener('astro:page-load', initPayMasterExplorer);
+  document.addEventListener('astro:before-swap', () => {
+    if (pmController) {
+      pmController.abort();
+      pmController = null;
+    }
+  });
+</script>

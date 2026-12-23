@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  width?: number;
+  height?: number;
+  class?: string;
+}
+
+const { src, alt, width, height, class: className = '' } = Astro.props;
+---
+
+<!-- 
+  Astro's Native Image Component
+  Optimized specifically for Hero / Above-The-Fold assets.
+  - format="avif" for highest compression
+  - loading="eager" because it's above the fold
+  - fetchpriority="high" to prioritize over other assets
+  - decodig="sync" to prevent flickering
+-->
+<Image 
+  src={src} 
+  alt={alt}
+  width={width}
+  height={height}
+  format="avif"
+  quality={80}
+  loading="eager"
+  fetchpriority="high"
+  decoding="sync"
+  class={`object-cover ${className}`}
+/>

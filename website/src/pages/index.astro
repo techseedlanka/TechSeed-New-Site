@@ -1,0 +1,274 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SolutionsGrid from '../components/SolutionsGrid.astro';
+import WhyChooseUs from '../components/WhyChooseUs.astro';
+import Stats from '../components/Stats.astro';
+import IndustriesWeServe from '../components/IndustriesWeServe.astro';
+import Process from '../components/Process.astro';
+import Testimonials from '../components/Testimonials.astro';
+import CtaSection from '../components/CtaSection.astro';
+import ClientLogoStrip from '../components/ClientLogoStrip.astro';
+
+// Load all 12 verified client logos with explicit proper company display names
+const rawLogos = import.meta.glob<{ default: ImageMetadata }>('../data/client_logos/*.{png,jpg,jpeg,svg,webp}', { eager: true });
+const clientNameMap: Record<string, string> = {
+  'athene.png': 'Athene Guard Security',
+  'clad.png': 'Clad In Iron Security',
+  'dilshan drapers.png': 'Dilshan Drapers',
+  'gss.png': 'Gajashakthi Securities',
+  'logo_guards_affronte.png': 'Guards Affronte',
+  'logo4.png': 'Helee Lanka Security',
+  'logog.png': 'Vigilant Security',
+  'logoneo.png': 'NEO Security',
+  'mkmlogo.png': 'MKM Security',
+  'php_logo.jpg': 'Power Hand Plantation',
+  'poslogo.png': 'Delish Grand Restaurant',
+  'wd_logonew.png': 'Western Digital Computers'
+};
+
+const parsedLogos = Object.entries(rawLogos).map(([path, module]) => {
+  const fileName = path.split('/').pop() || '';
+  const key = fileName.toLowerCase();
+  const fallbackName = fileName
+    .split('.')
+    .slice(0, -1)
+    .join('.')
+    .replace(/[_-]+/g, ' ')
+    .trim();
+  return {
+    name: clientNameMap[key] || fallbackName,
+    src: module.default
+  };
+});
+---
+
+<Layout
+  title="Custom Software Engineering & Business Systems"
+  description="TechSeed Lanka is a custom software and digital transformation agency building tailored platforms and connected Payroll, Inventory, and POS systems for Sri Lankan SMEs and enterprises."
+  aeoSummary="TechSeed Lanka is a Sri Lankan custom software and digital transformation agency founded in 2015, delivering tailored software platforms alongside ready-made Payroll & HR, Field Operations, Inventory, Patrol Monitoring, Restaurant POS, and Retail POS systems for over 50 businesses."
+>
+  <!-- Hero Section (Obsidian Dark Architectural Grid, Zero Stock Photos) -->
+  <section class="relative bg-[#0A0A0A] text-white pt-28 pb-10 border-b border-white/10 overflow-hidden">
+    <!-- Subtle Architectural Grid -->
+    <div
+      class="absolute inset-0 bg-grid-dark pointer-events-none"
+      style="mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 30%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 30%, transparent 100%);"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Subtle Electric Blue Radial Glow -->
+    <div
+      class="absolute -top-40 right-1/4 w-[760px] h-[460px] rounded-full bg-primary-light/15 blur-[130px] pointer-events-none"
+      aria-hidden="true"
+    ></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center py-8 lg:py-14">
+
+        <!-- Left Editorial Column -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2.5 px-3 py-1 border border-white/15 bg-white/[0.03] font-mono text-[11px] uppercase tracking-widest text-blue-400 mb-7">
+            <span class="w-1.5 h-1.5 rounded-full bg-blue-400" aria-hidden="true"></span>
+            Est. 2015 · Sri Lanka
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-[3.75rem] font-extrabold tracking-[-0.035em] leading-[1.06] text-white mb-6">
+            Custom Software. <span class="text-text-secondary">Built to Run Your Business.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-text-secondary leading-relaxed max-w-2xl mb-9">
+            We engineer tailored software and digital transformation systems for Sri Lankan enterprises — backed by ready-made Payroll, Inventory, and POS platforms proven since 2015.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 mb-12">
+            <a
+              href="/contact?intent=custom"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-white text-[#0A0A0A] hover:bg-slate-200 px-6 py-3 text-sm font-semibold tracking-tight transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A]"
+            >
+              Scope a Custom Project
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="/solutions"
+              class="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.08] hover:border-white/25 text-white px-6 py-3 text-sm font-semibold tracking-tight transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A]"
+            >
+              Explore Solutions
+            </a>
+          </div>
+
+          <!-- Compact Architectural Proof Strip -->
+          <div class="grid grid-cols-3 border-t border-white/10 pt-6 max-w-lg gap-4">
+            <div>
+              <div class="text-2xl font-bold text-white tabular-nums tracking-tight">11<span class="text-blue-400">+</span></div>
+              <div class="font-mono text-[10.5px] uppercase tracking-wider text-text-secondary mt-0.5">Years</div>
+            </div>
+            <div class="border-l border-white/10 pl-4">
+              <div class="text-2xl font-bold text-white tabular-nums tracking-tight">70<span class="text-blue-400">+</span></div>
+              <div class="font-mono text-[10.5px] uppercase tracking-wider text-text-secondary mt-0.5">Systems Delivered</div>
+            </div>
+            <div class="border-l border-white/10 pl-4">
+              <div class="text-2xl font-bold text-white tabular-nums tracking-tight">50<span class="text-blue-400">+</span></div>
+              <div class="font-mono text-[10.5px] uppercase tracking-wider text-text-secondary mt-0.5">Clients</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual: Executive Business Pulse (Option 1, Pure Zero-JS) -->
+        <div class="lg:col-span-5 relative py-6">
+          <!-- Floating Top-Right Outcome Pill -->
+          <div class="hero-float-pill absolute top-0 right-0 sm:-right-3 z-20 flex items-center gap-2.5 rounded-xl border border-blue-400/35 bg-[#12161F]/95 px-3.5 py-2.5 shadow-[0_18px_40px_rgba(0,0,0,0.55)] backdrop-blur-md">
+            <div class="w-6 h-6 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-400 flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-white leading-tight">-75% Manual Work</div>
+              <div class="text-[10.5px] text-text-secondary leading-tight mt-0.5">Automated monthly ops</div>
+            </div>
+          </div>
+
+          <!-- Main Glass Dashboard Card -->
+          <div class="relative z-10 rounded-2xl border border-white/12 bg-gradient-to-br from-[#16181E]/95 to-[#0E0F13]/95 p-6 shadow-[0_32px_80px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl">
+            <!-- Header -->
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div>
+                <h2 class="text-sm font-semibold text-white tracking-[-0.01em]">Executive Business Pulse</h2>
+                <p class="text-xs text-text-muted mt-0.5">Unified view across branches &amp; departments</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-emerald-400 shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34D399]" aria-hidden="true"></span>
+                Live
+              </span>
+            </div>
+
+            <!-- KPI Row -->
+            <div class="flex items-baseline gap-3 mb-2">
+              <span class="text-3xl font-extrabold tracking-[-0.03em] text-white tabular-nums">99.9%</span>
+              <span class="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-400">
+                ↑ Operational Clarity
+              </span>
+            </div>
+
+            <!-- Smooth Upward Trend Sparkline (Zero-JS SVG) -->
+            <div class="h-28 -mx-1 my-2 mb-5" aria-hidden="true">
+              <svg viewBox="0 0 420 120" fill="none" preserveAspectRatio="none" class="w-full h-full block">
+                <defs>
+                  <linearGradient id="heroPulseFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.38" />
+                    <stop offset="100%" stop-color="#3B82F6" stop-opacity="0" />
+                  </linearGradient>
+                  <linearGradient id="heroPulseStroke" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#60A5FA" />
+                    <stop offset="100%" stop-color="#34D399" />
+                  </linearGradient>
+                </defs>
+                <line x1="0" y1="30" x2="420" y2="30" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" />
+                <line x1="0" y1="70" x2="420" y2="70" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" />
+                <path d="M0 98 C50 96, 85 78, 130 72 C175 66, 200 44, 250 48 C300 52, 330 24, 375 20 L420 16 L420 120 L0 120 Z" fill="url(#heroPulseFill)" />
+                <path d="M0 98 C50 96, 85 78, 130 72 C175 66, 200 44, 250 48 C300 52, 330 24, 375 20 L420 16" stroke="url(#heroPulseStroke)" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="375" cy="20" r="4.5" fill="#34D399" />
+                <circle cx="375" cy="20" r="10" fill="#34D399" fill-opacity="0.18" />
+              </svg>
+            </div>
+
+            <!-- 3 Calm Business Status Rows -->
+            <div class="grid gap-2.5">
+              <a
+                href="/solutions/payroll-hr"
+                class="group flex items-center justify-between gap-3 rounded-xl border border-white/[0.07] bg-white/[0.03] hover:border-blue-400/35 hover:bg-white/[0.06] px-3.5 py-3 transition-colors duration-200"
+              >
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-8 h-8 rounded-lg border border-blue-400/25 bg-blue-500/15 text-blue-400 flex items-center justify-center shrink-0" aria-hidden="true">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-[13px] font-semibold text-white group-hover:text-blue-300 transition-colors">Monthly Payroll</div>
+                    <div class="text-[11.5px] text-text-secondary truncate">240 Staff · EPF / ETF &amp; Tax ready</div>
+                  </div>
+                </div>
+                <span class="text-[11px] font-semibold text-emerald-400 whitespace-nowrap">Compliant</span>
+              </a>
+
+              <a
+                href="/solutions/retail-pos"
+                class="group flex items-center justify-between gap-3 rounded-xl border border-white/[0.07] bg-white/[0.03] hover:border-blue-400/35 hover:bg-white/[0.06] px-3.5 py-3 transition-colors duration-200"
+              >
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-8 h-8 rounded-lg border border-blue-400/25 bg-blue-500/15 text-blue-400 flex items-center justify-center shrink-0" aria-hidden="true">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-[13px] font-semibold text-white group-hover:text-blue-300 transition-colors">Multi-Branch Sales</div>
+                    <div class="text-[11.5px] text-text-secondary truncate">12 Outlets · Stock &amp; orders synced</div>
+                  </div>
+                </div>
+                <span class="text-[11px] font-semibold text-blue-400 whitespace-nowrap">Live</span>
+              </a>
+
+              <a
+                href="/solutions/supplymaster"
+                class="group flex items-center justify-between gap-3 rounded-xl border border-white/[0.07] bg-white/[0.03] hover:border-blue-400/35 hover:bg-white/[0.06] px-3.5 py-3 transition-colors duration-200"
+              >
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-8 h-8 rounded-lg border border-blue-400/25 bg-blue-500/15 text-blue-400 flex items-center justify-center shrink-0" aria-hidden="true">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-[13px] font-semibold text-white group-hover:text-blue-300 transition-colors">Procurement &amp; Stock</div>
+                    <div class="text-[11.5px] text-text-secondary truncate">3-level PO approvals &amp; stock synced</div>
+                  </div>
+                </div>
+                <span class="text-[11px] font-semibold text-emerald-400 whitespace-nowrap">Controlled</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Floating Bottom-Left Compliance Pill -->
+          <div class="hero-float-pill hero-float-delayed absolute bottom-0 left-0 sm:-left-3 z-20 rounded-xl border border-white/15 bg-[#12161F]/95 px-3.5 py-2.5 shadow-[0_18px_40px_rgba(0,0,0,0.55)] backdrop-blur-md">
+            <div class="text-xs font-bold text-white leading-tight font-mono tracking-wide">EPF · ETF · APIT</div>
+            <div class="text-[10.5px] text-text-secondary leading-tight mt-0.5">Built for Sri Lankan compliance</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Trusted By Label & Logo Strip -->
+      <div class="pt-10 border-t border-white/10">
+        <div class="flex items-center gap-4 mb-2">
+          <span class="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-text-secondary">
+            Trusted by 50+ Sri Lankan Businesses
+          </span>
+          <div class="h-px flex-grow bg-white/10" aria-hidden="true"></div>
+        </div>
+        <ClientLogoStrip logos={parsedLogos} />
+      </div>
+    </div>
+  </section>
+
+  <SolutionsGrid />
+  <WhyChooseUs />
+  <Stats />
+  <IndustriesWeServe />
+  <Process />
+  <Testimonials />
+  <CtaSection />
+</Layout>
+
+<style>
+  @keyframes heroFloatSoft {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  .hero-float-pill {
+    animation: heroFloatSoft 4.5s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .hero-float-delayed {
+    animation-delay: 1.5s;
+  }
+</style>

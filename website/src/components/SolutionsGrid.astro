@@ -1,0 +1,206 @@
+---
+import { Image } from 'astro:assets';
+import payMasterLogo from '../assets/logos/PayMaster.png';
+import pointGuardLogo from '../assets/logos/PointGuard.png';
+import dineStreamLogo from '../assets/logos/DineStream.png';
+import supplyMasterLogo from '../assets/logos/SupplyMaster.png';
+import { getProductLogo } from '../utils/productLogos';
+
+const techSeedPosLogo = getProductLogo('TechSeedPos.png');
+
+const readyMadeSolutions = [
+  {
+    title: "TechSeed PayMaster",
+    tag: "Flagship",
+    description: "Payroll & shift workforce for 50–5,000+ staff.",
+    link: "/solutions/payroll-hr",
+    logo: payMasterLogo,
+    logoAlt: "TechSeed PayMaster logo",
+    icon: `<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>`
+  },
+  {
+    title: "TechSeed PointGuard",
+    tag: "Patrol App",
+    description: "GPS & QR guard patrolling with live client portal.",
+    link: "/solutions/pointguard",
+    logo: pointGuardLogo,
+    logoAlt: "TechSeed PointGuard logo",
+    icon: `<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>`
+  },
+  {
+    title: "TechSeed DineStream",
+    tag: "Restaurant POS",
+    description: "6-channel POS, KOT/BOT, Bain-Marie & 4-tab P&L.",
+    link: "/solutions/restaurant-pos",
+    logo: dineStreamLogo,
+    logoAlt: "TechSeed DineStream logo",
+    logoBg: "bg-white/95 p-1",
+    icon: `<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>`
+  },
+  {
+    title: "TechSeed POS",
+    tag: "Retail POS",
+    description: "4 GB RAM retail POS, Sinhala receipts, LAN/Cloud & mobile.",
+    link: "/solutions/retail-pos",
+    logo: techSeedPosLogo,
+    logoAlt: "TechSeed POS logo",
+    icon: `<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>`
+  },
+  {
+    title: "TechSeed SupplyMaster",
+    tag: "Inventory",
+    description: "3-level PO approvals, GRN & uniform issuance.",
+    link: "/solutions/supplymaster",
+    logo: supplyMasterLogo,
+    logoAlt: "TechSeed SupplyMaster logo",
+    logoBg: "bg-white/95 p-1",
+    icon: `<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>`
+  },
+  {
+    title: "Web Development",
+    description: "High-speed websites built to convert leads.",
+    link: "/solutions/web-development",
+    icon: `<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/>`
+  }
+];
+---
+
+<section id="capabilities" class="bg-[#0A0A0A] text-white py-16 lg:py-20 relative overflow-hidden border-t border-white/10" aria-labelledby="solutions-heading">
+  <div class="absolute top-0 right-1/4 w-[480px] h-[220px] rounded-full bg-blue-600/10 blur-[110px] pointer-events-none" aria-hidden="true"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+    <!-- Compact Editorial Header -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 scroll-reveal">
+      <div>
+        <p class="eyebrow-mono text-blue-400 mb-2">01 / Capabilities</p>
+        <h2 id="solutions-heading" class="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white leading-tight">
+          Custom Engineering, Backed by Proven Products
+        </h2>
+      </div>
+      <a
+        href="/solutions"
+        class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors shrink-0"
+      >
+        View All Solutions <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <!-- Option A — Top Compact Horizontal Lead Banner -->
+    <a
+      href="/solutions/custom-software"
+      class="group grid grid-cols-1 lg:grid-cols-12 gap-6 items-center p-6 lg:p-7 rounded-2xl bg-gradient-to-br from-[#141519] to-[#0D0E11] border border-white/12 hover:border-white/25 transition-all duration-200 mb-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light"
+    >
+      <!-- Left Info -->
+      <div class="lg:col-span-7">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/10 text-zinc-200 group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" />
+            </svg>
+          </div>
+          <span class="inline-flex items-center rounded-full px-2.5 py-0.5 border border-blue-400/30 bg-blue-500/12 font-mono text-[10px] uppercase tracking-wider text-blue-300">
+            Core Agency
+          </span>
+        </div>
+
+        <h3 class="text-xl md:text-2xl font-bold tracking-[-0.025em] text-white mb-2">
+          Custom Software &amp; Digital Transformation
+        </h3>
+        <p class="text-sm text-text-secondary leading-relaxed max-w-xl mb-4">
+          Tailored web, desktop, and cloud platforms engineered around your exact operations.
+        </p>
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 group-hover:text-blue-300 transition-colors">
+          Scope a Project <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">→</span>
+        </span>
+      </div>
+
+      <!-- Right Compact Monochrome App-Window Preview -->
+      <div class="lg:col-span-5">
+        <div class="rounded-xl border border-white/10 bg-[#0A0A0C]/95 overflow-hidden">
+          <div class="flex items-center justify-between px-3.5 py-2 border-b border-white/[0.08] bg-white/[0.02]">
+            <div class="flex items-center gap-1.5" aria-hidden="true">
+              <span class="w-2 h-2 rounded-full bg-white/15"></span>
+              <span class="w-2 h-2 rounded-full bg-white/15"></span>
+              <span class="w-2 h-2 rounded-full bg-white/15"></span>
+            </div>
+            <span class="font-mono text-[9.5px] text-text-muted">custom-workflow.app</span>
+            <span class="inline-flex items-center gap-1 font-mono text-[9.5px] text-zinc-300">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+              Live
+            </span>
+          </div>
+          <div class="p-3.5 grid gap-2.5">
+            <div class="flex items-center justify-between gap-3 rounded-lg border border-white/[0.07] bg-white/[0.02] px-3 py-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="font-mono text-[10px] text-zinc-400">01</span>
+                <span class="text-xs font-medium text-zinc-200 truncate">Workflow &amp; API Sync</span>
+              </div>
+              <span class="font-mono text-[10px] text-zinc-400 shrink-0">Automated</span>
+            </div>
+            <div class="flex items-center justify-between gap-3 rounded-lg border border-blue-400/25 bg-blue-500/[0.06] px-3 py-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="font-mono text-[10px] text-blue-300">02</span>
+                <span class="text-xs font-medium text-white truncate">Live Executive Visibility</span>
+              </div>
+              <span class="font-mono text-[10px] text-blue-300 shrink-0">Real-Time</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Option A — Bottom 6 Clean Compact Product Cards (Balanced 3x2 Grid) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+      {readyMadeSolutions.map((solution) => (
+        <a
+          href={solution.link}
+          class="group flex flex-col justify-between p-5 rounded-xl bg-[#111111]/90 hover:bg-[#15161A] border border-white/10 hover:border-white/25 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              {solution.logo ? (
+                <div class="shrink-0" transition:name={`product-logo-${solution.link.split('/').pop()}`}>
+                  <Image
+                    src={solution.logo}
+                    alt={solution.logoAlt || `${solution.title} logo`}
+                    width={36}
+                    height={36}
+                    densities={[1, 2, 3]}
+                    format="png"
+                    class={`w-9 h-9 rounded-lg object-contain border border-white/10 shrink-0 ${solution.logoBg || 'bg-white/[0.04]'}`}
+                  />
+                </div>
+              ) : (
+                <div
+                  transition:name={`product-logo-${solution.link.split('/').pop()}`}
+                  class="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/10 text-zinc-300 group-hover:text-white group-hover:border-white/25 flex items-center justify-center shrink-0 transition-colors"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={solution.icon} />
+                </div>
+              )}
+              {solution.tag && (
+                <span class="inline-flex items-center rounded-full px-2 py-0.5 border border-blue-400/30 bg-blue-500/12 font-mono text-[9px] uppercase tracking-wider text-blue-300">
+                  {solution.tag}
+                </span>
+              )}
+            </div>
+
+            <h3 class="text-sm font-semibold tracking-[-0.015em] text-white mb-1.5">
+              {solution.title}
+            </h3>
+            <p class="text-xs text-text-secondary leading-relaxed">
+              {solution.description}
+            </p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs">
+            <span class="font-medium text-zinc-400 group-hover:text-blue-400 transition-colors">Explore</span>
+            <span class="text-zinc-500 group-hover:text-blue-400 group-hover:translate-x-0.5 transition-all" aria-hidden="true">→</span>
+          </div>
+        </a>
+      ))}
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,142 @@
+---
+import { Image } from 'astro:assets';
+
+import imgHospitality from '../assets/images/industry_hospitality_1785081536031.png';
+import imgRetail from '../assets/images/industry_retail_1785081547667.png';
+import imgManufacturing from '../assets/images/industry_manufacturing_1785081580839.png';
+import imgSecurity from '../assets/images/industry_security_1785081590729.png';
+import imgFinance from '../assets/images/industry_finance_1785081558931.png';
+import imgHealthcare from '../assets/images/industry_healthcare_1785081569267.png';
+
+const featuredIndustries = [
+  {
+    name: "Hospitality & Dining",
+    tag: "POS & Shifts",
+    focus: "Order speed, kitchen display & staff rosters",
+    image: imgHospitality,
+    alt: "Hospitality and restaurant operations powered by TechSeed software"
+  },
+  {
+    name: "Retail & Chains",
+    tag: "Multi-Branch",
+    focus: "Live stock sync & fast barcode checkout",
+    image: imgRetail,
+    alt: "Modern retail chain operations powered by TechSeed Retail POS"
+  },
+  {
+    name: "Manufacturing",
+    tag: "ERP & Payroll",
+    focus: "Production workflows & factory payroll automation",
+    image: imgManufacturing,
+    alt: "Industrial manufacturing digital transformation with TechSeed"
+  },
+  {
+    name: "Security & Manpower",
+    tag: "Workforce",
+    focus: "Large-scale shift attendance & mass payroll",
+    image: imgSecurity,
+    alt: "Security and manpower workforce scheduling software"
+  },
+  {
+    name: "Finance & Services",
+    tag: "Compliance",
+    focus: "Audit-ready books & statutory tax reporting",
+    image: imgFinance,
+    alt: "Financial services automation and enterprise software systems"
+  },
+  {
+    name: "Healthcare & Clinics",
+    tag: "Operations",
+    focus: "Rostering, billing & clinic administration",
+    image: imgHealthcare,
+    alt: "Healthcare clinic operations and staff management software"
+  }
+];
+
+const additionalSectors = [
+  "E-Commerce",
+  "Travel & Tourism",
+  "Automotive",
+  "Media & Publishing",
+  "Printing & Packaging"
+];
+---
+
+<section class="bg-[#0F1014] text-white py-16 lg:py-20 border-t border-white/10" aria-labelledby="industries-heading">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Left-Aligned Editorial Header -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9 scroll-reveal">
+      <div class="max-w-2xl">
+        <p class="eyebrow-mono text-blue-400 mb-2">03 / Industries</p>
+        <h2 id="industries-heading" class="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white leading-tight">
+          Built for Sri Lanka's Real-World Sectors
+        </h2>
+      </div>
+      <a
+        href="/industries"
+        class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors shrink-0"
+      >
+        View All 11 Industries <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <!-- 6 Cinematic Photo Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+      {featuredIndustries.map((industry) => (
+        <a
+          href="/industries"
+          class="group relative h-52 sm:h-56 rounded-xl overflow-hidden border border-white/10 hover:border-blue-400/40 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light"
+        >
+          <Image
+            src={industry.image}
+            alt={industry.alt}
+            width={640}
+            height={420}
+            format="avif"
+            loading="lazy"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          />
+          <!-- Cinematic Dark Overlay -->
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/55 to-[#0A0A0A]/15" aria-hidden="true"></div>
+
+          <!-- Top Pill -->
+          <div class="absolute top-4 left-4">
+            <span class="inline-flex items-center rounded-full px-2.5 py-1 bg-[#0A0A0A]/75 backdrop-blur-md border border-white/15 font-mono text-[10px] uppercase tracking-wider text-blue-300">
+              {industry.tag}
+            </span>
+          </div>
+
+          <!-- Bottom Copy -->
+          <div class="absolute bottom-0 left-0 right-0 p-4">
+            <h3 class="text-base font-bold tracking-[-0.015em] text-white mb-0.5 group-hover:text-blue-200 transition-colors">
+              {industry.name}
+            </h3>
+            <p class="text-xs text-zinc-300 leading-snug">
+              {industry.focus}
+            </p>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <!-- Compact Remaining Sectors Strip -->
+    <div class="rounded-xl border border-white/10 bg-[#111111]/80 px-5 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="font-mono text-[10.5px] uppercase tracking-wider text-text-muted mr-2">Also Serving</span>
+        {additionalSectors.map((sector) => (
+          <span class="px-3 py-1 rounded-full border border-white/10 bg-white/[0.03] text-xs font-medium text-zinc-300">
+            {sector}
+          </span>
+        ))}
+      </div>
+      <a
+        href="/contact?intent=custom"
+        class="text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors whitespace-nowrap"
+      >
+        Custom Industry? Let's Talk →
+      </a>
+    </div>
+
+  </div>
+</section>

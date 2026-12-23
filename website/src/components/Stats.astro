@@ -1,0 +1,96 @@
+---
+const stats = [
+  { value: 11, suffix: "+", label: "Years in Production" },
+  { value: 70, suffix: "+", label: "Projects Delivered" },
+  { value: 50, suffix: "+", label: "Clients Served" },
+  { value: 6, suffix: "", label: "Core Solution Lines" }
+];
+---
+
+<section class="relative py-14 lg:py-16 bg-[#0A0A0A] text-white border-t border-white/10 overflow-hidden" aria-labelledby="stats-heading">
+  <!-- Ambient Spotlight Glow -->
+  <div
+    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[220px] rounded-full bg-blue-600/15 blur-[110px] pointer-events-none"
+    aria-hidden="true"
+  ></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <h2 id="stats-heading" class="sr-only">TechSeed Lanka by the Numbers</h2>
+
+    <!-- Open, Borderless Luminous Spotlight Band -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-y-10 lg:gap-y-0 lg:divide-x lg:divide-white/10 text-center">
+      {stats.map((stat) => (
+        <div class="stat-item px-4 sm:px-8 flex flex-col items-center scroll-reveal">
+          <div class="text-4xl lg:text-5xl font-bold tracking-[-0.035em] tabular-nums mb-2 flex items-baseline">
+            <span class="sr-only">{stat.value}{stat.suffix}</span>
+            <span
+              aria-hidden="true"
+              class="stat-number bg-gradient-to-b from-white via-white to-zinc-400 bg-clip-text text-transparent"
+              data-target={stat.value}
+            >
+              {stat.value}
+            </span>
+            {stat.suffix && (
+              <span aria-hidden="true" class="text-blue-400 ml-0.5">{stat.suffix}</span>
+            )}
+          </div>
+          <p class="font-mono text-[10.5px] uppercase tracking-[0.12em] text-text-secondary">
+            {stat.label}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const initStatsAnimation = () => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const statNumbers = document.querySelectorAll('.stat-number');
+
+    // Keep SSR final target values immediately if reduced motion is enabled
+    if (prefersReducedMotion || statNumbers.length === 0) return;
+
+    statNumbers.forEach((el) => {
+      if (!el.hasAttribute('data-animated')) {
+        el.textContent = '0';
+      }
+    });
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target as HTMLElement;
+          if (el.hasAttribute('data-animated')) return;
+          el.setAttribute('data-animated', 'true');
+
+          const target = parseInt(el.getAttribute('data-target') || '0', 10);
+          const duration = 1600;
+          const startTime = performance.now();
+
+          const easeOutExpo = (t: number) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
+
+          const tick = (now: number) => {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            el.textContent = Math.round(target * easeOutExpo(progress)).toString();
+            if (progress < 1) {
+              requestAnimationFrame(tick);
+            } else {
+              el.textContent = target.toString();
+            }
+          };
+
+          requestAnimationFrame(tick);
+          obs.unobserve(el);
+        });
+      },
+      { threshold: 0.25 }
+    );
+
+    statNumbers.forEach((el) => observer.observe(el));
+  };
+
+  document.addEventListener('astro:page-load', initStatsAnimation);
+</script>

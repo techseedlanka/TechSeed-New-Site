@@ -1,0 +1,591 @@
+---
+export const prerender = true;
+
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import pointGuardLogo from '../../assets/logos/PointGuard.png';
+
+const title = "TechSeed PointGuard — Guard Patrolling, QR Checkpoints & Monitoring Platform";
+const description = "Standalone guard patrolling and security monitoring platform with GPS verification, printable QR checkpoint scanning, custom inspection checklists, proactive about-to-miss punch alerts, escalations, and a live Client Portal.";
+const aeoSummary = "TechSeed PointGuard is a standalone guard patrolling and site monitoring platform featuring GPS check-ins, printable QR checkpoint scanning, custom inspection checklists, proactive about-to-miss punch alerts, escalation workflows, and a live Client Portal.";
+
+const coreModules = [
+  {
+    id: 'patrols',
+    num: '01',
+    shortTitle: 'Patrols & QR Scans',
+    title: 'Guard Patrols, GPS Verification & QR Checkpoints',
+    summary: 'Gives security teams verifiable proof of every site visit and patrol checkpoint — complete with automatic duration tracking and live photos.',
+    features: [
+      { label: 'Location Check-In / Out', desc: 'Logs Visiting Officer and guard arrivals/departures with automatic time tracking and visit duration.' },
+      { label: 'GPS Location Verification', desc: 'Confirms physical presence at the site during check-in/out, with optional authorized non-GPS exceptions.' },
+      { label: 'QR Code Checkpoint Scans', desc: 'Guards scan on-site QR codes at specific patrol points to prove every zone and perimeter was inspected.' },
+      { label: 'Checklists & Photo Proof', desc: 'Step-by-step digital safety checklists paired with live photo capture documenting conditions or incidents.' }
+    ],
+    benefits: ['Verifiable patrol proof', 'Automatic visit durations', 'Live photo evidence']
+  },
+  {
+    id: 'monitoring',
+    num: '02',
+    shortTitle: 'Monitoring & Alerts',
+    title: 'Advanced Monitoring Dashboard & Escalations',
+    summary: 'Shifts monitoring rooms from reactive checking to proactive intervention — warning teams before scheduled patrol punches turn overdue.',
+    features: [
+      { label: 'Upcoming & About-to-Miss Alerts', desc: 'Hourly upcoming punch alerts plus early warnings (e.g., 10:45 PM alert for an 11:00 PM punch).' },
+      { label: 'Missed Punch & Escalations', desc: 'Automatically flags missed punches and escalates unresolved monitoring issues to higher-level officers.' },
+      { label: 'Real-Time Patrol Status', desc: 'Single live view of ongoing, completed, pending, and missed patrolling activities across all locations.' },
+      { label: 'KPIs & Exception Reports', desc: 'Location-, employee-, and shift-wise dashboards identifying repeat misses and low-compliance sites.' }
+    ],
+    benefits: ['Proactive interventions', 'Automated escalations', 'Shift-wise KPI clarity']
+  },
+  {
+    id: 'portal',
+    num: '03',
+    shortTitle: 'Client Portal',
+    title: 'Dedicated Client Portal & Complaint Tracking',
+    summary: 'Builds lasting corporate client trust with transparent patrolling visibility, structured complaint resolution, and downloadable reports.',
+    features: [
+      { label: 'Live Client Patrol Status', desc: 'Clients monitor ongoing patrols plus completed, pending, and missed punches across assigned sites.' },
+      { label: 'Patrolling History & Reports', desc: 'Location-wise history and downloadable patrolling summaries, missed punch, and performance reports.' },
+      { label: 'Complaint Management', desc: 'Clients submit complaints with descriptions, photos & documents and track resolution progress live.' },
+      { label: 'Internal Escalation & Alerts', desc: 'Assign, update, resolve, or escalate complaints internally with automated client notifications.' }
+    ],
+    benefits: ['Client transparency', 'Faster issue resolution', 'Downloadable proof']
+  },
+  {
+    id: 'setup',
+    num: '04',
+    shortTitle: 'Setup, Checklists & Fleet',
+    title: 'Property Setup, Printable QR Codes & Patrol Vehicles',
+    summary: 'Organize corporate clients, pin exact site coordinates, generate printable QR checkpoints, standardize checklists, and track patrol vehicles.',
+    features: [
+      { label: 'Clients, Sectors & Sites', desc: 'Structured client directory grouped by geographical sectors/zones with exact saved map coordinates.' },
+      { label: 'Printable QR Generation', desc: 'Create patrol checkpoints per site and generate printable QR codes ready for immediate field placement.' },
+      { label: 'Reusable Checklist Templates', desc: 'Standardize Fire Safety, Gate Security & Night Patrol templates plus custom site-specific checks.' },
+      { label: 'Patrol Vehicle Directory', desc: 'Link patrol vehicles with live tracking units and assign vehicles to specific Visiting Officers.' }
+    ],
+    benefits: ['Rapid site onboarding', 'Reusable templates', 'Officer vehicle tracking']
+  }
+];
+
+const accordions = [
+  {
+    num: '01',
+    title: 'Dashboard & Daily Operational Overview',
+    subtitle: 'Real-time operational counts, daily patrol progress, active visits & exceptions.',
+    open: true,
+    items: [
+      { title: 'At-a-Glance Summary', desc: 'View live operational numbers, daily patrol progress, active visits, and overall site coverage from one screen.' },
+      { title: 'Quick Status Monitoring', desc: 'Spot ongoing visits, completed inspections, and locations needing immediate supervisor attention.' }
+    ]
+  },
+  {
+    num: '02',
+    title: 'Reports, Exports & Missing Setup Audits',
+    subtitle: 'Visit histories, QR scan logs, master directories, GPS & checklist audit alerts.',
+    open: false,
+    items: [
+      { title: 'Location Visits Report', desc: 'Export detailed histories including officer names, check-in/out times, durations, checklist answers & photos.' },
+      { title: 'Checkpoint Visits Report', desc: 'Complete records of QR code patrol scans, inspection statuses, durations & attached photo evidence.' },
+      { title: 'Master Directory Reports', desc: 'Clean exportable summaries of all registered Clients, Sectors, Locations, and Checkpoints.' },
+      { title: 'GPS & Checklist Audit Logs', desc: 'Missing Setup Alerts highlight locations missing map coordinates or assigned inspection checklists.' }
+    ]
+  },
+  {
+    num: '03',
+    title: 'Team Accounts, Access Control & Security',
+    subtitle: 'Role-based permissions, profile controls, full activity logs & login protection.',
+    open: false,
+    items: [
+      { title: 'User Account Management', desc: 'Manage Admins, Managers, Visiting Officers & Report Viewers with employee details and profile photos.' },
+      { title: 'Custom Role & Permissions', desc: 'Control exactly which screens and actions each role or individual user can access.' },
+      { title: 'System Activity Logs', desc: 'Full accountability tracking who did what and when across every module for security auditing.' },
+      { title: 'Security & Holiday Settings', desc: 'Configure system-wide security rules, login protection, personal profiles & holiday calendars.' }
+    ]
+  }
+];
+
+const faqs = [
+  {
+    q: "Is TechSeed PointGuard a standalone product or does it require PayMaster?",
+    a: "TechSeed PointGuard is a completely standalone patrolling and security monitoring platform. You can deploy it independently for any security firm, facility management team, or multi-site property operation."
+  },
+  {
+    q: "How do QR code checkpoints and GPS verification work together?",
+    a: "PointGuard confirms physical presence at the facility using GPS coordinates during check-in/out, then guides guards to scan printable QR codes placed at key patrol points around the property alongside digital checklists and live photos."
+  },
+  {
+    q: "What are About-to-Miss Punch Alerts?",
+    a: "PointGuard proactively alerts monitoring staff and site personnel before a scheduled patrol punch becomes overdue — for example, notifying your control room at 10:45 PM if an 11:00 PM punch hasn't been recorded yet — and escalates unresolved misses automatically."
+  },
+  {
+    q: "Can our corporate clients view their own site patrol reports?",
+    a: "Yes. PointGuard includes a dedicated Client Portal where clients check real-time patrolling status, historical logs, missed punches, download reports, and submit or track complaints with image/document attachments."
+  },
+  {
+    q: "Can we create custom inspection checklists per site?",
+    a: "Yes. Create reusable templates (such as Fire Safety, Gate Security, or Night Patrol) and assign them across sites, adding building-specific custom inspection items where required."
+  },
+  {
+    q: "Does PointGuard help spot incomplete site setups?",
+    a: "Yes. Built-in Missing Setup Audit Reports — including the GPS Configuration Log and Locations Without Checklists Report — flag active properties that still need coordinates or checklists assigned."
+  }
+];
+
+const allServices = (await getCollection('services')).sort(
+  (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)
+);
+const otherServices = allServices.filter((s) => s.id !== 'pointguard');
+
+const siteUrl = Astro.site || new URL('https://techseed.lk');
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
+
+const schemas = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TechSeed PointGuard",
+    "description": description,
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web, iOS, Android",
+    "url": canonicalUrl,
+    "provider": {
+      "@type": "Organization",
+      "name": "TechSeed Lanka",
+      "url": siteUrl.toString()
+    },
+    "featureList": [
+      "GPS-verified check-in and check-out",
+      "Printable QR code checkpoint scanning",
+      "Reusable & site-specific inspection checklists",
+      "Hourly upcoming, about-to-miss & missed punch alerts",
+      "Automatic escalation notifications & KPI dashboards",
+      "Dedicated Client Portal with complaint tracking",
+      "Patrol vehicle directory & officer assignment"
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map((faq) => ({
+      "@type": "Question",
+      "name": faq.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.a
+      }
+    }))
+  }
+];
+---
+
+<Layout title={title} description={description} aeoSummary={aeoSummary}>
+  <script type="application/ld+json" set:html={JSON.stringify(schemas)} />
+
+  <!-- 1. Hero Section (Mobile-First 2-Column) -->
+  <section class="relative bg-[#0A0A0A] text-white pt-24 sm:pt-28 pb-14 lg:pb-16 border-b border-white/10 overflow-hidden">
+    <div
+      class="absolute inset-0 bg-grid-dark pointer-events-none"
+      style="mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%);"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="absolute -top-36 right-1/4 w-[640px] h-[360px] rounded-full bg-blue-600/15 blur-[120px] pointer-events-none"
+      aria-hidden="true"
+    ></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 font-mono text-[10.5px] uppercase tracking-wider text-text-muted mb-7">
+        <a href="/solutions" class="hover:text-white transition-colors">Solutions</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-zinc-300">TechSeed PointGuard</span>
+      </nav>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Column -->
+        <div class="lg:col-span-7">
+          <!-- Official PointGuard Logo Lockup -->
+          <div class="inline-flex flex-wrap items-center gap-3 mb-6 p-2 pr-4 rounded-2xl border border-white/10 bg-[#111111]/90">
+            <div transition:name="product-logo-pointguard" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white/[0.04] border border-white/10 p-1.5 flex items-center justify-center shrink-0">
+              <Image
+                src={pointGuardLogo}
+                alt="TechSeed PointGuard official logo"
+                width={44}
+                height={44}
+                densities={[1, 2, 3]}
+                format="png"
+                loading="eager"
+                class="w-full h-full object-contain"
+              />
+            </div>
+            <div>
+              <div class="text-sm sm:text-base font-bold tracking-[-0.02em] text-white leading-tight">TechSeed PointGuard</div>
+              <div class="font-mono text-[10px] uppercase tracking-wider text-blue-400 mt-0.5">Standalone Patrol Platform</div>
+            </div>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold tracking-[-0.035em] leading-[1.08] text-white mb-5">
+            Verifiable Guard Patrolling, <span class="text-text-secondary">QR Checkpoints &amp; Client Transparency.</span>
+          </h1>
+
+          <!-- Answer-First AEO Node -->
+          <div class="aeo-summary-box border border-white/10 border-l-2 border-l-blue-500 bg-[#111111]/85 p-4 rounded-r-xl mb-7 max-w-2xl">
+            <p class="text-sm text-zinc-200 leading-relaxed">
+              {aeoSummary}
+            </p>
+          </div>
+
+          <!-- Mobile-Friendly CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-9">
+            <a
+              href="/contact?intent=demo"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-white text-[#0A0A0A] hover:bg-slate-200 px-6 py-3 text-sm font-semibold transition-colors"
+            >
+              Book a Live Demo <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="https://wa.me/94772405177"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.08] text-white px-6 py-3 text-sm font-medium transition-colors"
+            >
+              WhatsApp Direct
+            </a>
+          </div>
+
+          <!-- Proof Strip -->
+          <div class="grid grid-cols-3 border-t border-white/10 pt-5 max-w-lg gap-3 sm:gap-5">
+            <div>
+              <div class="text-lg sm:text-2xl font-bold text-white tracking-tight">GPS + QR</div>
+              <div class="font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-wider text-text-secondary mt-0.5">Verified</div>
+            </div>
+            <div class="border-l border-white/10 pl-3 sm:pl-5">
+              <div class="text-lg sm:text-2xl font-bold text-white tracking-tight">Proactive</div>
+              <div class="font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-wider text-text-secondary mt-0.5">Punch Alerts</div>
+            </div>
+            <div class="border-l border-white/10 pl-3 sm:pl-5">
+              <div class="text-lg sm:text-2xl font-bold text-white tracking-tight">Portal</div>
+              <div class="font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-wider text-text-secondary mt-0.5">Client Access</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Monochrome Live Patrol Monitor Preview -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl border border-white/12 bg-gradient-to-br from-[#141519] to-[#0D0E11] p-5 sm:p-6 shadow-[0_28px_70px_rgba(0,0,0,0.65)]">
+            <div class="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-6.5 h-6.5 rounded-md bg-white/[0.04] border border-white/10 p-1 flex items-center justify-center shrink-0">
+                  <Image src={pointGuardLogo} alt="" width={20} height={20} densities={[1, 2, 3]} format="png" class="w-full h-full object-contain" />
+                </div>
+                <span class="text-xs font-semibold text-white truncate">PointGuard Patrol Monitor</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-zinc-300 shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                Live
+              </span>
+            </div>
+
+            <div class="space-y-3">
+              <div class="rounded-xl border border-white/[0.08] bg-white/[0.025] p-3.5">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-text-muted">Active Patrol Coverage</span>
+                  <span class="font-mono text-[10px] text-zinc-200 border border-white/10 bg-white/[0.04] px-2 py-0.5 rounded">QR Verified</span>
+                </div>
+                <div class="text-sm font-semibold text-white">GPS Check-In &amp; Checkpoint Scans</div>
+              </div>
+
+              <div class="rounded-xl border border-blue-400/25 bg-blue-500/[0.06] p-3.5">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-blue-300">Proactive Alert Engine</span>
+                  <span class="font-mono text-[10px] text-blue-200">Escalation</span>
+                </div>
+                <div class="text-xs font-medium text-white">10:45 PM Warning → 11:00 PM Punch Due</div>
+              </div>
+
+              <div class="rounded-xl border border-white/[0.08] bg-white/[0.025] p-3.5">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-text-muted">Inspection Checklists</span>
+                  <span class="font-mono text-[10px] text-zinc-200 border border-white/10 bg-white/[0.04] px-2 py-0.5 rounded">Photo Proof</span>
+                </div>
+                <div class="text-sm font-semibold text-white">Fire Safety, Gate &amp; Night Patrols</div>
+              </div>
+
+              <div class="rounded-xl border border-white/[0.08] bg-white/[0.025] p-3.5 flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-text-muted">Client Portal</div>
+                  <div class="text-sm font-semibold text-white mt-0.5">Live Status &amp; Complaints</div>
+                </div>
+                <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded border border-white/10 bg-white/[0.05] text-zinc-200 shrink-0">
+                  Standalone
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Core Capabilities Explorer -->
+  <section class="bg-[#0F1014] text-white py-16 lg:py-20 border-b border-white/10" aria-labelledby="pg-modules-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-9 max-w-2xl">
+        <p class="eyebrow-mono text-blue-400 mb-2">01 / Core Capabilities</p>
+        <h2 id="pg-modules-heading" class="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white mb-2">
+          End-to-End Patrol Accountability
+        </h2>
+        <p class="text-sm text-text-secondary">
+          Tap any area below to explore how PointGuard monitors every property and checkpoint.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start" data-pg-explorer>
+        <!-- Mobile 2x2 Grid / Desktop Vertical Rail -->
+        <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-2.5" role="tablist" aria-label="PointGuard core modules">
+          {coreModules.map((mod, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              aria-controls={`pg-panel-${mod.id}`}
+              data-pg-tab={mod.id}
+              class={`pg-tab text-left rounded-xl border p-3.5 sm:p-4 min-h-[56px] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light ${
+                idx === 0
+                  ? 'border-blue-400/45 bg-blue-500/[0.10] text-white'
+                  : 'border-white/10 bg-[#111111]/80 text-text-secondary hover:border-white/25 hover:text-white'
+              }`}
+            >
+              <span class="font-mono text-[10px] uppercase tracking-wider text-blue-400 block mb-1">{mod.num}</span>
+              <span class="text-xs sm:text-sm font-semibold block leading-tight">{mod.shortTitle}</span>
+            </button>
+          ))}
+        </div>
+
+        <!-- Detail Stage -->
+        <div class="lg:col-span-8">
+          {coreModules.map((mod, idx) => (
+            <div
+              id={`pg-panel-${mod.id}`}
+              role="tabpanel"
+              data-pg-panel={mod.id}
+              class={`rounded-2xl border border-white/10 bg-[#111111] p-5 sm:p-7 ${idx === 0 ? '' : 'hidden'}`}
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10">
+                <span class="font-mono text-[10.5px] uppercase tracking-widest text-blue-400">Module {mod.num}</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400 border border-white/10 bg-white/[0.03] px-2.5 py-0.5 rounded-full">
+                  PointGuard
+                </span>
+              </div>
+
+              <h3 class="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-white mb-2">
+                {mod.title}
+              </h3>
+              <p class="text-sm text-text-secondary leading-relaxed mb-6">
+                {mod.summary}
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                {mod.features.map((feat) => (
+                  <div class="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4">
+                    <div class="text-sm font-semibold text-white mb-1">{feat.label}</div>
+                    <p class="text-xs text-text-secondary leading-relaxed">{feat.desc}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div class="pt-4 border-t border-white/[0.08] flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-text-muted mr-1">Highlights:</span>
+                {mod.benefits.map((benefit) => (
+                  <span class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-zinc-200">
+                    <span class="text-blue-400 font-bold" aria-hidden="true">✓</span>
+                    {benefit}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Reporting, Audits & Access Control (Zero-JS Accordions) -->
+  <section class="bg-[#0A0A0A] text-white py-16 lg:py-20 border-b border-white/10" aria-labelledby="pg-oversight-heading">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10 max-w-2xl">
+        <p class="eyebrow-mono text-blue-400 mb-2">02 / Oversight &amp; Security</p>
+        <h2 id="pg-oversight-heading" class="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white mb-2">
+          Dashboards, Setup Audits &amp; Role Security
+        </h2>
+        <p class="text-sm text-text-secondary">
+          Tap any section below to inspect daily dashboards, exportable reports, and user access controls.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        {accordions.map((section) => (
+          <details open={section.open} class="group rounded-2xl border border-white/10 bg-[#111111]/90 overflow-hidden">
+            <summary class="flex items-start sm:items-center justify-between gap-4 p-5 sm:p-6 cursor-pointer list-none min-h-[64px] hover:bg-white/[0.03] transition-colors">
+              <div class="flex items-start gap-3.5 min-w-0">
+                <span class="font-mono text-xs font-semibold text-blue-400 bg-blue-500/12 border border-blue-400/25 px-2 py-0.5 rounded shrink-0 mt-0.5 sm:mt-0">
+                  {section.num}
+                </span>
+                <div class="min-w-0">
+                  <h3 class="text-sm sm:text-base font-bold text-white leading-snug">{section.title}</h3>
+                  <p class="text-xs text-text-secondary mt-1">{section.subtitle}</p>
+                </div>
+              </div>
+              <span class="font-mono text-lg text-text-muted group-open:rotate-45 transition-transform shrink-0 leading-none pt-0.5" aria-hidden="true">+</span>
+            </summary>
+
+            <div class="px-5 sm:px-6 pb-6 pt-2 border-t border-white/[0.07]">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+                {section.items.map((item) => (
+                  <div class="rounded-xl border border-white/[0.07] bg-[#0A0A0D]/70 p-4">
+                    <div class="text-xs sm:text-sm font-semibold text-white mb-1">{item.title}</div>
+                    <p class="text-xs text-text-secondary leading-relaxed">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. AEO FAQ Accordions -->
+  <section class="bg-[#0F1014] text-white py-16 lg:py-20 border-b border-white/10" aria-labelledby="pg-faq-heading">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <p class="eyebrow-mono text-blue-400 mb-2">FAQ</p>
+        <h2 id="pg-faq-heading" class="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white">
+          Frequently Asked Questions
+        </h2>
+      </div>
+
+      <div class="divide-y divide-white/10 border-y border-white/10">
+        {faqs.map((faq) => (
+          <details class="group py-4">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-sm font-semibold text-white hover:text-blue-300 transition-colors min-h-[32px]">
+              <span>{faq.q}</span>
+              <span class="font-mono text-base text-text-muted group-open:rotate-45 transition-transform shrink-0" aria-hidden="true">+</span>
+            </summary>
+            <p class="pt-3 pr-6 text-sm text-text-secondary leading-relaxed">
+              {faq.a}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Explore Other Solutions -->
+  <section class="bg-[#0A0A0A] text-white py-16" aria-labelledby="pg-other-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="eyebrow-mono text-blue-400 mb-2">More Capabilities</p>
+          <h2 id="pg-other-heading" class="text-2xl font-bold tracking-[-0.025em] text-white">
+            Explore Other Solutions
+          </h2>
+        </div>
+        <a href="/solutions" class="text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors">
+          View All Solutions →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        {otherServices.map((other) => (
+          <a
+            href={`/solutions/${other.id}`}
+            class="group p-5 rounded-xl border border-white/10 bg-[#111111]/90 hover:border-white/25 hover:bg-[#15161A] transition-all flex flex-col justify-between"
+          >
+            <div>
+              {other.data.logo ? (
+                <Image
+                  src={other.data.logo}
+                  alt={other.data.logoAlt || `${other.data.title} logo`}
+                  width={36}
+                  height={36}
+                  densities={[1, 2, 3]}
+                  format="png"
+                  class="w-9 h-9 rounded-lg object-contain border border-white/10 bg-white/[0.04] mb-3.5"
+                />
+              ) : (
+                <div class="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/10 text-zinc-300 group-hover:text-white flex items-center justify-center mb-3.5 transition-colors">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={other.data.icon} />
+                </div>
+              )}
+              <h3 class="text-sm font-semibold text-white mb-1">{other.data.title}</h3>
+              <p class="text-xs text-text-secondary line-clamp-2 leading-relaxed">{other.data.description}</p>
+            </div>
+            <span class="mt-4 text-xs font-medium text-blue-400 group-hover:text-blue-300 transition-colors">
+              Explore →
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaSection />
+</Layout>
+
+<script>
+  let pgController: AbortController | null = null;
+
+  const initPointGuardExplorer = () => {
+    if (pgController) pgController.abort();
+    const explorer = document.querySelector('[data-pg-explorer]');
+    if (!explorer) return;
+
+    pgController = new AbortController();
+    const { signal } = pgController;
+
+    const tabs = Array.from(explorer.querySelectorAll<HTMLButtonElement>('[data-pg-tab]'));
+    const panels = Array.from(explorer.querySelectorAll<HTMLElement>('[data-pg-panel]'));
+
+    const activate = (id: string) => {
+      tabs.forEach((tab) => {
+        const isActive = tab.getAttribute('data-pg-tab') === id;
+        tab.setAttribute('aria-selected', String(isActive));
+        tab.classList.toggle('border-blue-400/45', isActive);
+        tab.classList.toggle('bg-blue-500/[0.10]', isActive);
+        tab.classList.toggle('text-white', isActive);
+        tab.classList.toggle('border-white/10', !isActive);
+        tab.classList.toggle('bg-[#111111]/80', !isActive);
+        tab.classList.toggle('text-text-secondary', !isActive);
+      });
+
+      panels.forEach((panel) => {
+        panel.classList.toggle('hidden', panel.getAttribute('data-pg-panel') !== id);
+      });
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener(
+        'click',
+        () => {
+          const targetId = tab.getAttribute('data-pg-tab');
+          if (targetId) activate(targetId);
+        },
+        { signal }
+      );
+    });
+  };
+
+  document.addEventListener('astro:page-load', initPointGuardExplorer);
+  document.addEventListener('astro:before-swap', () => {
+    if (pgController) {
+      pgController.abort();
+      pgController = null;
+    }
+  });
+</script>

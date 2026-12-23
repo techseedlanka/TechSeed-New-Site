@@ -1,0 +1,593 @@
+---
+export const prerender = true;
+
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import dineStreamLogo from '../../assets/logos/DineStream.png';
+
+const title = "TechSeed DineStream — Commercial Restaurant POS & Management Suite";
+const description = "Commercial restaurant POS built for high-volume Sri Lankan venues — 6 sales channels (Dine-In, Takeaway, Delivery, BYOB, PickMe, Uber Eats), locked KOT/BOT printing, Bain-Marie portion control, 4-tab P&L accounting, and 20+ reports.";
+const aeoSummary = "TechSeed DineStream is a commercial Sri Lankan restaurant POS and management suite featuring 6 pricing channels (Dine-In, Takeaway, Delivery, BYOB, PickMe, Uber Eats), locked KOT/BOT printing, Bain-Marie portion variance, and 4-tab P&L reporting.";
+
+const coreModules = [
+  {
+    id: 'sales',
+    num: '01',
+    shortTitle: 'Sales & KOT/BOT',
+    title: 'High-Speed Sales Terminal & Multi-Channel Billing',
+    summary: 'Switch instantly across 6 independent pricing channels while locking printed kitchen tickets against silent edits.',
+    features: [
+      { label: '6 Independent Pricing Channels', desc: 'Dine-In, Takeaway, Delivery, BYOB, PickMe & Uber Eats — auto-adjusting item prices, service charges & delivery zones.' },
+      { label: 'Tables, Hold & Recall', desc: 'Save orders to live table statuses (Free / Occupied / Reserved) and recall held bills across LAN terminals.' },
+      { label: 'Locked KOT & BOT Routing', desc: 'Auto-routes food and bar tickets with prep notes; printed lines lock against silent edits to prevent pilferage.' },
+      { label: 'Split Payments, Voids & Reprints', desc: 'Cash/Card/Bank/Cheque/Credit split bills, audited Complementary Bills, Kitchen Void Tickets & watermarked reprints.' }
+    ],
+    benefits: ['6 pricing channels', 'Pilferage-proof KOTs', 'Fast bill settlement']
+  },
+  {
+    id: 'shifts',
+    num: '02',
+    shortTitle: 'Shifts & Cash Control',
+    title: 'Cash Drawer, Shift & Business Day Lifecycle',
+    summary: 'Protects daily cash accuracy by locking every transaction to the active Business Date and isolating POS drawer funds.',
+    features: [
+      { label: 'Strict Day Open / Day Close', desc: 'Transactions bind to the active Business Date (never the local PC clock), preventing backdated manipulation.' },
+      { label: 'Cashier Shifts (X / Z-Reports)', desc: 'Opening float, cash sales, credit receipts, Pay-In/Pay-Out & blind/declared cash variance checks per cashier.' },
+      { label: 'Pay In / Pay Out Vouchers', desc: 'Log till drops, petty cash & cash injections with categorized reasons and 80mm thermal vouchers.' },
+      { label: 'Funding-Source Isolation', desc: 'POS Cash Drawer payments reconcile into the Z-Report; Owner Safe & Bank payments bypass the till cleanly.' }
+    ],
+    benefits: ['Tamper-proof dates', 'Accurate Z-Reports', 'Clean till isolation']
+  },
+  {
+    id: 'finance',
+    num: '03',
+    shortTitle: 'Finance & 4-Tab P&L',
+    title: 'Operating Expenses, Payables & 4-Tab P&L Statement',
+    summary: 'Gives restaurant owners true kitchen-to-accounting visibility with Dual COGS comparison, FIFO settlements, and Excel/PDF exports.',
+    features: [
+      { label: 'Overheads Register (EXP-*)', desc: 'Track rent, utilities, salaries & overheads with categories, funding-source controls & audited voiding.' },
+      { label: '4-Tab P&L (Dual COGS)', desc: 'Full Revenue → COGS → Gross → Net Profit comparing Recipe-Based vs. GRN/Purchase-Based COGS (A4 PDF & 4-Sheet Excel).' },
+      { label: 'Customer Credit & Statements', desc: 'Loyalty flags, opening balances, FIFO/manual invoice settlement, 80mm receipts & PDF Customer Statements.' },
+      { label: 'Supplier Payables & Advances', desc: 'Instant search, FIFO bill allocation, Unsettled Advance tracking/redemption & 80mm/PDF payment vouchers.' }
+    ],
+    benefits: ['Dual COGS visibility', '4-sheet Excel P&L', 'FIFO credit control']
+  },
+  {
+    id: 'inventory',
+    num: '04',
+    shortTitle: 'Inventory & Bain-Marie',
+    title: 'Purchasing (GRN), Stock Ledger & Bain-Marie Portion Control',
+    summary: 'Controls food cost from supplier delivery straight to the serving tray — with signature buffet/curry pot variance tracking.',
+    features: [
+      { label: 'GRN Purchasing Workflow', desc: 'Supplier Master, GRN Drafts, History & manager Approval updating stock balances and payables atomically.' },
+      { label: 'Real-Time Stock Controls', desc: 'Opening balances, daily physical counts, audited wastage/spoilage adjustments & OUT/LOW reorder watchlists.' },
+      { label: 'Bain-Marie Recipe Mapping', desc: 'Maps bulk-prepared trays and pots directly to individual POS menu portions for buffet & rice-and-curry lines.' },
+      { label: 'Refills & Portion Variance', desc: 'Tracks kitchen Bain-Marie refill requests and compares bulk quantities issued against actual portions sold.' }
+    ],
+    benefits: ['Atomic GRN updates', 'Bulk-to-portion tracking', 'Wastage visibility']
+  }
+];
+
+const accordions = [
+  {
+    num: '01',
+    title: 'Executive Dashboard & 20+ Commercial Reports',
+    subtitle: 'Live revenue KPIs, 7-day trends, Peak Hour Heatmap, FSN analysis & P&L exports.',
+    open: true,
+    items: [
+      { title: 'Live Management Dashboard', desc: 'Today\'s Revenue & Avg Bill, Active Orders, Completed Invoices, 7-Day Trend, Channel Mix & Top 5 Sold Items.' },
+      { title: 'Sales & Heatmap Analytics', desc: 'Shift End (80mm & A4), Day End Re-print, Product Mix, Peak Hour Heatmap & FSN (Fast/Slow/Non-Moving) Analysis.' },
+      { title: 'Finance & Inventory Reports', desc: '4-Tab P&L, Cash Movement, Supplier Payments, Valuation, Low Stock, GRN Summary, Wastage & Bain-Marie Variance.' },
+      { title: 'Customer Insights', desc: 'All Customers directory, Customer-Wise Sales, Top Buying Customers, Outstanding Balances & Menu Preferences.' }
+    ]
+  },
+  {
+    num: '02',
+    title: 'Industrial 80mm Printing, LAN Stability & Security',
+    subtitle: 'Multi-printer LAN/USB ESC/POS queue, MySQL 8 ledger integrity, RBAC & audit logs.',
+    open: false,
+    items: [
+      { title: 'Zero-Freeze ESC/POS Printing', desc: 'Routes Cashier, Kitchen & Bar printers via LAN (IP:9100) or USB with background Print Queue, auto-retry & chunked Z-Report streaming.' },
+      { title: 'Multi-Terminal LAN Integrity', desc: 'Powered by MySQL 8 (InnoDB) with strict transaction isolation, deadlock retry protection & zero-data-loss ledgers.' },
+      { title: 'Granular RBAC & Audit Trail', desc: 'Role permissions per module plus immutable logs recording User, Timestamp, Branch ID & Terminal ID on every void/edit.' },
+      { title: 'Offline Interactive User Guide', desc: 'Searchable, role-filtered manual built directly into the POS (? Guide) for fast staff onboarding.' }
+    ]
+  },
+  {
+    num: '03',
+    title: 'Upcoming & Planned Product Roadmap',
+    subtitle: '7 planned next-gen releases — clearly separated from today\'s production-ready suite.',
+    open: false,
+    items: [
+      { title: 'Touch-First Next-Gen POS (In Design)', desc: 'Visual item tiles, 1-tap ×1–×5 multipliers, modifier chips, smart LKR quick-cash & F1–F12 shortcuts.' },
+      { title: 'Mobile Waiter & QR Table Ordering', desc: 'Tableside Wi-Fi waiter app plus commission-free web ordering and dine-in QR self-ordering straight to KOT.' },
+      { title: 'Full Recipes & Food Cost Variance', desc: 'Sub-recipes/batch prep, automatic raw-material deduction, theoretical vs. actual variance & smart POs.' },
+      { title: 'KDS, Loyalty & Cloud Multi-Branch', desc: 'Kitchen Display Screens, Happy Hour/split-by-seat, tiered loyalty, PickMe/Uber Eats API sync, Multi-Branch Cloud & Xero/QuickBooks/Sage connectors.' }
+    ]
+  }
+];
+
+const faqs = [
+  {
+    q: "Does DineStream support PickMe Food, Uber Eats, and BYOB pricing?",
+    a: "Yes. DineStream includes 6 built-in sales channels — Dine-In, Takeaway, Delivery, BYOB, PickMe, and Uber Eats — each with independent item pricing, service charge/delivery zone rules, and aggregator credit workflows."
+  },
+  {
+    q: "How does DineStream prevent silent edits or kitchen pilferage?",
+    a: "Once a Kitchen (KOT) or Bar (BOT) ticket is printed, lines are locked against silent modification. Any item or order void requires a mandatory reason, prints an automatic Kitchen Void Ticket, and records User, Timestamp, Branch, and Terminal in the immutable audit trail."
+  },
+  {
+    q: "What is Bain-Marie Portion Control?",
+    a: "Built specifically for Sri Lankan buffets and rice-and-curry operations, Bain-Marie control maps bulk-prepared trays or pots to individual POS menu portions, tracks kitchen refill requests, and calculates variance between bulk food issued and portions actually sold."
+  },
+  {
+    q: "Does DineStream include Profit & Loss (P&L) accounting?",
+    a: "Yes. DineStream features an Operating Expenses register, FIFO Customer & Supplier settlements, and a 4-Tab P&L statement comparing Recipe-Based COGS vs. GRN/Purchase-Based COGS — exportable as A4 PDF or 4-Sheet Excel."
+  },
+  {
+    q: "What happens if a kitchen thermal printer disconnects mid-rush?",
+    a: "DineStream uses a background Print Queue for LAN (IP:9100) and USB 80mm ESC/POS printers with automatic retry on failure and chunked socket streaming for long Z-Reports — so cashier screens never freeze."
+  },
+  {
+    q: "What features are on the DineStream roadmap?",
+    a: "Planned enhancements include a Touch-First Next-Gen POS UI, Mobile Waiter App, Branded Web & QR Table Ordering, Full Multi-Level Recipe Variance, Kitchen Display System (KDS), Tiered Loyalty, Direct PickMe/Uber Eats API Sync, Multi-Branch Cloud Portal, and Xero/QuickBooks/Sage connectors."
+  }
+];
+
+const allServices = (await getCollection('services')).sort(
+  (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)
+);
+const otherServices = allServices.filter((s) => s.id !== 'restaurant-pos');
+
+const siteUrl = Astro.site || new URL('https://techseed.lk');
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
+
+const schemas = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TechSeed DineStream",
+    "description": description,
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Windows, LAN Multi-Terminal",
+    "url": canonicalUrl,
+    "provider": {
+      "@type": "Organization",
+      "name": "TechSeed Lanka",
+      "url": siteUrl.toString()
+    },
+    "featureList": [
+      "6 independent sales channels (Dine-In, Takeaway, Delivery, BYOB, PickMe, Uber Eats)",
+      "Locked KOT & BOT routing with Kitchen Void Tickets",
+      "Strict Business Day lifecycle & X/Z-Report drawer isolation",
+      "4-Tab P&L statement with Dual COGS & 4-Sheet Excel export",
+      "Signature Bain-Marie & bulk buffet portion variance control",
+      "20+ commercial reports including Peak Hour Heatmap & FSN analysis",
+      "Industrial 80mm LAN/USB ESC/POS background print queue"
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map((faq) => ({
+      "@type": "Question",
+      "name": faq.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.a
+      }
+    }))
+  }
+];
+---
+
+<Layout title={title} description={description} aeoSummary={aeoSummary}>
+  <script type="application/ld+json" set:html={JSON.stringify(schemas)} />
+
+  <!-- 1. Hero Section (Mobile-First 2-Column) -->
+  <section class="relative bg-[#0A0A0A] text-white pt-24 sm:pt-28 pb-14 lg:pb-16 border-b border-white/10 overflow-hidden">
+    <div
+      class="absolute inset-0 bg-grid-dark pointer-events-none"
+      style="mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%);"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="absolute -top-36 right-1/4 w-[640px] h-[360px] rounded-full bg-blue-600/15 blur-[120px] pointer-events-none"
+      aria-hidden="true"
+    ></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 font-mono text-[10.5px] uppercase tracking-wider text-text-muted mb-7">
+        <a href="/solutions" class="hover:text-white transition-colors">Solutions</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-zinc-300">TechSeed DineStream</span>
+      </nav>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Column -->
+        <div class="lg:col-span-7">
+          <!-- Official DineStream Logo Lockup -->
+          <div class="inline-flex flex-wrap items-center gap-3 mb-6 p-2 pr-4 rounded-2xl border border-white/10 bg-[#111111]/90">
+            <div transition:name="product-logo-restaurant-pos" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white/95 p-1.5 flex items-center justify-center shrink-0">
+              <Image
+                src={dineStreamLogo}
+                alt="TechSeed DineStream official logo"
+                width={44}
+                height={44}
+                densities={[1, 2, 3]}
+                format="png"
+                loading="eager"
+                class="w-full h-full object-contain"
+              />
+            </div>
+            <div>
+              <div class="text-sm sm:text-base font-bold tracking-[-0.02em] text-white leading-tight">TechSeed DineStream</div>
+              <div class="font-mono text-[10px] uppercase tracking-wider text-blue-400 mt-0.5">Commercial Restaurant POS</div>
+            </div>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold tracking-[-0.035em] leading-[1.08] text-white mb-5">
+            Built for High-Volume Restaurants. <span class="text-text-secondary">Kitchen-to-Accounting Control.</span>
+          </h1>
+
+          <!-- Answer-First AEO Node -->
+          <div class="aeo-summary-box border border-white/10 border-l-2 border-l-blue-500 bg-[#111111]/85 p-4 rounded-r-xl mb-7 max-w-2xl">
+            <p class="text-sm text-zinc-200 leading-relaxed">
+              {aeoSummary}
+            </p>
+          </div>
+
+          <!-- Mobile-Friendly CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-9">
+            <a
+              href="/contact?intent=demo"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-white text-[#0A0A0A] hover:bg-slate-200 px-6 py-3 text-sm font-semibold transition-colors"
+            >
+              Book a Live Demo <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="https://wa.me/94772405177"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.08] text-white px-6 py-3 text-sm font-medium transition-colors"
+            >
+              WhatsApp Direct
+            </a>
+          </div>
+
+          <!-- Proof Strip -->
+          <div class="grid grid-cols-3 border-t border-white/10 pt-5 max-w-lg gap-3 sm:gap-5">
+            <div>
+              <div class="text-lg sm:text-2xl font-bold text-white tabular-nums tracking-tight">6</div>
+              <div class="font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-wider text-text-secondary mt-0.5">Sales Channels</div>
+            </div>
+            <div class="border-l border-white/10 pl-3 sm:pl-5">
+              <div class="text-lg sm:text-2xl font-bold text-white tabular-nums tracking-tight">20<span class="text-blue-400">+</span></div>
+              <div class="font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-wider text-text-secondary mt-0.5">Live Reports</div>
+            </div>
+            <div class="border-l border-white/10 pl-3 sm:pl-5">
+              <div class="text-lg sm:text-2xl font-bold text-white tracking-tight">LAN 80mm</div>
+              <div class="font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-wider text-text-secondary mt-0.5">ESC/POS Ready</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Monochrome DineStream POS Control View -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl border border-white/12 bg-gradient-to-br from-[#141519] to-[#0D0E11] p-5 sm:p-6 shadow-[0_28px_70px_rgba(0,0,0,0.65)]">
+            <div class="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-6.5 h-6.5 rounded-md bg-white/95 p-1 flex items-center justify-center shrink-0">
+                  <Image src={dineStreamLogo} alt="" width={20} height={20} densities={[1, 2, 3]} format="png" class="w-full h-full object-contain" />
+                </div>
+                <span class="text-xs font-semibold text-white truncate">DineStream POS Control</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-zinc-300 shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                Production
+              </span>
+            </div>
+
+            <div class="space-y-3">
+              <div class="rounded-xl border border-white/[0.08] bg-white/[0.025] p-3.5">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-text-muted">6 Sales Channels</span>
+                  <span class="font-mono text-[10px] text-zinc-200 border border-white/10 bg-white/[0.04] px-2 py-0.5 rounded">Auto-Price</span>
+                </div>
+                <div class="text-xs sm:text-sm font-semibold text-white">Dine-In · BYOB · PickMe · Uber Eats</div>
+              </div>
+
+              <div class="rounded-xl border border-white/[0.08] bg-white/[0.025] p-3.5">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-text-muted">KOT / BOT Routing</span>
+                  <span class="font-mono text-[10px] text-zinc-200 border border-white/10 bg-white/[0.04] px-2 py-0.5 rounded">Locked Lines</span>
+                </div>
+                <div class="text-sm font-semibold text-white">Kitchen &amp; Bar Queued Printing</div>
+              </div>
+
+              <div class="rounded-xl border border-white/[0.08] bg-white/[0.025] p-3.5">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-text-muted">Bain-Marie Control</span>
+                  <span class="font-mono text-[10px] text-zinc-200 border border-white/10 bg-white/[0.04] px-2 py-0.5 rounded">Variance</span>
+                </div>
+                <div class="text-sm font-semibold text-white">Bulk Trays vs. Portions Sold</div>
+              </div>
+
+              <div class="rounded-xl border border-blue-400/25 bg-blue-500/[0.06] p-3.5 flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-blue-300">4-Tab P&amp;L Engine</div>
+                  <div class="text-sm font-semibold text-white mt-0.5">Dual COGS · PDF &amp; Excel</div>
+                </div>
+                <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded border border-blue-400/35 bg-blue-500/15 text-blue-200 shrink-0">
+                  Audit-Ready
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Core Capabilities Explorer -->
+  <section class="bg-[#0F1014] text-white py-16 lg:py-20 border-b border-white/10" aria-labelledby="ds-modules-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-9 max-w-2xl">
+        <p class="eyebrow-mono text-blue-400 mb-2">01 / Available Now (Production-Ready)</p>
+        <h2 id="ds-modules-heading" class="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white mb-2">
+          Built for Speed, Cash Discipline &amp; Margin Control
+        </h2>
+        <p class="text-sm text-text-secondary">
+          Tap any area below to explore DineStream's live commercial modules.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start" data-ds-explorer>
+        <!-- Mobile 2x2 Grid / Desktop Vertical Rail -->
+        <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-2.5" role="tablist" aria-label="DineStream core modules">
+          {coreModules.map((mod, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              aria-controls={`ds-panel-${mod.id}`}
+              data-ds-tab={mod.id}
+              class={`ds-tab text-left rounded-xl border p-3.5 sm:p-4 min-h-[56px] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light ${
+                idx === 0
+                  ? 'border-blue-400/45 bg-blue-500/[0.10] text-white'
+                  : 'border-white/10 bg-[#111111]/80 text-text-secondary hover:border-white/25 hover:text-white'
+              }`}
+            >
+              <span class="font-mono text-[10px] uppercase tracking-wider text-blue-400 block mb-1">{mod.num}</span>
+              <span class="text-xs sm:text-sm font-semibold block leading-tight">{mod.shortTitle}</span>
+            </button>
+          ))}
+        </div>
+
+        <!-- Detail Stage -->
+        <div class="lg:col-span-8">
+          {coreModules.map((mod, idx) => (
+            <div
+              id={`ds-panel-${mod.id}`}
+              role="tabpanel"
+              data-ds-panel={mod.id}
+              class={`rounded-2xl border border-white/10 bg-[#111111] p-5 sm:p-7 ${idx === 0 ? '' : 'hidden'}`}
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10">
+                <span class="font-mono text-[10.5px] uppercase tracking-widest text-blue-400">Module {mod.num}</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400 border border-white/10 bg-white/[0.03] px-2.5 py-0.5 rounded-full">
+                  DineStream
+                </span>
+              </div>
+
+              <h3 class="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-white mb-2">
+                {mod.title}
+              </h3>
+              <p class="text-sm text-text-secondary leading-relaxed mb-6">
+                {mod.summary}
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                {mod.features.map((feat) => (
+                  <div class="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4">
+                    <div class="text-sm font-semibold text-white mb-1">{feat.label}</div>
+                    <p class="text-xs text-text-secondary leading-relaxed">{feat.desc}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div class="pt-4 border-t border-white/[0.08] flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-text-muted mr-1">Highlights:</span>
+                {mod.benefits.map((benefit) => (
+                  <span class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-zinc-200">
+                    <span class="text-blue-400 font-bold" aria-hidden="true">✓</span>
+                    {benefit}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Reports, Printing & Roadmap (Zero-JS Accordions) -->
+  <section class="bg-[#0A0A0A] text-white py-16 lg:py-20 border-b border-white/10" aria-labelledby="ds-oversight-heading">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10 max-w-2xl">
+        <p class="eyebrow-mono text-blue-400 mb-2">02 / Analytics, Reliability &amp; Roadmap</p>
+        <h2 id="ds-oversight-heading" class="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white mb-2">
+          20+ Reports, Industrial Printing &amp; What's Next
+        </h2>
+        <p class="text-sm text-text-secondary">
+          Tap any section below to explore management analytics, LAN thermal reliability, and upcoming releases.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        {accordions.map((section) => (
+          <details open={section.open} class="group rounded-2xl border border-white/10 bg-[#111111]/90 overflow-hidden">
+            <summary class="flex items-start sm:items-center justify-between gap-4 p-5 sm:p-6 cursor-pointer list-none min-h-[64px] hover:bg-white/[0.03] transition-colors">
+              <div class="flex items-start gap-3.5 min-w-0">
+                <span class="font-mono text-xs font-semibold text-blue-400 bg-blue-500/12 border border-blue-400/25 px-2 py-0.5 rounded shrink-0 mt-0.5 sm:mt-0">
+                  {section.num}
+                </span>
+                <div class="min-w-0">
+                  <h3 class="text-sm sm:text-base font-bold text-white leading-snug">{section.title}</h3>
+                  <p class="text-xs text-text-secondary mt-1">{section.subtitle}</p>
+                </div>
+              </div>
+              <span class="font-mono text-lg text-text-muted group-open:rotate-45 transition-transform shrink-0 leading-none pt-0.5" aria-hidden="true">+</span>
+            </summary>
+
+            <div class="px-5 sm:px-6 pb-6 pt-2 border-t border-white/[0.07]">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+                {section.items.map((item) => (
+                  <div class="rounded-xl border border-white/[0.07] bg-[#0A0A0D]/70 p-4">
+                    <div class="text-xs sm:text-sm font-semibold text-white mb-1">{item.title}</div>
+                    <p class="text-xs text-text-secondary leading-relaxed">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. AEO FAQ Accordions -->
+  <section class="bg-[#0F1014] text-white py-16 lg:py-20 border-b border-white/10" aria-labelledby="ds-faq-heading">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <p class="eyebrow-mono text-blue-400 mb-2">FAQ</p>
+        <h2 id="ds-faq-heading" class="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white">
+          Frequently Asked Questions
+        </h2>
+      </div>
+
+      <div class="divide-y divide-white/10 border-y border-white/10">
+        {faqs.map((faq) => (
+          <details class="group py-4">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-sm font-semibold text-white hover:text-blue-300 transition-colors min-h-[32px]">
+              <span>{faq.q}</span>
+              <span class="font-mono text-base text-text-muted group-open:rotate-45 transition-transform shrink-0" aria-hidden="true">+</span>
+            </summary>
+            <p class="pt-3 pr-6 text-sm text-text-secondary leading-relaxed">
+              {faq.a}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Explore Other Solutions -->
+  <section class="bg-[#0A0A0A] text-white py-16" aria-labelledby="ds-other-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="eyebrow-mono text-blue-400 mb-2">More Capabilities</p>
+          <h2 id="ds-other-heading" class="text-2xl font-bold tracking-[-0.025em] text-white">
+            Explore Other Solutions
+          </h2>
+        </div>
+        <a href="/solutions" class="text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors">
+          View All Solutions →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        {otherServices.map((other) => (
+          <a
+            href={`/solutions/${other.id}`}
+            class="group p-5 rounded-xl border border-white/10 bg-[#111111]/90 hover:border-white/25 hover:bg-[#15161A] transition-all flex flex-col justify-between"
+          >
+            <div>
+              {other.data.logo ? (
+                <Image
+                  src={other.data.logo}
+                  alt={other.data.logoAlt || `${other.data.title} logo`}
+                  width={36}
+                  height={36}
+                  densities={[1, 2, 3]}
+                  format="png"
+                  class="w-9 h-9 rounded-lg object-contain border border-white/10 bg-white/95 p-0.5 mb-3.5"
+                />
+              ) : (
+                <div class="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/10 text-zinc-300 group-hover:text-white flex items-center justify-center mb-3.5 transition-colors">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={other.data.icon} />
+                </div>
+              )}
+              <h3 class="text-sm font-semibold text-white mb-1">{other.data.title}</h3>
+              <p class="text-xs text-text-secondary line-clamp-2 leading-relaxed">{other.data.description}</p>
+            </div>
+            <span class="mt-4 text-xs font-medium text-blue-400 group-hover:text-blue-300 transition-colors">
+              Explore →
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaSection />
+</Layout>
+
+<script>
+  let dsController: AbortController | null = null;
+
+  const initDineStreamExplorer = () => {
+    if (dsController) dsController.abort();
+    const explorer = document.querySelector('[data-ds-explorer]');
+    if (!explorer) return;
+
+    dsController = new AbortController();
+    const { signal } = dsController;
+
+    const tabs = Array.from(explorer.querySelectorAll<HTMLButtonElement>('[data-ds-tab]'));
+    const panels = Array.from(explorer.querySelectorAll<HTMLElement>('[data-ds-panel]'));
+
+    const activate = (id: string) => {
+      tabs.forEach((tab) => {
+        const isActive = tab.getAttribute('data-ds-tab') === id;
+        tab.setAttribute('aria-selected', String(isActive));
+        tab.classList.toggle('border-blue-400/45', isActive);
+        tab.classList.toggle('bg-blue-500/[0.10]', isActive);
+        tab.classList.toggle('text-white', isActive);
+        tab.classList.toggle('border-white/10', !isActive);
+        tab.classList.toggle('bg-[#111111]/80', !isActive);
+        tab.classList.toggle('text-text-secondary', !isActive);
+      });
+
+      panels.forEach((panel) => {
+        panel.classList.toggle('hidden', panel.getAttribute('data-ds-panel') !== id);
+      });
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener(
+        'click',
+        () => {
+          const targetId = tab.getAttribute('data-ds-tab');
+          if (targetId) activate(targetId);
+        },
+        { signal }
+      );
+    });
+  };
+
+  document.addEventListener('astro:page-load', initDineStreamExplorer);
+  document.addEventListener('astro:before-swap', () => {
+    if (dsController) {
+      dsController.abort();
+      dsController = null;
+    }
+  });
+</script>

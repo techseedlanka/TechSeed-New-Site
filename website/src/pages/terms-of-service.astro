@@ -1,0 +1,103 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const pageTitle = "Terms of Service";
+const pageDescription = "Terms of Service governing the use of TechSeed Lanka's website, ready-made software products, and custom software engineering engagements.";
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  aeoSummary="TechSeed Lanka's Terms of Service outline the conditions for using our website, engaging our custom software development services, and licensing our Payroll, Inventory, Patrol, and POS products under Sri Lankan law."
+>
+  <section class="relative bg-[#0A0A0A] text-white pt-24 sm:pt-28 pb-20 overflow-hidden">
+    <div
+      class="absolute inset-0 bg-grid-dark pointer-events-none"
+      style="mask-image: radial-gradient(ellipse 85% 65% at 50% 15%, #000 30%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 15%, #000 30%, transparent 100%);"
+      aria-hidden="true"
+    ></div>
+
+    <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <header class="mb-12">
+        <p class="eyebrow-mono text-blue-400 mb-3">Legal / Terms</p>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em] text-white mb-6">
+          Terms of Service
+        </h1>
+
+        <div class="aeo-summary-box border border-white/10 border-l-2 border-l-blue-500 bg-[#111111]/90 p-5 rounded-r-xl">
+          <p class="text-sm sm:text-base text-zinc-200 leading-relaxed">
+            These Terms of Service govern your access to the TechSeed Lanka website and establish the general framework for our custom software engineering services and business software products. Specific project scopes, SLAs, and pricing are defined in individual written agreements.
+          </p>
+        </div>
+      </header>
+
+      <div class="space-y-9 text-sm sm:text-[15px] text-zinc-300 leading-relaxed">
+        <section>
+          <h2 class="text-xl font-bold tracking-[-0.015em] text-white mb-3">1. Acceptance of Terms</h2>
+          <p>
+            By accessing or using <strong class="text-white">techseed.lk</strong> or engaging TechSeed Lanka for software development, consulting, or product licensing, you agree to be bound by these Terms of Service. If you are acting on behalf of a company or organization, you confirm that you have authority to bind that entity to these terms.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold tracking-[-0.015em] text-white mb-3">2. Services &amp; Software Products</h2>
+          <p class="mb-3">
+            TechSeed Lanka provides custom software engineering, digital transformation consulting, web development, and ready-made business software solutions including Payroll &amp; HR, Field Operations, Inventory &amp; Procurement, Patrol Monitoring, Restaurant POS, and Retail POS systems.
+          </p>
+          <ul class="list-disc pl-6 space-y-2 text-text-secondary">
+            <li>Deliverables, milestones, deployment timelines, and support commitments for client projects are governed by a separate Statement of Work (SOW) or Master Services Agreement (MSA).</li>
+            <li>Subscription or license terms for ready-made products are specified in the applicable order form or service agreement.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold tracking-[-0.015em] text-white mb-3">3. Intellectual Property</h2>
+          <p class="mb-3">
+            All content, branding, trademarks, architectural diagrams, and source materials published on this website remain the intellectual property of TechSeed Lanka unless otherwise noted.
+          </p>
+          <p>
+            Ownership and licensing of custom-built software deliverables transfer strictly in accordance with the signed project agreement upon full payment of agreed fees. Pre-existing TechSeed frameworks, product engines, and reusable tooling remain the property of TechSeed Lanka.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold tracking-[-0.015em] text-white mb-3">4. Confidentiality</h2>
+          <p>
+            Both parties agree to treat non-public business, financial, operational, and technical information shared during consultations, scoping, or active engagements as strictly confidential, and to use such information solely for evaluating or delivering the agreed services.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold tracking-[-0.015em] text-white mb-3">5. Limitation of Liability</h2>
+          <p>
+            Information on this website is provided for general informational purposes on an &ldquo;as is&rdquo; basis. To the fullest extent permitted by law, TechSeed Lanka shall not be liable for any indirect, incidental, or consequential damages arising from use of this website or reliance on its content. Contractual liability for active client engagements is governed exclusively by the applicable signed agreement.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold tracking-[-0.015em] text-white mb-3">6. Governing Law</h2>
+          <p>
+            These Terms of Service are governed by and construed in accordance with the laws of the Democratic Socialist Republic of Sri Lanka. Any disputes arising under these terms shall be subject to the exclusive jurisdiction of the competent courts of Sri Lanka.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold tracking-[-0.015em] text-white mb-3">7. Contact Information</h2>
+          <p class="mb-4">
+            For questions regarding these Terms of Service or to request a copy of our standard services agreement, contact us at <a href="mailto:hello@techseed.lk" class="text-blue-400 hover:text-blue-300 underline underline-offset-4 font-medium">hello@techseed.lk</a> or by post:
+          </p>
+          <address class="not-italic rounded-xl border border-white/10 bg-[#111111] p-5 inline-block text-sm text-zinc-300">
+            <strong class="text-white">TechSeed Lanka</strong><br />
+            109B, Hanwella Road,<br />
+            Pallegama, Pepiliyawela,<br />
+            Western Province, Sri Lanka. 11741
+          </address>
+        </section>
+
+        <div class="pt-8 border-t border-white/10 font-mono text-xs text-text-muted">
+          <p>Last updated: December 23, 2026</p>
+        </div>
+      </div>
+    </article>
+  </section>
+</Layout>

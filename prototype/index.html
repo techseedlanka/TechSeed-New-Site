@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TechSeed Lanka | Premium Software Engineering</title>
+    <meta
+      name="description"
+      content="A premium modern software engineering company with enterprise-grade capability and startup-level innovation."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav id="navbar" class="navbar">
+      <div class="nav-container">
+        <div class="nav-left">
+          <a href="#" class="logo">
+            <img
+              src="assets/logo/techseed_newLogo_W.svg"
+              alt="TechSeed Logo"
+              class="logo-img"
+            />
+            TechSeed
+          </a>
+
+          <div class="nav-links desktop-only">
+            <div class="dropdown">
+              <button class="dropdown-toggle">
+                Solutions <i data-lucide="chevron-down"></i>
+              </button>
+              <div class="dropdown-menu">
+                <a href="#custom-software">Custom Software</a>
+                <a href="#cloud">Cloud Infrastructure</a>
+                <a href="#ui-ux">UI/UX Systems</a>
+              </div>
+            </div>
+            <div class="dropdown">
+              <button class="dropdown-toggle">
+                Industries <i data-lucide="chevron-down"></i>
+              </button>
+              <div class="dropdown-menu">
+                <a href="#fintech">FinTech</a>
+                <a href="#healthcare">Healthcare</a>
+                <a href="#ecommerce">E-Commerce</a>
+              </div>
+            </div>
+            <a href="#portfolio">Case Studies</a>
+            <div class="dropdown">
+              <button class="dropdown-toggle">
+                Products <i data-lucide="chevron-down"></i>
+              </button>
+              <div class="dropdown-menu">
+                <a href="#product1">SaaS Analytics</a>
+                <a href="#product2">ERP System</a>
+              </div>
+            </div>
+            <a href="#about">About Us</a>
+            <a href="#careers">Careers</a>
+          </div>
+        </div>
+
+        <div class="nav-actions">
+          <div class="desktop-only nav-actions-desktop">
+            <a href="#contact" class="btn btn-primary btn-nav"
+              >CONTACT US <i data-lucide="arrow-right" style="width: 16px"></i
+            ></a>
+          </div>
+          <button class="mobile-menu-btn mobile-only">
+            <i data-lucide="menu"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#home" class="mobile-link">Home</a>
+      <a href="#about" class="mobile-link">About</a>
+
+      <div class="mobile-dropdown">
+        <button class="mobile-link mobile-dropdown-toggle">
+          Solutions <i data-lucide="chevron-down"></i>
+        </button>
+        <div class="mobile-dropdown-menu">
+          <a href="#custom-software">Custom Software</a>
+          <a href="#cloud">Cloud Infrastructure</a>
+          <a href="#ui-ux">UI/UX Systems</a>
+        </div>
+      </div>
+
+      <div class="mobile-dropdown">
+        <button class="mobile-link mobile-dropdown-toggle">
+          Industries <i data-lucide="chevron-down"></i>
+        </button>
+        <div class="mobile-dropdown-menu">
+          <a href="#fintech">FinTech</a>
+          <a href="#healthcare">Healthcare</a>
+          <a href="#ecommerce">E-Commerce</a>
+        </div>
+      </div>
+
+      <div class="mobile-dropdown">
+        <button class="mobile-link mobile-dropdown-toggle">
+          Products <i data-lucide="chevron-down"></i>
+        </button>
+        <div class="mobile-dropdown-menu">
+          <a href="#product1">SaaS Analytics</a>
+          <a href="#product2">ERP System</a>
+        </div>
+      </div>
+
+      <a href="#contact" class="btn btn-primary" style="margin-top: 1rem"
+        >Contact Us</a
+      >
+    </div>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero" id="home">
+        <div class="hero-bg-image"></div>
+        <div
+          class="hero-container"
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 2rem;
+          "
+        >
+          <div class="hero-content fade-up">
+            <div class="hero-badge">AI, Data & Cloud Solutions</div>
+            <h1>Build Beyond Boundaries</h1>
+            <p>
+              We craft scalable, modern software systems for enterprise and
+              mid-sized companies in the Financial Services, Industrial, and
+              Technology sectors.
+            </p>
+
+            <div class="hero-bottom-row">
+              <a href="#contact" class="btn btn-primary btn-pill">
+                LET'S TALK <i data-lucide="arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="clutch-review fade-up" style="transition-delay: 0.1s">
+            <span class="clutch-label">REVIEWED ON</span>
+            <div class="clutch-logo-stars">
+              <span class="clutch-logo">Clutch</span>
+              <div class="clutch-stars">
+                <i data-lucide="star" fill="currentColor"></i>
+                <i data-lucide="star" fill="currentColor"></i>
+                <i data-lucide="star" fill="currentColor"></i>
+                <i data-lucide="star" fill="currentColor"></i>
+                <i data-lucide="star" fill="currentColor"></i>
+              </div>
+            </div>
+            <span class="clutch-count">101 REVIEWS</span>
+          </div>
+        </div>
+
+        <!-- Client Logos Strip (Infinite Loop from txt) -->
+        <div class="hero-clients fade-up" style="transition-delay: 0.2s">
+          <div
+            class="hero-container"
+            style="margin-bottom: 0.5rem; padding-bottom: 0; text-align: center"
+          >
+            <div class="trusted-by-label">
+              <i data-lucide="star" class="trusted-star"></i>
+              Trusted By
+              <i data-lucide="star" class="trusted-star"></i>
+            </div>
+          </div>
+          <div class="logo-track" id="logoTrack">
+            <!-- Client names will be injected here via script.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Section -->
+      <section class="services" id="services">
+        <div class="section-container">
+          <div class="section-header">
+            <h2>Engineering Excellence</h2>
+            <p>
+              Comprehensive technical solutions designed for scale, speed, and
+              security.
+            </p>
+          </div>
+          <div class="services-grid">
+            <div class="service-card glass-card hover-glow">
+              <div class="service-icon-wrapper">
+                <i data-lucide="code-2"></i>
+              </div>
+              <h3>Custom Software Development</h3>
+              <p>
+                Enterprise-grade web and mobile applications built with modern,
+                scalable architectures.
+              </p>
+            </div>
+            <div class="service-card glass-card hover-glow">
+              <div class="service-icon-wrapper">
+                <i data-lucide="cloud"></i>
+              </div>
+              <h3>Cloud Infrastructure</h3>
+              <p>
+                Resilient, high-availability cloud deployments utilizing
+                best-in-class DevOps practices.
+              </p>
+            </div>
+            <div class="service-card glass-card hover-glow">
+              <div class="service-icon-wrapper">
+                <i data-lucide="layout-template"></i>
+              </div>
+              <h3>UI/UX Systems</h3>
+              <p>
+                Premium, intuitive user interfaces that blend aesthetics with
+                deep technical functionality.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Portfolio Section -->
+      <section class="portfolio" id="portfolio">
+        <div class="section-container">
+          <div class="section-header">
+            <h2>Selected Systems</h2>
+            <p>
+              Explore our recent technical deployments and platform
+              architectures.
+            </p>
+          </div>
+          <div class="portfolio-grid">
+            <!-- Project 1 -->
+            <div class="portfolio-card">
+              <div class="portfolio-image">
+                <div class="portfolio-overlay">
+                  <a href="#" class="btn btn-primary">View Case Study</a>
+                </div>
+                <img
+                  src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"
+                  alt="FinTech Dashboard"
+                />
+              </div>
+              <div class="portfolio-info">
+                <h3>FinTech Operations Platform</h3>
+                <p>
+                  High-frequency trading interface with real-time WebSocket
+                  integration.
+                </p>
+              </div>
+            </div>
+            <!-- Project 2 -->
+            <div class="portfolio-card">
+              <div class="portfolio-image">
+                <div class="portfolio-overlay">
+                  <a href="#" class="btn btn-primary">View Case Study</a>
+                </div>
+                <img
+                  src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80"
+                  alt="SaaS Analytics"
+                />
+              </div>
+              <div class="portfolio-info">
+                <h3>SaaS Analytics Engine</h3>
+                <p>
+                  Big data visualization portal handling millions of daily
+                  events.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials Section -->
+      <section class="testimonials" id="testimonials">
+        <div class="section-container">
+          <div class="section-header">
+            <h2>Trusted by Innovators</h2>
+          </div>
+          <div class="testimonials-grid">
+            <div class="testimonial-card glass-card">
+              <div class="quote-icon"><i data-lucide="quote"></i></div>
+              <p class="quote-text">
+                TechSeed Lanka transformed our legacy infrastructure into a
+                sleek, high-performance system. Their engineering depth is truly
+                exceptional.
+              </p>
+              <div class="client-info">
+                <div class="client-avatar">JD</div>
+                <div>
+                  <div class="client-name">James Doe</div>
+                  <div class="client-role">CTO, FinFlow Systems</div>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-card glass-card">
+              <div class="quote-icon"><i data-lucide="quote"></i></div>
+              <p class="quote-text">
+                The level of technical sophistication and attention to modern UI
+                aesthetics exceeded our highest expectations.
+              </p>
+              <div class="client-info">
+                <div class="client-avatar">SW</div>
+                <div>
+                  <div class="client-name">Sarah Williams</div>
+                  <div class="client-role">VP of Product, DataGrid</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Section -->
+      <section class="cta-section">
+        <div class="section-container">
+          <div class="cta-card glass-card text-center">
+            <h2>Ready to build the future?</h2>
+            <p>Let's architect your next big idea with precision and scale.</p>
+            <a href="#contact" class="btn btn-primary btn-large"
+              >Start a Conversation</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#" class="logo">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="logo-icon"
+              >
+                <path d="m12 14 4-4" />
+                <path d="M3.34 19a10 10 0 1 1 17.32 0" />
+              </svg>
+              TechSeed Lanka
+            </a>
+            <p>
+              A premium modern software engineering company with
+              enterprise-grade capability and startup-level innovation.
+            </p>
+          </div>
+          <div class="footer-links">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-links">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="#">Custom Software</a></li>
+              <li><a href="#">Cloud Infrastructure</a></li>
+              <li><a href="#">UI/UX Systems</a></li>
+            </ul>
+          </div>
+          <div class="footer-links">
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 TechSeed Lanka. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,96 @@
+---
+export interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  type?: 'website' | 'article' | 'profile';
+  aeoSummary?: string; // High-density Answer Engine Optimization summary
+}
+
+const {
+  title,
+  description,
+  image = '/og-image.png',
+  type = 'website',
+  aeoSummary,
+} = Astro.props;
+
+const siteUrl = Astro.site || new URL('https://techseed.lk');
+const canonicalURL = new URL(Astro.url.pathname, siteUrl);
+const formattedTitle = /techseed/i.test(title) ? title : `${title} | TechSeed Lanka`;
+const ogImageUrl = new URL(image, siteUrl);
+
+// Base Organization Structured Data
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "TechSeed Lanka",
+  "url": siteUrl.toString(),
+  "logo": new URL('/favicon.svg', siteUrl).toString(),
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+94772405177",
+    "contactType": "customer service",
+    "availableLanguage": ["English", "Sinhala"]
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "109B, Hanwella Road, Pallegama",
+    "addressLocality": "Pepiliyawela",
+    "addressRegion": "Western Province",
+    "postalCode": "11741",
+    "addressCountry": "LK"
+  },
+  "sameAs": [
+    "https://www.linkedin.com/company/techseed-lanka",
+    "https://twitter.com/techseedlanka"
+  ]
+};
+
+// WebPage specific schema, leveraging AEO summary if available
+const webPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": formattedTitle,
+  "description": description,
+  "url": canonicalURL.toString(),
+  ...(aeoSummary && { "abstract": aeoSummary })
+};
+
+const schemas = [organizationSchema, webPageSchema];
+---
+
+<!-- Global Metadata -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="generator" content={Astro.generator} />
+
+<!-- Canonical URL -->
+<link rel="canonical" href={canonicalURL} />
+
+<!-- Primary Meta Tags -->
+<title>{formattedTitle}</title>
+<meta name="title" content={formattedTitle} />
+<meta name="description" content={description} />
+<meta name="author" content="TechSeed Lanka" />
+
+<!-- Answer Engine Optimization (AEO) Tag -->
+{aeoSummary && <meta name="abstract" content={aeoSummary} />}
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content={type} />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:title" content={formattedTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={ogImageUrl} />
+
+<!-- Twitter -->
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:url" content={canonicalURL} />
+<meta property="twitter:title" content={formattedTitle} />
+<meta property="twitter:description" content={description} />
+<meta property="twitter:image" content={ogImageUrl} />
+
+<!-- JSON-LD Structured Data -->
+<script type="application/ld+json" set:html={JSON.stringify(schemas)} />

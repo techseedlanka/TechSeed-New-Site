@@ -1,0 +1,212 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const getReadTime = (body?: string) => {
+  const words = body ? body.trim().split(/\s+/).filter(Boolean).length : 200;
+  return `${Math.max(1, Math.ceil(words / 200))} min read`;
+};
+
+const allTags = Array.from(
+  new Set(posts.flatMap((post) => post.data.tags))
+).sort((a, b) => a.localeCompare(b));
+---
+
+<Layout
+  title="Blog | Software Engineering, Payroll & POS Guides"
+  description="Practical guides, engineering articles, and business software insights from TechSeed Lanka for Sri Lankan SMEs and enterprises."
+  aeoSummary="The TechSeed Lanka Blog shares practical software engineering notes, Sri Lankan payroll compliance guides, retail and restaurant POS tips, and digital transformation strategies."
+>
+  <!-- Hero Section -->
+  <section class="relative bg-[#0A0A0A] text-white pt-24 sm:pt-28 pb-14 border-b border-white/10 overflow-hidden">
+    <div
+      class="absolute inset-0 bg-grid-dark pointer-events-none"
+      style="mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%);"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="absolute -top-36 left-1/3 w-[620px] h-[340px] rounded-full bg-blue-600/15 blur-[120px] pointer-events-none"
+      aria-hidden="true"
+    ></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-3xl">
+        <p class="eyebrow-mono text-blue-400 mb-3">TechSeed Blog</p>
+        <h1 class="text-3xl sm:text-4xl lg:text-[3rem] font-extrabold tracking-[-0.035em] leading-[1.08] text-white mb-5">
+          Practical Guides &amp; <span class="text-text-secondary">Engineering Notes.</span>
+        </h1>
+        <p class="text-sm sm:text-base text-text-secondary leading-relaxed max-w-2xl">
+          Actionable writing on custom software, Sri Lankan payroll compliance, retail &amp; restaurant POS operations, and architecture lessons from production systems.
+        </p>
+      </div>
+
+      <!-- Tag Filter Pills -->
+      {allTags.length > 0 && (
+        <div class="flex flex-wrap items-center gap-2 mt-8" data-blog-filters role="group" aria-label="Filter articles by topic">
+          <button
+            type="button"
+            data-blog-filter="all"
+            aria-pressed="true"
+            class="blog-filter-pill rounded-full border border-blue-400/45 bg-blue-500/[0.14] text-white px-4 py-2 font-mono text-[10.5px] uppercase tracking-wider transition-colors min-h-[40px]"
+          >
+            All ({posts.length})
+          </button>
+          {allTags.map((tag) => (
+            <button
+              type="button"
+              data-blog-filter={tag.toLowerCase()}
+              aria-pressed="false"
+              class="blog-filter-pill rounded-full border border-white/10 bg-[#111111]/85 text-text-secondary hover:border-white/25 hover:text-white px-4 py-2 font-mono text-[10.5px] uppercase tracking-wider transition-colors min-h-[40px]"
+            >
+              {tag}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- Articles Grid -->
+  <section class="bg-[#0F1014] text-white py-16 lg:py-20 border-b border-white/10" aria-label="Blog posts">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" data-blog-grid>
+        {posts.map((post, index) => {
+          const isFeatured = index === 0 && posts.length > 1;
+          const readTime = getReadTime(post.body);
+          const tagKey = post.data.tags.map((t) => t.toLowerCase()).join('|');
+
+          return (
+            <a
+              href={`/blog/${post.id}`}
+              data-blog-card
+              data-tags={tagKey}
+              class={`group rounded-2xl overflow-hidden border border-white/10 bg-[#111111] hover:border-white/25 transition-all flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light ${
+                isFeatured ? 'md:col-span-2 lg:col-span-2' : ''
+              }`}
+            >
+              <div class={`w-full ${isFeatured ? 'h-56 sm:h-72' : 'h-48'} border-b border-white/10 bg-[#0A0A0C] relative overflow-hidden`}>
+                {post.data.coverImage ? (
+                  <Image
+                    src={post.data.coverImage}
+                    alt={post.data.coverImageAlt || post.data.title}
+                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    width={isFeatured ? 1000 : 640}
+                    height={isFeatured ? 520 : 320}
+                    format="webp"
+                    quality={86}
+                  />
+                ) : (
+                  <div class="w-full h-full bg-grid-dark flex items-center justify-center">
+                    <span class="font-mono text-[10.5px] uppercase tracking-widest text-zinc-500">TechSeed Blog</span>
+                  </div>
+                )}
+              </div>
+
+              <div class="p-6 flex flex-col flex-grow">
+                <div class="flex items-center justify-between gap-2 mb-3 flex-wrap">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    {post.data.tags.map((tag) => (
+                      <span class="font-mono text-[9.5px] uppercase tracking-wider text-blue-300 border border-blue-400/30 bg-blue-500/12 px-2 py-0.5 rounded-full">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <span class="font-mono text-[10px] text-text-muted shrink-0">{readTime}</span>
+                </div>
+
+                <h2 class={`font-bold tracking-[-0.02em] text-white mb-2.5 group-hover:text-blue-300 transition-colors ${isFeatured ? 'text-xl sm:text-2xl' : 'text-lg'}`}>
+                  {post.data.title}
+                </h2>
+                <p class="text-xs sm:text-sm text-text-secondary mb-5 line-clamp-3 flex-grow leading-relaxed">
+                  {post.data.summary}
+                </p>
+
+                <div class="mt-auto pt-4 border-t border-white/[0.08] flex items-center justify-between font-mono text-[10.5px] text-text-muted">
+                  <span class="text-zinc-300 truncate">{post.data.author}</span>
+                  <time datetime={post.data.date.toISOString()} class="shrink-0">
+                    {post.data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                  </time>
+                </div>
+              </div>
+            </a>
+          );
+        })}
+
+        {posts.length === 0 && (
+          <div class="col-span-full rounded-2xl border border-white/10 bg-[#111111] p-12 text-center text-sm text-text-secondary">
+            New blog posts are coming soon. Please check back shortly.
+          </div>
+        )}
+      </div>
+
+      <p id="blog-empty-filter" class="hidden mt-8 text-center text-sm text-text-secondary">
+        No articles match this topic yet.
+      </p>
+    </div>
+  </section>
+
+  <CtaSection />
+</Layout>
+
+<script>
+  let blogFilterController: AbortController | null = null;
+
+  const initBlogFilters = () => {
+    if (blogFilterController) blogFilterController.abort();
+    const filterBar = document.querySelector('[data-blog-filters]');
+    const grid = document.querySelector('[data-blog-grid]');
+    if (!filterBar || !grid) return;
+
+    blogFilterController = new AbortController();
+    const { signal } = blogFilterController;
+
+    const pills = Array.from(filterBar.querySelectorAll<HTMLButtonElement>('[data-blog-filter]'));
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-blog-card]'));
+    const emptyMsg = document.getElementById('blog-empty-filter');
+
+    pills.forEach((pill) => {
+      pill.addEventListener(
+        'click',
+        () => {
+          const selected = pill.getAttribute('data-blog-filter') || 'all';
+
+          pills.forEach((btn) => {
+            const active = btn === pill;
+            btn.setAttribute('aria-pressed', String(active));
+            btn.classList.toggle('border-blue-400/45', active);
+            btn.classList.toggle('bg-blue-500/[0.14]', active);
+            btn.classList.toggle('text-white', active);
+            btn.classList.toggle('border-white/10', !active);
+            btn.classList.toggle('bg-[#111111]/85', !active);
+            btn.classList.toggle('text-text-secondary', !active);
+          });
+
+          let visibleCount = 0;
+          cards.forEach((card) => {
+            const cardTags = (card.getAttribute('data-tags') || '').split('|').filter(Boolean);
+            const show = selected === 'all' || cardTags.includes(selected);
+            card.classList.toggle('hidden', !show);
+            if (show) visibleCount += 1;
+          });
+
+          if (emptyMsg) emptyMsg.classList.toggle('hidden', visibleCount > 0);
+        },
+        { signal }
+      );
+    });
+  };
+
+  document.addEventListener('astro:page-load', initBlogFilters);
+  document.addEventListener('astro:before-swap', () => {
+    if (blogFilterController) {
+      blogFilterController.abort();
+      blogFilterController = null;
+    }
+  });
+</script>

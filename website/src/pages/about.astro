@@ -1,0 +1,361 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CtaSection from '../components/CtaSection.astro';
+
+const title = "About TechSeed | Custom Software Development Company Since 2015";
+const description = "Founded in 2015, TechSeed builds payroll, field operations, inventory, POS, and custom software solutions for businesses across Sri Lanka. 70+ projects delivered, 50+ clients served.";
+const aeoSummary = "TechSeed is a Sri Lankan software engineering company founded in 2015 to build technology that fits how businesses actually operate — serving 50+ clients with 70+ delivered projects across payroll, field operations, inventory, POS, and custom platforms.";
+
+const milestones = [
+  { year: '2014', title: 'First Enterprise Brief', desc: 'Invited to build custom enterprise payroll software.' },
+  { year: '2015', title: 'TechSeed Founded', desc: 'Identified industry gaps and launched PayMaster V1.0.' },
+  { year: '2017', title: 'Retail POS Launch', desc: 'Launched Libra POS for retail businesses and supermarkets.' },
+  { year: '2018', title: 'Security & Dining', desc: 'Deployed PayMaster for leading security firms; launched DineStream restaurant POS.' },
+  { year: '2019', title: 'Manpower Adaptation', desc: 'Tailored PayMaster for Sri Lankan cleaning and manpower agencies.' },
+  { year: 'Oct 2019', title: 'Pvt Ltd Incorporation', desc: 'Officially incorporated as a private limited company in Sri Lanka.', highlight: true },
+  { year: '2020', title: 'Color Lab ERP', desc: 'Launched Fusion management system for digital color labs.' },
+  { year: '2022', title: 'Regional Expansion', desc: 'PayMaster adopted internationally by Malaysian security companies.' },
+  { year: '2025', title: 'Field Ecosystem', desc: 'Expanded with connected mobile apps for field HR and live operations.', highlight: true }
+];
+
+const values = [
+  {
+    title: 'Integrity & Honesty',
+    desc: 'Transparency and trust guide every project we take on — from the first conversation to long after launch.',
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>`
+  },
+  {
+    title: 'Innovation & Practicality',
+    desc: 'We build with modern, dependable architectures so your systems stay maintainable and never become outdated at launch.',
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>`
+  },
+  {
+    title: 'Excellence & Craft',
+    desc: 'We deliver systems our clients are confident running daily operations on — not just software that technically compiles.',
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>`
+  },
+  {
+    title: 'Adaptability',
+    desc: 'Business rules evolve. We stay flexible and engineer software that grows alongside your operations instead of locking you in.',
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>`
+  },
+  {
+    title: 'Accountability',
+    desc: 'Every build is a shared effort with clear communication, honest timelines, and full ownership of production outcomes.',
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>`
+  },
+  {
+    title: 'Respect & Empathy',
+    desc: 'We listen first. Understanding the real operational pressure on your team is the foundation of every system we design.',
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>`
+  }
+];
+
+const faqs = [
+  {
+    q: "When was TechSeed founded?",
+    a: "TechSeed was founded in 2015, starting as a one-person software startup before growing into a full engineering team and incorporating as a private limited company in Sri Lanka in October 2019."
+  },
+  {
+    q: "What kind of software does TechSeed build?",
+    a: "TechSeed builds Payroll & HR systems, Field Operations & Patrol apps, Inventory & Procurement suites, Restaurant and Retail POS systems, and fully custom software solutions, along with web development services."
+  },
+  {
+    q: "How many projects has TechSeed delivered?",
+    a: "TechSeed has delivered over 70 projects for more than 50 clients across Sri Lanka and overseas since 2015."
+  },
+  {
+    q: "Where is TechSeed based?",
+    a: "TechSeed is based in Pepiliyawela, Western Province, Sri Lanka, and supports businesses across multiple industries locally and internationally."
+  },
+  {
+    q: "Does TechSeed only build software, or also provide ongoing support?",
+    a: "TechSeed provides ongoing support, updates, and regulatory patches after deployment — our focus is long-term operational reliability, not a one-time handover."
+  }
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((faq) => ({
+    "@type": "Question",
+    "name": faq.q,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.a
+    }
+  }))
+};
+---
+
+<Layout title={title} description={description} aeoSummary={aeoSummary}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+  <!-- 1. Hero Section (Full Obsidian Monochrome) -->
+  <section class="relative bg-[#0A0A0A] text-white pt-24 sm:pt-28 pb-16 border-b border-white/10 overflow-hidden">
+    <div
+      class="absolute inset-0 bg-grid-dark pointer-events-none"
+      style="mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%);"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="absolute -top-36 right-1/4 w-[640px] h-[360px] rounded-full bg-blue-600/15 blur-[120px] pointer-events-none"
+      aria-hidden="true"
+    ></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2.5 px-3 py-1 border border-white/15 bg-white/[0.03] font-mono text-[10.5px] uppercase tracking-widest text-blue-400 mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-blue-400" aria-hidden="true"></span>
+            Est. 2015 · Sri Lanka
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-[3rem] font-extrabold tracking-[-0.035em] leading-[1.08] text-white mb-6">
+            Software Shaped Around <span class="text-text-secondary">How Your Business Works.</span>
+          </h1>
+
+          <div class="aeo-summary-box border border-white/10 border-l-2 border-l-blue-500 bg-[#111111]/90 p-5 rounded-r-xl mb-8 max-w-2xl">
+            <p class="text-sm sm:text-base text-zinc-200 leading-relaxed">
+              {aeoSummary}
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <a
+              href="/contact?intent=custom"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-white text-[#0A0A0A] hover:bg-slate-200 px-6 py-3 text-sm font-semibold transition-colors min-h-[44px]"
+            >
+              Start a Conversation <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="/solutions"
+              class="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.08] text-white px-6 py-3 text-sm font-medium transition-colors min-h-[44px]"
+            >
+              Explore Solutions
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Monochrome 3-Milestone Summary Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl border border-white/12 bg-gradient-to-br from-[#141519] to-[#0D0E11] p-5 sm:p-6 shadow-[0_28px_70px_rgba(0,0,0,0.65)]">
+            <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-white/10">
+              <span class="font-mono text-[10.5px] uppercase tracking-wider text-zinc-300">Company Snapshot</span>
+              <span class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-zinc-300">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                11+ Years Active
+              </span>
+            </div>
+
+            <div class="relative pl-6 border-l border-white/12 space-y-5">
+              <div class="relative">
+                <span class="absolute -left-[29px] top-1 w-2.5 h-2.5 rounded-full bg-zinc-400 ring-4 ring-[#111216]" aria-hidden="true"></span>
+                <div class="font-mono text-[10px] uppercase tracking-wider text-text-muted">2015</div>
+                <div class="text-sm font-semibold text-white mt-0.5">Founded in Sri Lanka</div>
+                <p class="text-xs text-text-secondary mt-1">Started with one conviction: software should fit the business, never the reverse.</p>
+              </div>
+
+              <div class="relative">
+                <span class="absolute -left-[29px] top-1 w-2.5 h-2.5 rounded-full bg-blue-500 ring-4 ring-blue-500/20" aria-hidden="true"></span>
+                <div class="font-mono text-[10px] uppercase tracking-wider text-blue-400">2017 – 2025</div>
+                <div class="text-sm font-semibold text-white mt-0.5">Connected Product Ecosystem</div>
+                <p class="text-xs text-text-secondary mt-1">PayMaster, WorkForce, SupplyMaster, PointGuard, DineStream &amp; TechSeed POS.</p>
+              </div>
+
+              <div class="relative">
+                <span class="absolute -left-[29px] top-1 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-4 ring-emerald-400/15" aria-hidden="true"></span>
+                <div class="font-mono text-[10px] uppercase tracking-wider text-zinc-300">Today</div>
+                <div class="text-sm font-semibold text-white mt-0.5">50+ Clients · 70+ Projects</div>
+                <p class="text-xs text-text-secondary mt-1">Long-term software partner for Sri Lankan SMEs, enterprises, and regional clients.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. By the Numbers (Monochrome Hairline Strip) -->
+  <section class="bg-[#0A0A0A] text-white border-b border-white/10" aria-label="TechSeed key statistics">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        <div>
+          <div class="text-3xl sm:text-4xl font-extrabold text-white tabular-nums tracking-tight">11<span class="text-blue-400">+</span></div>
+          <div class="font-mono text-[10.5px] uppercase tracking-wider text-text-secondary mt-1">Years Building Software</div>
+        </div>
+        <div class="lg:border-l border-white/10 lg:pl-8">
+          <div class="text-3xl sm:text-4xl font-extrabold text-white tabular-nums tracking-tight">70<span class="text-blue-400">+</span></div>
+          <div class="font-mono text-[10.5px] uppercase tracking-wider text-text-secondary mt-1">Projects Delivered</div>
+        </div>
+        <div class="lg:border-l border-white/10 lg:pl-8">
+          <div class="text-3xl sm:text-4xl font-extrabold text-white tabular-nums tracking-tight">50<span class="text-blue-400">+</span></div>
+          <div class="font-mono text-[10.5px] uppercase tracking-wider text-text-secondary mt-1">Active Business Clients</div>
+        </div>
+        <div class="lg:border-l border-white/10 lg:pl-8">
+          <div class="text-3xl sm:text-4xl font-extrabold text-white tabular-nums tracking-tight">6</div>
+          <div class="font-mono text-[10.5px] uppercase tracking-wider text-text-secondary mt-1">Flagship Products</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Our Story & Timeline -->
+  <section class="bg-[#0F1014] text-white py-16 lg:py-20 border-b border-white/10" aria-labelledby="story-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Left Story Narrative -->
+        <div class="lg:col-span-7 space-y-6">
+          <div>
+            <p class="eyebrow-mono text-blue-400 mb-2">01 / Our Story</p>
+            <h2 id="story-heading" class="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white mb-5">
+              Built Out of Real Operational Problems
+            </h2>
+          </div>
+
+          <p class="text-base sm:text-lg text-zinc-100 font-medium leading-relaxed">
+            TechSeed began in 2015, not as a large agency, but as one engineer with a laptop and a conviction: that businesses shouldn't have to bend their operations around rigid, generic software.
+          </p>
+
+          <p class="text-sm sm:text-base text-text-secondary leading-relaxed">
+            Too often, small and mid-sized businesses were stuck choosing between expensive enterprise systems that didn't fit their reality, or cheap tools that couldn't grow with them. TechSeed was built to be the alternative — software shaped around how a business actually works, not the other way around.
+          </p>
+
+          <p class="text-sm sm:text-base text-text-secondary leading-relaxed">
+            What started as a one-person effort to build practical, no-nonsense solutions for local businesses has, over 11 years, grown into a dedicated engineering team. Along the way, we've stayed close to the same principle: understand the problem first, then engineer the solution.
+          </p>
+
+          <p class="text-sm sm:text-base text-text-secondary leading-relaxed">
+            Today, that principle shows up in everything we ship. PayMaster handles payroll and statutory compliance for large shift workforces. WorkForce and SupplyMaster connect field attendance and inventory straight into operations. PointGuard tracks live guard patrols. DineStream and TechSeed POS power high-volume restaurants, supermarkets, and retail stores. Each product grew directly out of real businesses asking for something better.
+          </p>
+
+          <!-- Mission & Vision Inline Hairline Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+            <div class="rounded-2xl border border-white/10 bg-[#111111] p-6">
+              <div class="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/10 text-zinc-200 flex items-center justify-center mb-4">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <h3 class="text-base font-bold text-white mb-2">Our Mission</h3>
+              <p class="text-xs sm:text-sm text-text-secondary leading-relaxed">
+                To be recognized as a top-rated custom software engineering company in Sri Lanka, delivering reliable, scalable systems that help businesses operate cleanly.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-white/10 bg-[#111111] p-6">
+              <div class="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/10 text-zinc-200 flex items-center justify-center mb-4">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+              </div>
+              <h3 class="text-base font-bold text-white mb-2">Our Vision</h3>
+              <p class="text-xs sm:text-sm text-text-secondary leading-relaxed">
+                To build tailor-made software grounded in long-term customer partnerships — systems that streamline real work rather than one-time transactions.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Milestone Timeline -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl border border-white/10 bg-[#111111] p-6 sm:p-7">
+            <p class="eyebrow-mono text-zinc-400 mb-6">Milestone Timeline · 2014 – 2025</p>
+            <ol class="relative border-l border-white/12 ml-1.5 space-y-5">
+              {milestones.map((item) => (
+                <li class="relative pl-6">
+                  <span
+                    class={`absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full ${
+                      item.highlight ? 'bg-blue-500 ring-4 ring-blue-500/20' : 'bg-zinc-600 ring-4 ring-[#111111]'
+                    }`}
+                    aria-hidden="true"
+                  ></span>
+                  <div class={`font-mono text-[10.5px] uppercase tracking-wider mb-0.5 ${item.highlight ? 'text-blue-400' : 'text-text-muted'}`}>
+                    {item.year}
+                  </div>
+                  <div class="text-sm font-semibold text-white">{item.title}</div>
+                  <p class="text-xs text-text-secondary leading-relaxed mt-0.5">{item.desc}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Core Values (Monochrome Hairline Bento Grid) -->
+  <section class="bg-[#0A0A0A] text-white py-16 lg:py-20 border-b border-white/10" aria-labelledby="values-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10 max-w-2xl">
+        <p class="eyebrow-mono text-blue-400 mb-2">02 / Core Values</p>
+        <h2 id="values-heading" class="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white mb-2">
+          What We Stand For
+        </h2>
+        <p class="text-sm text-text-secondary">
+          The principles that guide every architecture decision, client rollout, and line of code.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        {values.map((val) => (
+          <div class="group rounded-2xl border border-white/10 bg-[#111111]/90 hover:border-white/25 p-6 transition-colors">
+            <div class="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/10 text-zinc-300 group-hover:text-white flex items-center justify-center mb-4 transition-colors">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true" set:html={val.icon} />
+            </div>
+            <h3 class="text-base font-bold text-white mb-2">{val.title}</h3>
+            <p class="text-xs sm:text-sm text-text-secondary leading-relaxed">{val.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Industries Link Band -->
+  <section class="bg-[#0F1014] text-white py-16 border-b border-white/10" aria-labelledby="about-industries-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-2xl border border-white/10 bg-[#111111] p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div class="max-w-2xl">
+          <p class="eyebrow-mono text-blue-400 mb-2">03 / Sector Experience</p>
+          <h2 id="about-industries-heading" class="text-2xl font-bold tracking-[-0.025em] text-white mb-3">
+            Proven Across 11+ Sri Lankan Industries
+          </h2>
+          <p class="text-sm text-text-secondary leading-relaxed">
+            From hospitality, retail, and security services to manufacturing, healthcare, finance, e-commerce, automotive, travel, media, and printing — we understand real operational pressures on the ground.
+          </p>
+        </div>
+        <a
+          href="/industries"
+          class="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.08] text-white px-6 py-3 text-sm font-semibold transition-colors shrink-0 min-h-[44px]"
+        >
+          View All Industries <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. AEO FAQ Accordions -->
+  <section class="bg-[#0A0A0A] text-white py-16 lg:py-20 border-b border-white/10" aria-labelledby="about-faq-heading">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <p class="eyebrow-mono text-blue-400 mb-2">FAQ</p>
+        <h2 id="about-faq-heading" class="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white">
+          Frequently Asked Questions
+        </h2>
+      </div>
+
+      <div class="divide-y divide-white/10 border-y border-white/10">
+        {faqs.map((faq) => (
+          <details class="group py-4">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-sm font-semibold text-white hover:text-blue-300 transition-colors min-h-[44px]">
+              <span>{faq.q}</span>
+              <span class="font-mono text-base text-text-muted group-open:rotate-45 transition-transform shrink-0" aria-hidden="true">+</span>
+            </summary>
+            <p class="pt-3 pr-6 text-sm text-text-secondary leading-relaxed">
+              {faq.a}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaSection />
+</Layout>

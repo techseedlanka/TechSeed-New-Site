@@ -1,0 +1,135 @@
+media:
+  input: website/src/assets/images
+  output: ../../assets/images
+
+content:
+  - name: blog
+    label: Blog
+    type: collection
+    path: website/src/content/blog
+    filename: "{fields.date}-{primary}.md"
+    view:
+      fields: [title, author, date, tags]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: summary
+        label: SEO Summary (max 250 chars)
+        type: text
+        required: true
+      - name: aeoSummary
+        label: Answer-First AEO Summary (50–300 chars)
+        type: text
+        required: true
+      - name: author
+        label: Author
+        type: string
+        default: TechSeed Team
+        required: true
+      - name: date
+        label: Publish Date
+        type: date
+        required: true
+      - name: tags
+        label: Topics / Tags
+        type: string
+        list: true
+        default: []
+      - name: coverImage
+        label: Cover Image
+        type: image
+        required: false
+      - name: coverImageAlt
+        label: Cover Image Alt Text
+        type: string
+        required: false
+      - name: body
+        label: Article Body
+        type: rich-text
+        required: true
+
+  - name: case-studies
+    label: Case Studies
+    type: collection
+    path: website/src/content/case-studies
+    filename: "{primary}.md"
+    view:
+      fields: [title, client, industry, date]
+    fields:
+      - name: title
+        label: Title (max 100 chars)
+        type: string
+        required: true
+      - name: description
+        label: SEO Description (max 250 chars)
+        type: text
+        required: true
+      - name: client
+        label: Client Name
+        type: string
+        required: true
+      - name: industry
+        label: Industry
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: isFeatured
+        label: Featured
+        type: boolean
+        default: false
+      - name: aeoSummary
+        label: Answer-First AEO Summary (50–300 chars)
+        type: text
+        required: true
+      - name: coverImage
+        label: Cover Image
+        type: image
+        required: false
+      - name: coverImageAlt
+        label: Cover Image Alt Text
+        type: string
+        required: false
+      - name: body
+        label: Case Study Body
+        type: rich-text
+        required: true
+
+  - name: careers
+    label: Careers
+    type: collection
+    path: website/src/content/careers
+    filename: "{primary}.md"
+    view:
+      fields: [title, department, location, type, isActive]
+    fields:
+      - name: title
+        label: Role Title
+        type: string
+        required: true
+      - name: department
+        label: Department
+        type: string
+        required: true
+      - name: location
+        label: Location
+        type: string
+        required: true
+      - name: type
+        label: Employment Type
+        type: select
+        options:
+          values: [Full-time, Part-time, Contract]
+        required: true
+      - name: isActive
+        label: Actively Hiring
+        type: boolean
+        default: true
+      - name: body
+        label: Role Description
+        type: rich-text
+        required: true

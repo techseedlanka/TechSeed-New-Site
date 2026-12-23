@@ -1,0 +1,657 @@
+---
+export const prerender = true;
+
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import workForceLogo from '../../assets/logos/WorkForce.png';
+import payMasterLogo from '../../assets/logos/PayMaster.png';
+import workForceDashboard from '../../assets/images/WorkForceDashboard.png';
+
+const title = "TechSeed WorkForce — Field Operations, Attendance & Fleet App for PayMaster";
+const description = "Mobile-ready PWA companion app tightly coupled with TechSeed PayMaster — unifying shift attendance, live cadre guardrails, Hik-Connect biometrics, GPS site visits, Wialon fleet tracking, Ceypetco fuel costing, and 30+ live reports.";
+const aeoSummary = "TechSeed WorkForce is a mobile-ready PWA companion app tightly coupled with TechSeed PayMaster, unifying shift attendance, cadre guardrails, Hik-Connect biometrics, geofenced site checklists, Wialon GPS fleet & Ceypetco fuel costing, and 30+ live reports.";
+
+const coreModules = [
+  {
+    id: 'attendance',
+    num: '01',
+    shortTitle: 'Attendance & Cadre',
+    title: 'Guard Attendance, Shifts & Live Cadre Guardrails',
+    summary: 'Built for rapid daily shift submission with real-time contract headcount protection, Sinhala search, and automatic Payroll Lock.',
+    features: [
+      { label: 'Fast Daily Entry & Sinhala Search', desc: 'Mark Day/Night shifts with one-click "Load Last Week" and live search supporting Sinhala keyboard input.' },
+      { label: 'Live Cadre Guardrails', desc: 'Checks required strength by rank & day type (Weekday, Saturday, Sunday, Poya, Public Holiday) in real time.' },
+      { label: 'Flexible Shifts & Proof', desc: 'Split/merge shifts across ranks, log Leave/Off/Absent without consuming slots, and attach compressed photos/PDFs.' },
+      { label: 'Extra Hours, Temp Cadre & Lock', desc: 'Duplicate-checked extra hours, short-term cadre allocations, bulk approvals & auto Payroll Lock once synced.' }
+    ],
+    benefits: ['Zero rank over-filling', '1-click weekly reload', 'Payroll-locked accuracy']
+  },
+  {
+    id: 'visits',
+    num: '02',
+    shortTitle: 'Biometric & GPS Visits',
+    title: 'Staff Self-Attendance, Hik-Connect & Geofenced Site Visits',
+    summary: 'Unifies biometric fingerprint terminals, 3-step GPS mobile check-ins, gated inspection checklists, and offline-resilient field proof.',
+    features: [
+      { label: 'Hik-Connect Biometric Sync', desc: 'Auto-syncs fingerprint terminals with branch mapping, live online/offline health & Smart Check-Out Choice.' },
+      { label: '3-Step GPS Mobile Check-In', desc: 'Detects nearby sites via GPS boundary with optional selfie, overnight shifts & automated nightly exception flags.' },
+      { label: 'Geofenced Site Visits & Alerts', desc: 'Auto-detects client sites, plays sound/vibration alerts outside boundaries & flags out-of-range Partial Visits.' },
+      { label: 'Gated Checklists & Offline Sync', desc: 'Mandatory inspection items, remarks & camera photos before check-out — plus low-signal offline sync & GPS pin capture.' }
+    ],
+    benefits: ['Tamper-proof visit logs', 'Offline-ready field app', 'Live terminal health']
+  },
+  {
+    id: 'fleet',
+    num: '03',
+    shortTitle: 'Fleet & Fuel Costing',
+    title: 'Wialon GPS Fleet Tracking & Automated Fuel Costing',
+    summary: 'Tracks every supervisor vehicle live, plays back daily travel routes, and calculates exact fuel costs using daily Ceypetco retail prices.',
+    features: [
+      { label: 'Vehicle & Officer Assignments', desc: 'Tracks vehicle type, fuel efficiency (km/L), GPS tracker ID, handovers, returns & mileage history.' },
+      { label: 'Live Fleet Map (Wialon GPS)', desc: 'Real-time Moving, Stopped & Stale vehicle status with speed, officer & auto client-site matching.' },
+      { label: 'Route Playback & Stoppages', desc: 'Review daily or custom-range travel routes with trip segments, parking durations & matched site visits.' },
+      { label: 'Automated Ceypetco Fuel Costs', desc: 'Daily sync of official Ceypetco retail fuel prices (with historical backfill) for date-accurate fuel costing.' }
+    ],
+    benefits: ['Verified field mileage', 'Date-accurate fuel costs', 'Matched visit routes']
+  },
+  {
+    id: 'advances',
+    num: '04',
+    shortTitle: 'Advances, Uniforms & Leave',
+    title: 'Salary Advances, SupplyMaster Uniforms & Leave Engine',
+    summary: 'Eliminates manual paperwork across advance eligibility, uniform stock issuance, Sri Lankan Poya holidays, and audited leave ledgers.',
+    features: [
+      { label: 'Advances & Bilingual Vouchers', desc: 'Enforces duty caps & primary-site deduplication, plus English & Sinhala A4 vouchers with 4-tier sign-off.' },
+      { label: 'Uniforms via SupplyMaster', desc: 'Live depot stock checks, shortage alerts, printable Issuance Note PDFs & auto PayMaster deduction schedules.' },
+      { label: 'Poya Calendar & OT Simulators', desc: 'Auto Sri Lanka public/Poya holidays plus Work Schedule Master with built-in Punch & OT Simulators.' },
+      { label: 'Versioned Leave & Ledger', desc: 'Service-year entitlements, carry-forward, 3-stage approval pipelines & audited balances with double-grant protection.' }
+    ],
+    benefits: ['Duplicate-claim protection', 'Live SupplyMaster stock', 'Audited leave ledger']
+  }
+];
+
+const governanceAccordions = [
+  {
+    num: '01',
+    title: 'Executive Dashboard & Live Insights',
+    subtitle: 'Scoped active counts, 7/14-day submission trends, Top 5 Performers & demographics.',
+    open: true,
+    items: [
+      { title: 'At-a-Glance Regional Summary', desc: 'Live counts of active employees, client locations & regions scoped automatically per manager.' },
+      { title: 'Monthly Performance & Trends', desc: 'Track duties, extra hours, leave, approvals & rejections with day-over-day indicators and 7/14-day charts.' },
+      { title: 'Top Performers Leaderboard', desc: 'Ranks the top 5 client locations, regions, or PaySectors by monthly attendance submission rate.' },
+      { title: 'Demographics & Quick Actions', desc: 'Age/gender workforce breakdowns alongside personalized one-click shortcuts for daily tasks.' }
+    ]
+  },
+  {
+    num: '02',
+    title: 'Duty Entry Deadlines & Timed Extension Requests',
+    subtitle: '2-stage timed access (24h/48h/72h) with live ticking countdowns & early revocation.',
+    open: false,
+    items: [
+      { title: 'Configurable Entry Windows', desc: 'Set company-wide past/future submission deadlines plus custom overrides for specific users.' },
+      { title: 'Self-Service Extension Requests', desc: 'Officers request temporary access for missed dates/locations with a mandatory reason.' },
+      { title: 'Two-Stage Timed Approval', desc: 'Level 1 recommends duration (24h, 48h, 72h, or custom); Level 2 grants final approval with auto-expiry.' },
+      { title: 'Live Countdowns & Alerts', desc: 'Shows live ticking remaining time, instant pop-up alerts & early revocation from Running Overrides.' }
+    ]
+  },
+  {
+    num: '03',
+    title: 'Guard Continuity & Smart Auto-Inactivation',
+    subtitle: 'Tracks consecutive absences excluding holidays/leave with audited reactivation.',
+    open: false,
+    items: [
+      { title: 'Smart Absence Tracking', desc: 'Monitors consecutive non-working days while automatically excluding weekends, holidays & approved leave.' },
+      { title: 'Early-Warning Alerts', desc: 'Flags active guards approaching your configured absence threshold before auto-inactivation triggers.' },
+      { title: 'Controlled Reactivation', desc: 'Managers review history, check inactivity policy (with override option) & reactivate with mandatory reason + audit log.' }
+    ]
+  },
+  {
+    num: '04',
+    title: 'Centralized Reports Hub (30+ Reports) & Client Sharing',
+    subtitle: 'Excel/PDF exports, printable daily signing sheets, scheduled emails & login-free links.',
+    open: false,
+    items: [
+      { title: 'Contract Compliance', desc: 'Duty Variance, Rank & Shift Breakdown, Duty Shortfall, Standard & Temporary Cadre Allocation reports.' },
+      { title: 'Duty & Payroll Records', desc: 'Location Monthly Duty Sheets (printable daily signing PDFs), PaySector/Client summaries & Cross-Location duties.' },
+      { title: 'Follow-Up, Visits & Fleet Audits', desc: 'Missing Checkouts, Biometric Punches, Auto-Inactivated staff, Daily Checklist Logs, Distance & Fuel Cost reports.' },
+      { title: 'Automated Emails & Client Links', desc: 'Add-on scheduled executive snapshots plus secure, login-free live links with view tracking.' }
+    ]
+  },
+  {
+    num: '05',
+    title: 'Security, Governance & Installable PWA App',
+    subtitle: 'PaySector/RSM scoping, lockout protection, full audit logs & Android/iOS/Desktop PWA.',
+    open: false,
+    items: [
+      { title: 'Fine-Grained Scoping', desc: 'Customize module permissions and scope data strictly by PaySector and Regional Manager (RSM) areas.' },
+      { title: 'Account & Login Protection', desc: 'Failed-login lockout, audited Unlock Users & Devices screen, password expiry & forced reset policies.' },
+      { title: 'Complete Audit Trails', desc: 'Dedicated Activity, Attendance Approval & Uniform Issuance logs recording who, what, when & where.' },
+      { title: 'Installable Mobile PWA', desc: 'Installs on Android, iOS & desktop with bottom quick-access bar, live alerts & offline connection warnings.' }
+    ]
+  }
+];
+
+const integrations = [
+  { name: 'TechSeed PayMaster', role: 'Core Payroll Sync & Lock', href: '/solutions/payroll-hr' },
+  { name: 'Hik-Connect', role: 'Biometric Terminals' },
+  { name: 'Wialon GPS', role: 'Live Fleet & Routes' },
+  { name: 'Ceypetco Pricing', role: 'Daily Fuel Rates' },
+  { name: 'SupplyMaster', role: 'Uniform Stock & Deductions', href: '/solutions/supplymaster' }
+];
+
+const faqs = [
+  {
+    q: "Does TechSeed WorkForce require TechSeed PayMaster?",
+    a: "TechSeed WorkForce is built as the tightly coupled field-operations companion app for TechSeed PayMaster. Attendance, extra hours, salary advances, and uniform deductions flow cleanly into PayMaster and lock automatically once synced for payroll."
+  },
+  {
+    q: "Does WorkForce work on mobile phones and in low-signal areas?",
+    a: "Yes. WorkForce is an installable Progressive Web App (PWA) for Android, iOS, and desktop with a bottom quick-access bar on phones, offline connection warnings, and offline sync for field visits captured in low-signal locations."
+  },
+  {
+    q: "How do Live Cadre Guardrails prevent over-filling shifts?",
+    a: "WorkForce checks contract headcount rules by rank and day type (Weekday, Saturday, Sunday, Poya, and Public Holiday) in real time, displaying filled vs. required slots so officers cannot accidentally over-fill a rank."
+  },
+  {
+    q: "Which biometric devices and GPS platforms are supported?",
+    a: "WorkForce integrates directly with Hik-Connect biometric fingerprint terminals (with live online/offline terminal health) and Wialon GPS vehicle trackers for live fleet mapping, route playback, and automated Ceypetco fuel costing."
+  },
+  {
+    q: "Can supervisors issue uniforms and salary advances in the app?",
+    a: "Yes. Salary advances enforce automatic duty caps and generate bilingual English & Sinhala A4 vouchers with 4-tier sign-off. Uniform issuance checks live SupplyMaster depot stock, prints Issuance Note PDFs, and schedules PayMaster payroll deductions automatically."
+  },
+  {
+    q: "How many operational reports are included?",
+    a: "The centralized Reports Hub includes 30+ searchable operational, contract compliance, payroll, visit, biometric, and fleet reports with Excel and PDF exports — plus optional automated email snapshots and secure login-free client report links."
+  }
+];
+
+const allServices = (await getCollection('services')).sort(
+  (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)
+);
+const otherServices = allServices.filter((s) => s.id !== 'workforce');
+
+const siteUrl = Astro.site || new URL('https://techseed.lk');
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
+
+const schemas = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TechSeed WorkForce",
+    "description": description,
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, iOS (PWA), Android (PWA), Windows",
+    "url": canonicalUrl,
+    "provider": {
+      "@type": "Organization",
+      "name": "TechSeed Lanka",
+      "url": siteUrl.toString()
+    },
+    "featureList": [
+      "Live cadre guardrails for Weekday, Poya & Public Holidays",
+      "Hik-Connect biometric terminal sync & Smart Check-Out Choice",
+      "Geofenced GPS site visits & gated inspection checklists",
+      "Wialon GPS live fleet tracking & automated Ceypetco fuel costing",
+      "Bilingual English & Sinhala salary advance vouchers",
+      "SupplyMaster uniform issuance & PayMaster payroll deductions",
+      "30+ centralized reports & installable PWA mobile app"
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map((faq) => ({
+      "@type": "Question",
+      "name": faq.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.a
+      }
+    }))
+  }
+];
+---
+
+<Layout title={title} description={description} aeoSummary={aeoSummary}>
+  <script type="application/ld+json" set:html={JSON.stringify(schemas)} />
+
+  <!-- 1. Hero Section (Mobile-First 2-Column) -->
+  <section class="relative bg-[#0A0A0A] text-white pt-24 sm:pt-28 pb-14 lg:pb-16 border-b border-white/10 overflow-hidden">
+    <div
+      class="absolute inset-0 bg-grid-dark pointer-events-none"
+      style="mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%);"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="absolute -top-36 right-1/4 w-[640px] h-[360px] rounded-full bg-blue-600/15 blur-[120px] pointer-events-none"
+      aria-hidden="true"
+    ></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 font-mono text-[10.5px] uppercase tracking-wider text-text-muted mb-7">
+        <a href="/solutions" class="hover:text-white transition-colors">Solutions</a>
+        <span aria-hidden="true">/</span>
+        <a href="/solutions/payroll-hr" class="hover:text-white transition-colors">TechSeed PayMaster</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-zinc-300">TechSeed WorkForce</span>
+      </nav>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Column -->
+        <div class="lg:col-span-6">
+          <!-- Official WorkForce Logo Lockup -->
+          <div class="inline-flex flex-wrap items-center gap-3 mb-6 p-2 pr-4 rounded-2xl border border-white/10 bg-[#111111]/90">
+            <div class="shrink-0" transition:name="product-logo-workforce">
+              <Image
+                src={workForceLogo}
+                alt="TechSeed WorkForce official app logo"
+                width={48}
+                height={48}
+                densities={[1, 2, 3]}
+                format="png"
+                loading="eager"
+                class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl object-contain bg-white/[0.04] shrink-0"
+              />
+            </div>
+            <div>
+              <div class="text-sm sm:text-base font-bold tracking-[-0.02em] text-white leading-tight">TechSeed WorkForce</div>
+              <div class="font-mono text-[10px] uppercase tracking-wider text-blue-400 mt-0.5">PayMaster Companion App</div>
+            </div>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold tracking-[-0.035em] leading-[1.08] text-white mb-5">
+            Field Attendance, GPS Visits &amp; Fleet — <span class="text-text-secondary">Synced Live to PayMaster.</span>
+          </h1>
+
+          <!-- Answer-First AEO Node -->
+          <div class="aeo-summary-box border border-white/10 border-l-2 border-l-blue-500 bg-[#111111]/85 p-4 rounded-r-xl mb-7 max-w-2xl">
+            <p class="text-sm text-zinc-200 leading-relaxed">
+              {aeoSummary}
+            </p>
+          </div>
+
+          <!-- Mobile-Friendly CTAs -->
+          <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 mb-9">
+            <a
+              href="/contact?intent=demo"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-white text-[#0A0A0A] hover:bg-slate-200 px-6 py-3 text-sm font-semibold transition-colors"
+            >
+              Book a Live Demo <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="/solutions/payroll-hr"
+              class="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.08] text-white px-6 py-3 text-sm font-medium transition-colors"
+            >
+              Explore PayMaster
+            </a>
+            <a
+              href="https://wa.me/94772405177"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center px-3 py-2 text-xs font-mono text-blue-400 hover:text-blue-300 transition-colors"
+            >
+              WhatsApp Direct →
+            </a>
+          </div>
+
+          <!-- Proof Strip -->
+          <div class="grid grid-cols-3 border-t border-white/10 pt-5 max-w-lg gap-3 sm:gap-5">
+            <div>
+              <div class="text-lg sm:text-2xl font-bold text-white tabular-nums tracking-tight">30<span class="text-blue-400">+</span></div>
+              <div class="font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-wider text-text-secondary mt-0.5">Live Reports</div>
+            </div>
+            <div class="border-l border-white/10 pl-3 sm:pl-5">
+              <div class="text-lg sm:text-2xl font-bold text-white tracking-tight">GPS + Bio</div>
+              <div class="font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-wider text-text-secondary mt-0.5">Hik-Connect</div>
+            </div>
+            <div class="border-l border-white/10 pl-3 sm:pl-5">
+              <div class="text-lg sm:text-2xl font-bold text-white tracking-tight">PWA App</div>
+              <div class="font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-wider text-text-secondary mt-0.5">iOS &amp; Android</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Real WorkForce Live Dashboard Screenshot -->
+        <div class="lg:col-span-6">
+          <div class="rounded-2xl border border-white/12 bg-gradient-to-br from-[#141519] to-[#0D0E11] p-3 sm:p-3.5 shadow-[0_28px_70px_rgba(0,0,0,0.65)]">
+            <!-- App Window Chrome Bar -->
+            <div class="flex items-center justify-between gap-2 px-1.5 pb-3 mb-2.5 border-b border-white/10">
+              <div class="flex items-center gap-2 min-w-0">
+                <Image
+                  src={workForceLogo}
+                  alt=""
+                  width={20}
+                  height={20}
+                  densities={[1, 2, 3]}
+                  format="png"
+                  class="w-5 h-5 rounded object-contain bg-white/[0.04] shrink-0"
+                />
+                <span class="text-xs font-semibold text-white truncate">WorkForce Live Dashboard</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-zinc-300 shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                Synced
+              </span>
+            </div>
+
+            <!-- Real Dashboard Screenshot (1887x902 / 2.09:1) -->
+            <Image
+              src={workForceDashboard}
+              alt="TechSeed WorkForce live operations dashboard"
+              width={1200}
+              height={574}
+              format="webp"
+              quality={92}
+              loading="eager"
+              fetchpriority="high"
+              class="w-full h-auto rounded-xl border border-white/10 block"
+            />
+
+            <!-- Tight Coupling Sync Strip -->
+            <div class="mt-2.5 rounded-xl border border-blue-400/25 bg-blue-500/[0.06] px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <Image src={workForceLogo} alt="" width={22} height={22} densities={[1, 2, 3]} format="png" class="w-5.5 h-5.5 rounded object-contain shrink-0" />
+                <span class="font-mono text-[11px] text-blue-300" aria-hidden="true">↔</span>
+                <Image src={payMasterLogo} alt="" width={22} height={22} densities={[1, 2, 3]} format="png" class="w-5.5 h-5.5 rounded object-contain shrink-0" />
+                <span class="text-xs font-semibold text-white truncate">PayMaster Lock</span>
+              </div>
+              <span class="font-mono text-[9.5px] uppercase tracking-wider text-blue-200 shrink-0">Direct Sync</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Core Operations Explorer -->
+  <section class="bg-[#0F1014] text-white py-16 lg:py-20 border-b border-white/10" aria-labelledby="wf-modules-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-9 max-w-2xl">
+        <p class="eyebrow-mono text-blue-400 mb-2">01 / Field &amp; Operations Modules</p>
+        <h2 id="wf-modules-heading" class="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white mb-2">
+          Everything Outside Head Office, Under Control
+        </h2>
+        <p class="text-sm text-text-secondary">
+          Tap any area below to explore how WorkForce automates daily field operations.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start" data-wf-explorer>
+        <!-- Mobile 2x2 Grid / Desktop Vertical Rail -->
+        <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-2.5" role="tablist" aria-label="WorkForce operation modules">
+          {coreModules.map((mod, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              aria-controls={`wf-panel-${mod.id}`}
+              data-wf-tab={mod.id}
+              class={`wf-tab text-left rounded-xl border p-3.5 sm:p-4 min-h-[56px] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light ${
+                idx === 0
+                  ? 'border-blue-400/45 bg-blue-500/[0.10] text-white'
+                  : 'border-white/10 bg-[#111111]/80 text-text-secondary hover:border-white/25 hover:text-white'
+              }`}
+            >
+              <span class="font-mono text-[10px] uppercase tracking-wider text-blue-400 block mb-1">{mod.num}</span>
+              <span class="text-xs sm:text-sm font-semibold block leading-tight">{mod.shortTitle}</span>
+            </button>
+          ))}
+        </div>
+
+        <!-- Detail Stage -->
+        <div class="lg:col-span-8">
+          {coreModules.map((mod, idx) => (
+            <div
+              id={`wf-panel-${mod.id}`}
+              role="tabpanel"
+              data-wf-panel={mod.id}
+              class={`rounded-2xl border border-white/10 bg-[#111111] p-5 sm:p-7 ${idx === 0 ? '' : 'hidden'}`}
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10">
+                <span class="font-mono text-[10.5px] uppercase tracking-widest text-blue-400">Area {mod.num}</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400 border border-white/10 bg-white/[0.03] px-2.5 py-0.5 rounded-full">
+                  WorkForce App
+                </span>
+              </div>
+
+              <h3 class="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-white mb-2">
+                {mod.title}
+              </h3>
+              <p class="text-sm text-text-secondary leading-relaxed mb-6">
+                {mod.summary}
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                {mod.features.map((feat) => (
+                  <div class="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4">
+                    <div class="text-sm font-semibold text-white mb-1">{feat.label}</div>
+                    <p class="text-xs text-text-secondary leading-relaxed">{feat.desc}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div class="pt-4 border-t border-white/[0.08] flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-text-muted mr-1">Highlights:</span>
+                {mod.benefits.map((benefit) => (
+                  <span class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-zinc-200">
+                    <span class="text-blue-400 font-bold" aria-hidden="true">✓</span>
+                    {benefit}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Operational Governance & Automation (Zero-JS Accordions) -->
+  <section class="bg-[#0A0A0A] text-white py-16 lg:py-20 border-b border-white/10" aria-labelledby="wf-governance-heading">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10 max-w-2xl">
+        <p class="eyebrow-mono text-blue-400 mb-2">02 / Oversight &amp; Automation</p>
+        <h2 id="wf-governance-heading" class="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white mb-2">
+          Built-In Controls, Reporting &amp; Security
+        </h2>
+        <p class="text-sm text-text-secondary">
+          Expand any layer below to review deadlines, dashboards, 30+ reports, and PWA controls.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        {governanceAccordions.map((section) => (
+          <details open={section.open} class="group rounded-2xl border border-white/10 bg-[#111111]/90 overflow-hidden">
+            <summary class="flex items-start sm:items-center justify-between gap-4 p-5 sm:p-6 cursor-pointer list-none min-h-[64px] hover:bg-white/[0.03] transition-colors">
+              <div class="flex items-start gap-3.5 min-w-0">
+                <span class="font-mono text-xs font-semibold text-blue-400 bg-blue-500/12 border border-blue-400/25 px-2 py-0.5 rounded shrink-0 mt-0.5 sm:mt-0">
+                  {section.num}
+                </span>
+                <div class="min-w-0">
+                  <h3 class="text-sm sm:text-base font-bold text-white leading-snug">{section.title}</h3>
+                  <p class="text-xs text-text-secondary mt-1">{section.subtitle}</p>
+                </div>
+              </div>
+              <span class="font-mono text-lg text-text-muted group-open:rotate-45 transition-transform shrink-0 leading-none pt-0.5" aria-hidden="true">+</span>
+            </summary>
+
+            <div class="px-5 sm:px-6 pb-6 pt-2 border-t border-white/[0.07]">
+              <div class={`grid grid-cols-1 ${section.items.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-3 mt-3`}>
+                {section.items.map((item) => (
+                  <div class="rounded-xl border border-white/[0.07] bg-[#0A0A0D]/70 p-4">
+                    <div class="text-xs sm:text-sm font-semibold text-white mb-1">{item.title}</div>
+                    <p class="text-xs text-text-secondary leading-relaxed">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Native Integrations Strip -->
+  <section class="bg-[#0F1014] text-white py-14 border-b border-white/10" aria-labelledby="wf-integrations-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-7">
+        <p class="eyebrow-mono text-blue-400 mb-2">03 / Connected Ecosystem</p>
+        <h2 id="wf-integrations-heading" class="text-2xl font-bold tracking-[-0.025em] text-white">
+          Built-In Integrations
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        {integrations.map((item) =>
+          item.href ? (
+            <a href={item.href} class="group p-4 rounded-xl border border-white/10 bg-[#111111]/85 hover:border-blue-400/40 transition-colors">
+              <div class="text-sm font-semibold text-white group-hover:text-blue-300 transition-colors">{item.name} →</div>
+              <div class="font-mono text-[10px] uppercase tracking-wider text-text-muted mt-1">{item.role}</div>
+            </a>
+          ) : (
+            <div class="p-4 rounded-xl border border-white/10 bg-[#111111]/85">
+              <div class="text-sm font-semibold text-white">{item.name}</div>
+              <div class="font-mono text-[10px] uppercase tracking-wider text-text-muted mt-1">{item.role}</div>
+            </div>
+          )
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. AEO FAQ Accordions -->
+  <section class="bg-[#0A0A0A] text-white py-16 lg:py-20 border-b border-white/10" aria-labelledby="wf-faq-heading">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <p class="eyebrow-mono text-blue-400 mb-2">FAQ</p>
+        <h2 id="wf-faq-heading" class="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white">
+          Frequently Asked Questions
+        </h2>
+      </div>
+
+      <div class="divide-y divide-white/10 border-y border-white/10">
+        {faqs.map((faq) => (
+          <details class="group py-4">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-sm font-semibold text-white hover:text-blue-300 transition-colors min-h-[32px]">
+              <span>{faq.q}</span>
+              <span class="font-mono text-base text-text-muted group-open:rotate-45 transition-transform shrink-0" aria-hidden="true">+</span>
+            </summary>
+            <p class="pt-3 pr-6 text-sm text-text-secondary leading-relaxed">
+              {faq.a}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Explore Other Solutions -->
+  <section class="bg-[#0F1014] text-white py-16" aria-labelledby="wf-other-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="eyebrow-mono text-blue-400 mb-2">More Capabilities</p>
+          <h2 id="wf-other-heading" class="text-2xl font-bold tracking-[-0.025em] text-white">
+            Explore Other Solutions
+          </h2>
+        </div>
+        <a href="/solutions" class="text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors">
+          View All Solutions →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        {otherServices.map((other) => (
+          <a
+            href={`/solutions/${other.id}`}
+            class="group p-5 rounded-xl border border-white/10 bg-[#111111]/90 hover:border-white/25 hover:bg-[#15161A] transition-all flex flex-col justify-between"
+          >
+            <div>
+              {other.data.logo ? (
+                <Image
+                  src={other.data.logo}
+                  alt={other.data.logoAlt || `${other.data.title} logo`}
+                  width={36}
+                  height={36}
+                  densities={[1, 2, 3]}
+                  format="png"
+                  class="w-9 h-9 rounded-lg object-contain border border-white/10 bg-white/[0.04] mb-3.5"
+                />
+              ) : (
+                <div class="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/10 text-zinc-300 group-hover:text-white flex items-center justify-center mb-3.5 transition-colors">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={other.data.icon} />
+                </div>
+              )}
+              <h3 class="text-sm font-semibold text-white mb-1">{other.data.title}</h3>
+              <p class="text-xs text-text-secondary line-clamp-2 leading-relaxed">{other.data.description}</p>
+            </div>
+            <span class="mt-4 text-xs font-medium text-blue-400 group-hover:text-blue-300 transition-colors">
+              Explore →
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaSection />
+</Layout>
+
+<script>
+  let wfController: AbortController | null = null;
+
+  const initWorkForceExplorer = () => {
+    if (wfController) wfController.abort();
+    const explorer = document.querySelector('[data-wf-explorer]');
+    if (!explorer) return;
+
+    wfController = new AbortController();
+    const { signal } = wfController;
+
+    const tabs = Array.from(explorer.querySelectorAll<HTMLButtonElement>('[data-wf-tab]'));
+    const panels = Array.from(explorer.querySelectorAll<HTMLElement>('[data-wf-panel]'));
+
+    const activate = (id: string) => {
+      tabs.forEach((tab) => {
+        const isActive = tab.getAttribute('data-wf-tab') === id;
+        tab.setAttribute('aria-selected', String(isActive));
+        tab.classList.toggle('border-blue-400/45', isActive);
+        tab.classList.toggle('bg-blue-500/[0.10]', isActive);
+        tab.classList.toggle('text-white', isActive);
+        tab.classList.toggle('border-white/10', !isActive);
+        tab.classList.toggle('bg-[#111111]/80', !isActive);
+        tab.classList.toggle('text-text-secondary', !isActive);
+      });
+
+      panels.forEach((panel) => {
+        panel.classList.toggle('hidden', panel.getAttribute('data-wf-panel') !== id);
+      });
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener(
+        'click',
+        () => {
+          const targetId = tab.getAttribute('data-wf-tab');
+          if (targetId) activate(targetId);
+        },
+        { signal }
+      );
+    });
+  };
+
+  document.addEventListener('astro:page-load', initWorkForceExplorer);
+  document.addEventListener('astro:before-swap', () => {
+    if (wfController) {
+      wfController.abort();
+      wfController = null;
+    }
+  });
+</script>

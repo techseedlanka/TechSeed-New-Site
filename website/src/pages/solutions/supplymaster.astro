@@ -1,0 +1,617 @@
+---
+export const prerender = true;
+
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import payMasterLogo from '../../assets/logos/PayMaster.png';
+import workForceLogo from '../../assets/logos/WorkForce.png';
+import supplyMasterLogo from '../../assets/logos/SupplyMaster.png';
+
+const title = "TechSeed SupplyMaster — Procurement, PO Approvals & Inventory for PayMaster";
+const description = "Tightly coupled inventory, procurement, and 3-track issuance app for TechSeed PayMaster — featuring 3-level PO approvals, SSCL/VAT tax purchasing, GRN/SRN gatekeeping, uniform loans, barrack/site issuance, and month-end period locks.";
+const aeoSummary = "TechSeed SupplyMaster is an inventory, procurement, and 3-track issuance platform tightly coupled with TechSeed PayMaster — featuring 3-level PO approvals, SSCL/VAT support, GRN/SRN gatekeeping, uniform loans, barrack/site issuance, and month-end period locks.";
+
+const coreModules = [
+  {
+    id: 'procurement',
+    num: '01',
+    shortTitle: 'Procurement & POs',
+    title: 'Procurement, 3-Level PO Approvals & Tax-Aware Purchasing',
+    summary: 'Enforces strict separation of duties, Sri Lankan SSCL & VAT tax rules, and PDF quotation review before a single rupee is committed.',
+    features: [
+      { label: '3-Level Sequential PO Approval', desc: 'Level 1 Operational Review → Level 2 Financial Audit → Level 3 Executive Sign-Off with visual progress tracker.' },
+      { label: 'Strict Separation of Duties', desc: 'Blocks creators from approving their own POs and prevents approvers from authorizing multiple sequential levels.' },
+      { label: 'Quotations & In-Browser Previews', desc: 'Attach PDF quotations, proforma invoices & price sheets (up to 15 MB) with instant previews for approvers.' },
+      { label: 'SSCL / VAT & Printable POs', desc: 'Auto SSCL (2.5%) & VAT (18%) tax math plus branded POs with 4-column signature blocks and digital timestamps.' }
+    ],
+    benefits: ['Strict governance', 'SSCL & VAT ready', 'Audit-proof POs']
+  },
+  {
+    id: 'receiving',
+    num: '02',
+    shortTitle: 'GRN, SRN & Returns',
+    title: 'GRN/SRN Gatekeeping, Returns & Debit Notes',
+    summary: 'Prevents unauthorized receiving, tracks contractor services, and synchronizes vendor returns with Accounts and Gate Security.',
+    features: [
+      { label: '3-Level PO Approval Gatekeeping', desc: 'Strictly blocks receiving goods or services against any PO that has not completed all 3 approval levels.' },
+      { label: 'GRN, SRN & Price Variance', desc: 'Partial receiving, delivery note tracking, contractor SRNs & configurable variance thresholds for manager sign-off.' },
+      { label: 'PO Short-Close & Cancellations', desc: 'Close remaining outstanding PO quantities cleanly with mandatory reason tracking and full audit history.' },
+      { label: 'Dual Returns & Gate Passes', desc: 'GRN-referenced or direct returns generating synced PRN-, DN- & GP- numbers with RMA photos and Exit Gate Passes.' }
+    ],
+    benefits: ['Zero unapproved GRNs', 'Synced PRN / DN / GP', 'Driver & security sign-off']
+  },
+  {
+    id: 'issuance',
+    num: '03',
+    shortTitle: '3-Track Issuance',
+    title: 'Three-Track Stock Issuance, Uniform Loans & Laundry Cycle',
+    summary: 'Separates employee uniform loans, client barrack/site allocations, and internal consumption cleanly — synced safely to PayMaster.',
+    features: [
+      { label: 'Employee Uniforms & Loans', desc: 'Auto Uniform Loan creation, installment matrices & Outbox Payroll Deduction Requests (never writes directly to Payroll).' },
+      { label: 'Location & Barrack Issuance', desc: 'Track barrack items, equipment, and site supplies allocated to client locations and guard posts.' },
+      { label: 'Internal Department Issuance', desc: 'Issue stationery, paper, toner & consumables internally with printable consumption notes and zero payroll impact.' },
+      { label: 'Transition Policy & Laundry Cycle', desc: 'Optional negative-stock rollout toggle with auto reconciliation, plus washed/re-usable uniform tracking.' }
+    ],
+    benefits: ['Outbox payroll safety', 'Barrack & post tracking', 'Re-usable stock control']
+  },
+  {
+    id: 'warehouse',
+    num: '04',
+    shortTitle: 'Warehouse & Closing',
+    title: 'Multi-Branch Warehouses, Assets & Month-End Locks',
+    summary: 'Protects physical and financial accuracy across central stores, regional depots, capital assets, and closed accounting periods.',
+    features: [
+      { label: 'Multi-Branch Stock Balances', desc: 'Live Current, Blocked/Reserved & Available stock views across central stores and regional branches.' },
+      { label: 'Transfers & Opening Bulk Import', desc: 'Inter-location transfers with In-Transit tracking plus clean spreadsheet upload for initial opening balances.' },
+      { label: 'GRN Asset Tagging & Lifecycle', desc: 'Auto-generates asset tags for capital items with individual allocation, return, and loss tracking.' },
+      { label: 'Immutable Ledger & Period Locks', desc: 'Full stock movement ledger plus month-end accounting locks blocking back/future-dating with audited reopen reasons.' }
+    ],
+    benefits: ['In-Transit visibility', 'Tagged capital assets', 'Locked financial months']
+  }
+];
+
+const governanceAccordions = [
+  {
+    num: '01',
+    title: 'Reports, Analytics & Branded Excel Exports',
+    subtitle: 'Executive KPI dashboard plus 10+ operational reports with print & .xlsx export.',
+    open: true,
+    items: [
+      { title: 'Executive KPI Dashboard', desc: 'Live counts for total items, pending POs, recent GRNs, low-stock alerts, and overall inventory valuation.' },
+      { title: 'Stock & Valuation Reports', desc: 'Stock Balance (with negative-balance highlighting), Movement Ledger, Valuation & Low Stock/Reorder Alerts.' },
+      { title: 'Procurement & Return Summaries', desc: 'PO Summary, GRN Summary & Purchase Return Summary reports ready for finance and auditor reviews.' },
+      { title: 'Issuance, Transfers & Assets', desc: 'Employee-wise Issuance, Department Consumption, Transfer History & Asset Register/Loss reports with Excel export.' }
+    ]
+  },
+  {
+    num: '02',
+    title: 'Security, Multi-Tenancy & Granular RBAC',
+    subtitle: 'Isolated DB schema per client, device seat licensing & branch/department scoping.',
+    open: false,
+    items: [
+      { title: 'Isolated Multi-Tenant Architecture', desc: 'Dedicated database schema per client with central tenant registry and controlled device seat licensing.' },
+      { title: 'Modern User Rights Matrix', desc: 'Searchable module RBAC with category filters, mass toggles & View/Create/Edit/Delete/Approve/Export controls.' },
+      { title: 'Branch & Department Scoping', desc: 'Restricts users strictly to viewing and transacting within their assigned branches and departments.' },
+      { title: 'Hybrid Authentication', desc: 'Supports local inventory logins and payroll-linked PayMaster accounts with self-service password reset.' }
+    ]
+  },
+  {
+    num: '03',
+    title: 'REST API (/api/v1/*), Mobile Sync & PWA',
+    subtitle: 'SHA-256 X-API-Token auth, rate limiting, audit logs & WorkForce stock reservation.',
+    open: false,
+    items: [
+      { title: 'Stateless REST API', desc: 'Secure /api/v1/* endpoints with X-API-Token SHA-256 hashing, per-token rate limiting & request audit logs.' },
+      { title: 'Live Mobile Stock Reservation', desc: 'Powers WorkForce mobile app stock checks, running-month boundaries & draft issuances with blocked_qty reservation.' },
+      { title: 'Installable Responsive PWA', desc: 'Smooth experience on desktops, tablets & mobile browsers with Progressive Web App installation.' }
+    ]
+  },
+  {
+    num: '04',
+    title: 'In-App User Guidance & Release Notes',
+    subtitle: 'Interactive User Guide Hub, contextual help popups & plain-language changelog.',
+    open: false,
+    items: [
+      { title: 'Interactive User Guide Hub', desc: 'Step-by-step manuals (covering POs, Returns & daily flows) accessible centrally or via contextual help popups.' },
+      { title: '"What\'s New" Release Notes', desc: 'Built-in changelog drawer keeping operations staff updated on new features in plain, non-technical language.' }
+    ]
+  }
+];
+
+const faqs = [
+  {
+    q: "How does SupplyMaster connect to TechSeed PayMaster and WorkForce?",
+    a: "SupplyMaster uses a safe outbox pattern to send Uniform Loan Payroll Deduction Requests to TechSeed PayMaster without writing directly to payroll tables. Via its /api/v1/* REST API, it also powers live uniform stock availability and blocked_qty reservations inside TechSeed WorkForce."
+  },
+  {
+    q: "Does SupplyMaster enforce 3-level Purchase Order approvals and Sri Lankan taxes?",
+    a: "Yes. POs move sequentially through Operational Review, Financial Audit, and Executive Sign-Off with strict separation of duties — plus automatic SSCL (2.5%) and VAT (18%) calculation based on supplier tax profiles."
+  },
+  {
+    q: "Can we issue barrack items and internal stationery without affecting payroll?",
+    a: "Yes. SupplyMaster's 3-track issuance separates Employee Uniforms (with optional loan/payroll deductions) from Location/Site Issuance (barrack items and guard post equipment) and Department Issuance (stationery, toner & consumables with zero payroll impact)."
+  },
+  {
+    q: "How are vendor returns and gate passes controlled?",
+    a: "Returns generate synchronized Return (PRN-), Debit Note (DN-), and Material Exit Gate Pass (GP-) numbers, accept RMA and defect photo uploads, deduct stock upon manager approval, and print formal slips with driver NIC, vehicle number, and security sign-off."
+  },
+  {
+    q: "Can we start issuing uniforms before finishing our initial stock take?",
+    a: "Yes. An optional admin Transition Policy allows negative stock temporarily so uniform issuances and payroll deductions continue uninterrupted until opening balances are uploaded and automatically reconciled."
+  },
+  {
+    q: "How does SupplyMaster prevent backdated stock edits after month-end?",
+    a: "Accounting Period Locks freeze closed financial months to prevent backdating or future-dating outside the active running month. Reopening a locked period requires a mandatory justification reason logged with user and timestamp."
+  }
+];
+
+const allServices = (await getCollection('services')).sort(
+  (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)
+);
+const otherServices = allServices.filter((s) => s.id !== 'supplymaster');
+
+const siteUrl = Astro.site || new URL('https://techseed.lk');
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
+
+const schemas = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TechSeed SupplyMaster",
+    "description": description,
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, iOS (PWA), Android (PWA), Windows",
+    "url": canonicalUrl,
+    "provider": {
+      "@type": "Organization",
+      "name": "TechSeed Lanka",
+      "url": siteUrl.toString()
+    },
+    "featureList": [
+      "3-level sequential PO approval with separation of duties",
+      "Automatic SSCL (2.5%) & VAT (18%) tax calculations",
+      "GRN/SRN gatekeeping & price variance controls",
+      "Synchronized PRN, DN & Gate Pass vendor returns",
+      "3-track issuance: Uniform Loans, Barrack/Sites & Departments",
+      "Laundry & re-issue uniform cycle",
+      "Month-end accounting period locks & REST API (/api/v1/*)"
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map((faq) => ({
+      "@type": "Question",
+      "name": faq.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.a
+      }
+    }))
+  }
+];
+---
+
+<Layout title={title} description={description} aeoSummary={aeoSummary}>
+  <script type="application/ld+json" set:html={JSON.stringify(schemas)} />
+
+  <!-- 1. Hero Section (Mobile-First 2-Column) -->
+  <section class="relative bg-[#0A0A0A] text-white pt-24 sm:pt-28 pb-14 lg:pb-16 border-b border-white/10 overflow-hidden">
+    <div
+      class="absolute inset-0 bg-grid-dark pointer-events-none"
+      style="mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%);"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="absolute -top-36 right-1/4 w-[640px] h-[360px] rounded-full bg-blue-600/15 blur-[120px] pointer-events-none"
+      aria-hidden="true"
+    ></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 font-mono text-[10.5px] uppercase tracking-wider text-text-muted mb-7">
+        <a href="/solutions" class="hover:text-white transition-colors">Solutions</a>
+        <span aria-hidden="true">/</span>
+        <a href="/solutions/payroll-hr" class="hover:text-white transition-colors">TechSeed PayMaster</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-zinc-300">TechSeed SupplyMaster</span>
+      </nav>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Column -->
+        <div class="lg:col-span-7">
+          <!-- Brand Lockup -->
+          <div class="inline-flex flex-wrap items-center gap-3 mb-6 p-2 pr-4 rounded-2xl border border-white/10 bg-[#111111]/90">
+            <div transition:name="product-logo-supplymaster" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white/95 p-1.5 flex items-center justify-center shrink-0">
+              <Image
+                src={supplyMasterLogo}
+                alt="TechSeed SupplyMaster official logo"
+                width={44}
+                height={44}
+                densities={[1, 2, 3]}
+                format="png"
+                loading="eager"
+                class="w-full h-full object-contain"
+              />
+            </div>
+            <div>
+              <div class="text-sm sm:text-base font-bold tracking-[-0.02em] text-white leading-tight">TechSeed SupplyMaster</div>
+              <div class="font-mono text-[10px] uppercase tracking-wider text-blue-400 mt-0.5">PayMaster Ecosystem App</div>
+            </div>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold tracking-[-0.035em] leading-[1.08] text-white mb-5">
+            Procurement, PO Approvals &amp; Uniform Stock — <span class="text-text-secondary">Synced to PayMaster.</span>
+          </h1>
+
+          <!-- Answer-First AEO Node -->
+          <div class="aeo-summary-box border border-white/10 border-l-2 border-l-blue-500 bg-[#111111]/85 p-4 rounded-r-xl mb-7 max-w-2xl">
+            <p class="text-sm text-zinc-200 leading-relaxed">
+              {aeoSummary}
+            </p>
+          </div>
+
+          <!-- Mobile-Friendly CTAs -->
+          <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 mb-9">
+            <a
+              href="/contact?intent=demo"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-white text-[#0A0A0A] hover:bg-slate-200 px-6 py-3 text-sm font-semibold transition-colors"
+            >
+              Book a Live Demo <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="/solutions/payroll-hr"
+              class="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.08] text-white px-6 py-3 text-sm font-medium transition-colors"
+            >
+              Explore PayMaster
+            </a>
+            <a
+              href="https://wa.me/94772405177"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center px-3 py-2 text-xs font-mono text-blue-400 hover:text-blue-300 transition-colors"
+            >
+              WhatsApp Direct →
+            </a>
+          </div>
+
+          <!-- Proof Strip -->
+          <div class="grid grid-cols-3 border-t border-white/10 pt-5 max-w-lg gap-3 sm:gap-5">
+            <div>
+              <div class="text-lg sm:text-2xl font-bold text-white tracking-tight">3-Level</div>
+              <div class="font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-wider text-text-secondary mt-0.5">PO Sign-Off</div>
+            </div>
+            <div class="border-l border-white/10 pl-3 sm:pl-5">
+              <div class="text-lg sm:text-2xl font-bold text-white tracking-tight">SSCL + VAT</div>
+              <div class="font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-wider text-text-secondary mt-0.5">Tax-Aware</div>
+            </div>
+            <div class="border-l border-white/10 pl-3 sm:pl-5">
+              <div class="text-lg sm:text-2xl font-bold text-white tracking-tight">3-Track</div>
+              <div class="font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-wider text-text-secondary mt-0.5">Issuance</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Monochrome Control View Preview -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl border border-white/12 bg-gradient-to-br from-[#141519] to-[#0D0E11] p-5 sm:p-6 shadow-[0_28px_70px_rgba(0,0,0,0.65)]">
+            <div class="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-6.5 h-6.5 rounded-md bg-white/95 p-1 flex items-center justify-center shrink-0">
+                  <Image src={supplyMasterLogo} alt="" width={20} height={20} densities={[1, 2, 3]} format="png" class="w-full h-full object-contain" />
+                </div>
+                <span class="text-xs font-semibold text-white truncate">SupplyMaster Control View</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-zinc-300 shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                Active
+              </span>
+            </div>
+
+            <div class="space-y-3">
+              <!-- 3-Level PO Approval -->
+              <div class="rounded-xl border border-blue-400/25 bg-blue-500/[0.06] p-3.5">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-blue-300">PO Approval Workflow</span>
+                  <span class="font-mono text-[10px] text-blue-200">3-Level</span>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5 text-center font-mono text-[9.5px] sm:text-[10px]">
+                  <div class="rounded-md border border-white/10 bg-[#0A0A0D]/70 py-1.5 px-1 text-zinc-200">1. Ops ✓</div>
+                  <div class="rounded-md border border-white/10 bg-[#0A0A0D]/70 py-1.5 px-1 text-zinc-200">2. Audit ✓</div>
+                  <div class="rounded-md border border-blue-400/40 bg-blue-500/20 py-1.5 px-1 text-white font-semibold">3. Exec</div>
+                </div>
+              </div>
+
+              <div class="rounded-xl border border-white/[0.08] bg-white/[0.025] p-3.5">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-text-muted">GRN / SRN Gatekeeping</span>
+                  <span class="font-mono text-[10px] text-zinc-200 border border-white/10 bg-white/[0.04] px-2 py-0.5 rounded">Locked</span>
+                </div>
+                <div class="text-sm font-semibold text-white">Approved POs Only · PRN / DN / GP</div>
+              </div>
+
+              <div class="rounded-xl border border-white/[0.08] bg-white/[0.025] p-3.5">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-text-muted">3-Track Issuance</span>
+                  <span class="font-mono text-[10px] text-zinc-200 border border-white/10 bg-white/[0.04] px-2 py-0.5 rounded">Synced</span>
+                </div>
+                <div class="text-sm font-semibold text-white">Uniforms · Barracks · Departments</div>
+              </div>
+
+              <!-- Ecosystem Outbox Strip -->
+              <div class="rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-3 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <Image src={payMasterLogo} alt="" width={22} height={22} densities={[1, 2, 3]} format="png" class="w-5.5 h-5.5 rounded object-contain shrink-0" />
+                  <Image src={workForceLogo} alt="" width={22} height={22} densities={[1, 2, 3]} format="png" class="w-5.5 h-5.5 rounded object-contain bg-white/[0.04] shrink-0" />
+                  <span class="text-xs font-semibold text-white truncate">Outbox Deductions</span>
+                </div>
+                <span class="font-mono text-[9.5px] uppercase tracking-wider text-zinc-300 shrink-0">/api/v1/*</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Core Capabilities Explorer -->
+  <section class="bg-[#0F1014] text-white py-16 lg:py-20 border-b border-white/10" aria-labelledby="sm-modules-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-9 max-w-2xl">
+        <p class="eyebrow-mono text-blue-400 mb-2">01 / Core Capabilities</p>
+        <h2 id="sm-modules-heading" class="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white mb-2">
+          Complete Control from Purchase Order to Issued Gear
+        </h2>
+        <p class="text-sm text-text-secondary">
+          Tap any area below to explore procurement, receiving, 3-track issuance, and warehouse controls.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start" data-sm-explorer>
+        <!-- Mobile 2x2 Grid / Desktop Vertical Rail -->
+        <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-2.5" role="tablist" aria-label="SupplyMaster core modules">
+          {coreModules.map((mod, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              aria-controls={`sm-panel-${mod.id}`}
+              data-sm-tab={mod.id}
+              class={`sm-tab text-left rounded-xl border p-3.5 sm:p-4 min-h-[56px] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light ${
+                idx === 0
+                  ? 'border-blue-400/45 bg-blue-500/[0.10] text-white'
+                  : 'border-white/10 bg-[#111111]/80 text-text-secondary hover:border-white/25 hover:text-white'
+              }`}
+            >
+              <span class="font-mono text-[10px] uppercase tracking-wider text-blue-400 block mb-1">{mod.num}</span>
+              <span class="text-xs sm:text-sm font-semibold block leading-tight">{mod.shortTitle}</span>
+            </button>
+          ))}
+        </div>
+
+        <!-- Detail Stage -->
+        <div class="lg:col-span-8">
+          {coreModules.map((mod, idx) => (
+            <div
+              id={`sm-panel-${mod.id}`}
+              role="tabpanel"
+              data-sm-panel={mod.id}
+              class={`rounded-2xl border border-white/10 bg-[#111111] p-5 sm:p-7 ${idx === 0 ? '' : 'hidden'}`}
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10">
+                <span class="font-mono text-[10.5px] uppercase tracking-widest text-blue-400">Module {mod.num}</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400 border border-white/10 bg-white/[0.03] px-2.5 py-0.5 rounded-full">
+                  SupplyMaster
+                </span>
+              </div>
+
+              <h3 class="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-white mb-2">
+                {mod.title}
+              </h3>
+              <p class="text-sm text-text-secondary leading-relaxed mb-6">
+                {mod.summary}
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                {mod.features.map((feat) => (
+                  <div class="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4">
+                    <div class="text-sm font-semibold text-white mb-1">{feat.label}</div>
+                    <p class="text-xs text-text-secondary leading-relaxed">{feat.desc}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div class="pt-4 border-t border-white/[0.08] flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-text-muted mr-1">Highlights:</span>
+                {mod.benefits.map((benefit) => (
+                  <span class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-zinc-200">
+                    <span class="text-blue-400 font-bold" aria-hidden="true">✓</span>
+                    {benefit}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Reports, Security, API & Guidance (Zero-JS Accordions) -->
+  <section class="bg-[#0A0A0A] text-white py-16 lg:py-20 border-b border-white/10" aria-labelledby="sm-oversight-heading">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10 max-w-2xl">
+        <p class="eyebrow-mono text-blue-400 mb-2">02 / Reporting, Security &amp; API</p>
+        <h2 id="sm-oversight-heading" class="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white mb-2">
+          Built for Auditors, Multi-Tenant Scale &amp; Mobile Sync
+        </h2>
+        <p class="text-sm text-text-secondary">
+          Expand any layer below to inspect Excel exports, RBAC controls, REST API security, and user guidance.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        {governanceAccordions.map((section) => (
+          <details open={section.open} class="group rounded-2xl border border-white/10 bg-[#111111]/90 overflow-hidden">
+            <summary class="flex items-start sm:items-center justify-between gap-4 p-5 sm:p-6 cursor-pointer list-none min-h-[64px] hover:bg-white/[0.03] transition-colors">
+              <div class="flex items-start gap-3.5 min-w-0">
+                <span class="font-mono text-xs font-semibold text-blue-400 bg-blue-500/12 border border-blue-400/25 px-2 py-0.5 rounded shrink-0 mt-0.5 sm:mt-0">
+                  {section.num}
+                </span>
+                <div class="min-w-0">
+                  <h3 class="text-sm sm:text-base font-bold text-white leading-snug">{section.title}</h3>
+                  <p class="text-xs text-text-secondary mt-1">{section.subtitle}</p>
+                </div>
+              </div>
+              <span class="font-mono text-lg text-text-muted group-open:rotate-45 transition-transform shrink-0 leading-none pt-0.5" aria-hidden="true">+</span>
+            </summary>
+
+            <div class="px-5 sm:px-6 pb-6 pt-2 border-t border-white/[0.07]">
+              <div class={`grid grid-cols-1 ${section.items.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-3 mt-3`}>
+                {section.items.map((item) => (
+                  <div class="rounded-xl border border-white/[0.07] bg-[#0A0A0D]/70 p-4">
+                    <div class="text-xs sm:text-sm font-semibold text-white mb-1">{item.title}</div>
+                    <p class="text-xs text-text-secondary leading-relaxed">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. AEO FAQ Accordions -->
+  <section class="bg-[#0F1014] text-white py-16 lg:py-20 border-b border-white/10" aria-labelledby="sm-faq-heading">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <p class="eyebrow-mono text-blue-400 mb-2">FAQ</p>
+        <h2 id="sm-faq-heading" class="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white">
+          Frequently Asked Questions
+        </h2>
+      </div>
+
+      <div class="divide-y divide-white/10 border-y border-white/10">
+        {faqs.map((faq) => (
+          <details class="group py-4">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-sm font-semibold text-white hover:text-blue-300 transition-colors min-h-[32px]">
+              <span>{faq.q}</span>
+              <span class="font-mono text-base text-text-muted group-open:rotate-45 transition-transform shrink-0" aria-hidden="true">+</span>
+            </summary>
+            <p class="pt-3 pr-6 text-sm text-text-secondary leading-relaxed">
+              {faq.a}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Explore Other Solutions -->
+  <section class="bg-[#0A0A0A] text-white py-16" aria-labelledby="sm-other-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="eyebrow-mono text-blue-400 mb-2">More Capabilities</p>
+          <h2 id="sm-other-heading" class="text-2xl font-bold tracking-[-0.025em] text-white">
+            Explore Other Solutions
+          </h2>
+        </div>
+        <a href="/solutions" class="text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors">
+          View All Solutions →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        {otherServices.map((other) => (
+          <a
+            href={`/solutions/${other.id}`}
+            class="group p-5 rounded-xl border border-white/10 bg-[#111111]/90 hover:border-white/25 hover:bg-[#15161A] transition-all flex flex-col justify-between"
+          >
+            <div>
+              {other.data.logo ? (
+                <Image
+                  src={other.data.logo}
+                  alt={other.data.logoAlt || `${other.data.title} logo`}
+                  width={36}
+                  height={36}
+                  densities={[1, 2, 3]}
+                  format="png"
+                  class="w-9 h-9 rounded-lg object-contain border border-white/10 bg-white/[0.04] mb-3.5"
+                />
+              ) : (
+                <div class="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/10 text-zinc-300 group-hover:text-white flex items-center justify-center mb-3.5 transition-colors">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={other.data.icon} />
+                </div>
+              )}
+              <h3 class="text-sm font-semibold text-white mb-1">{other.data.title}</h3>
+              <p class="text-xs text-text-secondary line-clamp-2 leading-relaxed">{other.data.description}</p>
+            </div>
+            <span class="mt-4 text-xs font-medium text-blue-400 group-hover:text-blue-300 transition-colors">
+              Explore →
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaSection />
+</Layout>
+
+<script>
+  let smController: AbortController | null = null;
+
+  const initSupplyMasterExplorer = () => {
+    if (smController) smController.abort();
+    const explorer = document.querySelector('[data-sm-explorer]');
+    if (!explorer) return;
+
+    smController = new AbortController();
+    const { signal } = smController;
+
+    const tabs = Array.from(explorer.querySelectorAll<HTMLButtonElement>('[data-sm-tab]'));
+    const panels = Array.from(explorer.querySelectorAll<HTMLElement>('[data-sm-panel]'));
+
+    const activate = (id: string) => {
+      tabs.forEach((tab) => {
+        const isActive = tab.getAttribute('data-sm-tab') === id;
+        tab.setAttribute('aria-selected', String(isActive));
+        tab.classList.toggle('border-blue-400/45', isActive);
+        tab.classList.toggle('bg-blue-500/[0.10]', isActive);
+        tab.classList.toggle('text-white', isActive);
+        tab.classList.toggle('border-white/10', !isActive);
+        tab.classList.toggle('bg-[#111111]/80', !isActive);
+        tab.classList.toggle('text-text-secondary', !isActive);
+      });
+
+      panels.forEach((panel) => {
+        panel.classList.toggle('hidden', panel.getAttribute('data-sm-panel') !== id);
+      });
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener(
+        'click',
+        () => {
+          const targetId = tab.getAttribute('data-sm-tab');
+          if (targetId) activate(targetId);
+        },
+        { signal }
+      );
+    });
+  };
+
+  document.addEventListener('astro:page-load', initSupplyMasterExplorer);
+  document.addEventListener('astro:before-swap', () => {
+    if (smController) {
+      smController.abort();
+      smController = null;
+    }
+  });
+</script>

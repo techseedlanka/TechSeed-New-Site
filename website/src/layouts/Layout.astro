@@ -1,0 +1,98 @@
+---
+import SEO from '../components/SEO.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+
+export interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  type?: 'website' | 'article' | 'profile';
+  aeoSummary?: string;
+  headerStyle?: 'transparent' | 'solid';
+}
+
+const { title, description, image, type, aeoSummary, headerStyle = 'transparent' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <ClientRouter />
+    <SEO 
+      title={title} 
+      description={description} 
+      image={image} 
+      type={type} 
+      aeoSummary={aeoSummary} 
+    />
+  </head>
+  <body class="bg-background text-foreground min-h-screen flex flex-col antialiased selection:bg-primary-light selection:text-white overflow-x-hidden">
+    <div
+      id="route-progress-bar"
+      aria-hidden="true"
+      class="fixed top-0 left-0 z-[100] h-[2px] w-full origin-left scale-x-0 opacity-0 bg-gradient-to-r from-[#2563EB] via-[#60A5FA] to-[#2563EB] pointer-events-none transition-[transform,opacity] duration-300 ease-out"
+    ></div>
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:p-4 focus:bg-background focus:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light">
+      Skip to main content
+    </a>
+    
+    <Header style={headerStyle} />
+
+    <main id="main-content" transition:name="page-main" class="flex-grow flex flex-col">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <script>
+      if (!(window as unknown as { __tsRouteProgressBound?: boolean }).__tsRouteProgressBound) {
+        (window as unknown as { __tsRouteProgressBound?: boolean }).__tsRouteProgressBound = true;
+        let resetTimer: number | null = null;
+
+        const getBar = () => document.getElementById('route-progress-bar');
+
+        document.addEventListener('astro:before-preparation', () => {
+          const bar = getBar();
+          if (!bar) return;
+          if (resetTimer) {
+            window.clearTimeout(resetTimer);
+            resetTimer = null;
+          }
+          bar.style.transition = 'none';
+          bar.style.transform = 'scaleX(0)';
+          bar.style.opacity = '1';
+          void bar.offsetWidth;
+          bar.style.transition = 'transform 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease';
+          bar.style.transform = 'scaleX(0.68)';
+        });
+
+        document.addEventListener('astro:after-swap', () => {
+          const bar = getBar();
+          if (!bar) return;
+          bar.style.transition = 'transform 160ms ease-out, opacity 180ms ease';
+          bar.style.opacity = '1';
+          bar.style.transform = 'scaleX(1)';
+        });
+
+        document.addEventListener('astro:page-load', () => {
+          const bar = getBar();
+          if (!bar) return;
+          if (resetTimer) window.clearTimeout(resetTimer);
+          resetTimer = window.setTimeout(() => {
+            bar.style.transition = 'opacity 220ms ease-out';
+            bar.style.opacity = '0';
+            window.setTimeout(() => {
+              bar.style.transition = 'none';
+              bar.style.transform = 'scaleX(0)';
+            }, 220);
+          }, 220);
+        });
+      }
+    </script>
+  </body>
+</html>

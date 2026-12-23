@@ -1,0 +1,104 @@
+---
+const differentiators = [
+  {
+    title: "Over a Decade in Production",
+    description: "70+ systems powering daily payroll, retail checkouts, and mission-critical operations since 2015.",
+    icon: `<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>`
+  },
+  {
+    title: "Deep Local Compliance Knowledge",
+    description: "EPF, ETF, APIT, and Sri Lankan operational realities built in from day one.",
+    icon: `<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>`
+  },
+  {
+    title: "Shaped Around Your Workflow",
+    description: "Software adapted to how your branches and staff actually operate — never rigid templates.",
+    icon: `<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>`
+  },
+  {
+    title: "Long-Term Support Partner",
+    description: "Go-live is just the start — proactive updates, monitoring, and fast human support.",
+    icon: `<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/>`
+  },
+  {
+    title: "Clear Scope & Fair Pricing",
+    description: "Documented milestones and straightforward pricing with zero hidden license traps.",
+    icon: `<path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/>`
+  }
+];
+
+const comparisons = [
+  { label: "Custom fit to your workflow", other: "Rigid templates", techseed: "Tailored" },
+  { label: "Post-launch updates & SLA", other: "Disappears", techseed: "Included" },
+  { label: "Direct Sri Lankan team", other: "Ticket queues", techseed: "Same-day" }
+];
+---
+
+<section class="bg-[#0F1014] text-white py-16 lg:py-20 border-t border-white/10" aria-labelledby="why-choose-us-heading">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+      <!-- Left Sticky Editorial + Monochrome Comparison Card -->
+      <div class="lg:col-span-5 lg:sticky lg:top-24 scroll-reveal">
+        <p class="eyebrow-mono text-blue-400 mb-2">02 / Why TechSeed</p>
+        <h2 id="why-choose-us-heading" class="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white leading-tight mb-3">
+          A Partner Built for Long-Term Growth
+        </h2>
+        <p class="text-sm text-text-secondary leading-relaxed mb-6">
+          We combine bespoke agency flexibility with the reliability of an 11+ year software product company.
+        </p>
+
+        <!-- Understated Monochrome Comparison Card -->
+        <div class="rounded-2xl border border-white/10 bg-[#111111] overflow-hidden shadow-2xl mb-6">
+          <div class="grid grid-cols-12 px-4 py-3 border-b border-white/10 bg-white/[0.02] font-mono text-[10px] uppercase tracking-wider">
+            <span class="col-span-6 text-text-muted">Criteria</span>
+            <span class="col-span-3 text-center text-zinc-500">Others</span>
+            <span class="col-span-3 text-center text-white">TechSeed</span>
+          </div>
+          <div class="divide-y divide-white/[0.07]">
+            {comparisons.map((row) => (
+              <div class="grid grid-cols-12 items-center px-4 py-3.5 text-xs">
+                <span class="col-span-6 text-zinc-200 font-medium pr-2">{row.label}</span>
+                <span class="col-span-3 text-center text-zinc-500 flex flex-col items-center gap-0.5">
+                  <span class="font-mono text-[11px]" aria-hidden="true">—</span>
+                  <span class="text-[10.5px]">{row.other}</span>
+                </span>
+                <span class="col-span-3 text-center text-white flex flex-col items-center gap-0.5">
+                  <span class="text-blue-400 font-bold text-[11px]" aria-hidden="true">✓</span>
+                  <span class="text-[10.5px] font-medium">{row.techseed}</span>
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <a
+          href="/about"
+          class="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-400 hover:text-blue-300 transition-colors"
+        >
+          Read Our Story Since 2015 <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <!-- Right Compact Monochrome Icon Cards -->
+      <div class="lg:col-span-7 grid gap-3">
+        {differentiators.map((item) => (
+          <div class="group flex items-start gap-3.5 p-4 rounded-xl border border-white/10 bg-[#111111]/80 hover:border-white/25 hover:bg-[#15161A] transition-all duration-200 scroll-reveal">
+            <div class="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/10 text-zinc-300 group-hover:text-white group-hover:border-white/25 flex items-center justify-center shrink-0 transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={item.icon} />
+            </div>
+            <div>
+              <h3 class="text-sm md:text-base font-semibold tracking-[-0.015em] text-white mb-0.5">
+                {item.title}
+              </h3>
+              <p class="text-[13px] text-text-secondary leading-relaxed">
+                {item.description}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </div>
+</section>

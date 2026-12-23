@@ -1,0 +1,99 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const allCareers = await getCollection('careers');
+const activeCareers = allCareers.filter((career) => career.data.isActive);
+---
+
+<Layout
+  title="Careers"
+  description="Join our team of Sri Lankan software engineers, architects, and designers building production business systems."
+  aeoSummary="TechSeed Lanka is hiring software engineers, product builders, and designers to craft custom software and connected business products in Sri Lanka."
+>
+  <!-- Hero Section -->
+  <section class="relative bg-[#0A0A0A] text-white pt-24 sm:pt-28 pb-14 border-b border-white/10 overflow-hidden">
+    <div
+      class="absolute inset-0 bg-grid-dark pointer-events-none"
+      style="mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%);"
+      aria-hidden="true"
+    ></div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+      <p class="eyebrow-mono text-blue-400 mb-3">Join the Team</p>
+      <h1 class="text-3xl sm:text-4xl lg:text-[3rem] font-extrabold tracking-[-0.035em] leading-[1.08] text-white mb-5">
+        Build Software That Runs <span class="text-text-secondary">Real Businesses.</span>
+      </h1>
+      <p class="text-sm sm:text-base text-text-secondary leading-relaxed max-w-2xl mx-auto">
+        We work closely with Sri Lankan enterprises on practical engineering problems — no bloated layers, real ownership from day one.
+      </p>
+    </div>
+  </section>
+
+  <!-- Roles List -->
+  <section class="bg-[#0F1014] text-white py-16 lg:py-20" aria-label="Open positions">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="space-y-3.5">
+        {activeCareers.map((career) => (
+          <a
+            href={`/careers/${career.id}`}
+            class="group block rounded-2xl border border-white/10 bg-[#111111] hover:border-white/25 hover:bg-[#15161A] p-6 sm:p-7 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light"
+          >
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h2 class="text-lg font-bold text-white mb-2.5 group-hover:text-blue-300 transition-colors">
+                  {career.data.title}
+                </h2>
+                <div class="flex flex-wrap items-center gap-2 font-mono text-[10.5px] uppercase tracking-wider text-text-secondary">
+                  <span class="border border-white/10 bg-white/[0.03] px-2.5 py-0.5 rounded-full text-zinc-300">
+                    {career.data.department}
+                  </span>
+                  <span class="border border-white/10 bg-white/[0.03] px-2.5 py-0.5 rounded-full">
+                    {career.data.location}
+                  </span>
+                  <span class="border border-blue-400/30 bg-blue-500/12 px-2.5 py-0.5 rounded-full text-blue-300">
+                    {career.data.type}
+                  </span>
+                </div>
+              </div>
+
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/10 bg-white/[0.03] text-zinc-300 group-hover:border-white/25 group-hover:text-white transition-colors shrink-0">
+                <span aria-hidden="true">→</span>
+              </span>
+            </div>
+          </a>
+        ))}
+
+        {activeCareers.length === 0 && (
+          <div class="rounded-2xl border border-white/10 bg-[#111111] p-12 text-center">
+            <p class="text-sm text-text-secondary mb-4">
+              No open roles listed right now, but we are always glad to hear from strong engineers.
+            </p>
+            <a
+              href="mailto:careers@techseed.lk"
+              class="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.08] px-6 py-2.5 text-sm font-semibold text-white transition-colors min-h-[44px]"
+            >
+              Send Your CV →
+            </a>
+          </div>
+        )}
+      </div>
+
+      <!-- General Application Card -->
+      {activeCareers.length > 0 && (
+        <div class="mt-10 rounded-2xl border border-white/10 bg-[#111111]/70 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-base font-bold text-white mb-1">Don't see your exact role?</h3>
+            <p class="text-xs sm:text-sm text-text-secondary">Send us your portfolio or GitHub — we hire strong builders year-round.</p>
+          </div>
+          <a
+            href="mailto:careers@techseed.lk?subject=General%20Application"
+            class="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.08] px-5 py-2.5 text-xs font-semibold text-white transition-colors shrink-0 min-h-[44px]"
+          >
+            careers@techseed.lk →
+          </a>
+        </div>
+      )}
+    </div>
+  </section>
+</Layout>

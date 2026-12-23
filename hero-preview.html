@@ -1,0 +1,1708 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechSeed Lanka — Hero Visual Options Preview (All 7 Options)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0A0A0A;
+      --surface: #111111;
+      --border: rgba(255, 255, 255, 0.10);
+      --border-soft: rgba(255, 255, 255, 0.06);
+      --text: #FFFFFF;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+      --blue: #2563EB;
+      --blue-soft: #60A5FA;
+      --emerald: #34D399;
+      --amber: #FBBF24;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    .mono { font-family: var(--font-mono); }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* ---- Sticky Preview Switcher Bar ---- */
+    .switcher-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 10, 10, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .switcher-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .switcher-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .switcher-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue-soft);
+      background: rgba(37, 99, 235, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 999px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover { color: var(--text); }
+
+    .tab-btn.active {
+      background: #FFFFFF;
+      color: #0A0A0A;
+      font-weight: 600;
+    }
+
+    .tab-btn.compare-tab {
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #93C5FD;
+    }
+
+    .tab-btn.compare-tab.active {
+      background: #2563EB;
+      color: #FFFFFF;
+      border-color: #2563EB;
+    }
+
+    /* ---- Simulated TechSeed Header ---- */
+    .mock-nav {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(10, 10, 10, 0.45);
+    }
+
+    .mock-nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mock-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .mock-links {
+      display: flex;
+      gap: 28px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .mock-cta {
+      background: #FFFFFF;
+      color: #0A0A0A;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 999px;
+    }
+
+    /* ---- Hero Canvas ---- */
+    .hero-wrap {
+      position: relative;
+      min-height: calc(100vh - 122px);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 30%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: -160px;
+      right: 12%;
+      width: 780px;
+      height: 520px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.22) 0%, rgba(0, 82, 204, 0.07) 45%, transparent 72%);
+      filter: blur(40px);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 52px 32px;
+      display: grid;
+      grid-template-columns: 1.12fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .est-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 5px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.03);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue-soft);
+      margin-bottom: 26px;
+    }
+
+    .est-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--blue-soft);
+    }
+
+    .hero-h1 {
+      font-size: clamp(2.4rem, 4.6vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.038em;
+      margin-bottom: 22px;
+    }
+
+    .hero-h1 span { color: var(--text-secondary); }
+
+    .hero-copy {
+      font-size: 1.0625rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      max-width: 540px;
+      margin-bottom: 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 44px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      color: #0A0A0A;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 13px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.03);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 13px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+
+    .proof-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      max-width: 480px;
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+      gap: 16px;
+    }
+
+    .proof-item + .proof-item {
+      border-left: 1px solid var(--border);
+      padding-left: 18px;
+    }
+
+    .proof-val {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .proof-val span { color: var(--blue-soft); }
+
+    .proof-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* ---- Visual Stage Animations ---- */
+    .visual-slot {
+      position: relative;
+      display: none;
+      animation: fadeUp 0.32s ease both;
+    }
+
+    .visual-slot.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .check-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.38);
+      color: var(--emerald);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ============================================
+       OPTION 1: Executive Business Pulse
+       ============================================ */
+    .opt1-wrap { position: relative; padding: 18px 0 22px; }
+
+    .pulse-card {
+      position: relative;
+      background: linear-gradient(160deg, rgba(22, 24, 30, 0.92), rgba(14, 15, 19, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(18px);
+    }
+
+    .pulse-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .pulse-heading { font-size: 13px; font-weight: 600; color: #FFFFFF; letter-spacing: -0.01em; }
+    .pulse-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.10);
+      border: 1px solid rgba(52, 211, 153, 0.24);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--emerald);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    .pulse-kpi-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+    .pulse-kpi { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .pulse-delta { font-size: 12px; font-weight: 600; color: var(--emerald); background: rgba(52, 211, 153, 0.1); padding: 2px 8px; border-radius: 999px; }
+
+    .chart-box { height: 112px; margin: 4px -4px 18px; }
+    .chart-box svg { width: 100%; height: 100%; display: block; }
+
+    .pulse-rows { display: grid; gap: 10px; }
+
+    .pulse-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .pulse-row-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .pulse-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: rgba(37, 99, 235, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      color: var(--blue-soft);
+      flex-shrink: 0;
+    }
+
+    .pulse-row-title { font-size: 13px; font-weight: 600; color: #FFFFFF; }
+    .pulse-row-desc { font-size: 11.5px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pulse-status { font-size: 11px; font-weight: 600; color: var(--emerald); white-space: nowrap; }
+    .pulse-status.blue { color: var(--blue-soft); }
+
+    .floating-pill {
+      position: absolute;
+      z-index: 3;
+      background: rgba(18, 22, 31, 0.94);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      border-radius: 12px;
+      padding: 10px 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(12px);
+      animation: floatSoft 5.5s ease-in-out infinite;
+    }
+
+    .floating-pill.top-right { top: 0; right: -12px; display: flex; align-items: center; gap: 10px; }
+    .floating-pill.bottom-left { bottom: 2px; left: -12px; animation-delay: 1.4s; border-color: rgba(255, 255, 255, 0.16); }
+    .fp-big { font-size: 13.5px; font-weight: 700; color: #FFFFFF; line-height: 1.15; }
+    .fp-small { font-size: 10.5px; color: var(--text-secondary); margin-top: 2px; }
+
+    /* ============================================
+       OPTION 2: Interactive Solution Switcher
+       ============================================ */
+    .switcher-card {
+      background: linear-gradient(165deg, rgba(20, 22, 29, 0.94), rgba(12, 13, 17, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .sol-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 5px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 18px;
+    }
+
+    .sol-tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 9px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .sol-tab:hover { color: #FFFFFF; }
+
+    .sol-tab.active {
+      background: rgba(37, 99, 235, 0.22);
+      color: #FFFFFF;
+      font-weight: 600;
+      box-shadow: inset 0 0 0 1px rgba(96, 165, 250, 0.4);
+    }
+
+    .sol-panel { display: none; animation: fadeUp 0.24s ease both; }
+    .sol-panel.active { display: block; }
+
+    .sol-metric-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.16), rgba(37, 99, 235, 0.04));
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      margin-bottom: 14px;
+    }
+
+    .sol-metric-val { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; color: #FFFFFF; font-variant-numeric: tabular-nums; }
+    .sol-metric-label { font-size: 12px; color: #BFDBFE; margin-top: 2px; }
+
+    .sol-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    .sol-feature-list { display: grid; gap: 9px; margin-bottom: 16px; }
+
+    .sol-feature {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 13px;
+      color: #E4E4E7;
+    }
+
+    .sol-feature-left { display: flex; align-items: center; gap: 10px; }
+    .sol-feature-tag { font-family: var(--font-mono); font-size: 10px; color: var(--emerald); }
+
+    .sol-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12.5px;
+    }
+
+    .sol-footer-note { color: var(--text-muted); }
+    .sol-footer-link { color: var(--blue-soft); font-weight: 600; text-decoration: none; }
+
+    /* ============================================
+       OPTION 3: Chaos to Clarity
+       ============================================ */
+    .c2c-wrap { display: flex; flex-direction: column; }
+
+    .c2c-before {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px dashed rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 18px 20px;
+      opacity: 0.72;
+    }
+
+    .c2c-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .c2c-label.muted { color: #A1A1AA; }
+    .c2c-label.bright { color: var(--blue-soft); }
+
+    .c2c-list { display: grid; gap: 9px; }
+
+    .c2c-item-old {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12.5px;
+      color: #A1A1AA;
+    }
+
+    .c2c-item-old span:first-child {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: line-through;
+      text-decoration-color: rgba(239, 68, 68, 0.45);
+    }
+
+    .x-mark { color: #F87171; font-family: var(--font-mono); font-size: 11px; text-decoration: none !important; font-weight: 600; }
+    .c2c-old-tag { font-family: var(--font-mono); font-size: 10px; color: #F87171; background: rgba(239, 68, 68, 0.08); padding: 2px 7px; border-radius: 4px; white-space: nowrap; }
+
+    .c2c-bridge { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 0; }
+    .c2c-bridge-line { width: 1px; height: 22px; background: linear-gradient(to bottom, rgba(255, 255, 255, 0.15), rgba(59, 130, 246, 0.9)); }
+    .c2c-bridge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #93C5FD;
+    }
+
+    .c2c-after {
+      background: linear-gradient(155deg, rgba(23, 35, 61, 0.72), rgba(14, 16, 22, 0.96));
+      border: 1px solid rgba(59, 130, 246, 0.42);
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: 0 24px 70px rgba(37, 99, 235, 0.16), inset 0 1px 0 rgba(147, 197, 253, 0.16);
+    }
+
+    .c2c-item-new {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 13px;
+      font-weight: 500;
+      color: #FFFFFF;
+    }
+
+    .c2c-item-new-left { display: flex; align-items: center; gap: 10px; }
+    .c2c-new-tag { font-family: var(--font-mono); font-size: 10px; color: var(--emerald); background: rgba(52, 211, 153, 0.10); padding: 3px 8px; border-radius: 4px; white-space: nowrap; }
+
+    /* ============================================
+       OPTION 4: Proof & Quote Stack
+       ============================================ */
+    .proof-stack { display: grid; gap: 14px; }
+
+    .trust-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+    }
+
+    .avatar-row { display: flex; align-items: center; }
+    .avatar-chip {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      border: 2px solid #0E1015;
+      margin-left: -8px;
+    }
+    .avatar-chip:first-child { margin-left: 0; }
+
+    .trust-text { font-size: 12.5px; font-weight: 600; color: #FFFFFF; }
+    .trust-sub { font-size: 11px; color: var(--text-secondary); }
+
+    .quote-hero-card {
+      position: relative;
+      background: linear-gradient(155deg, rgba(24, 29, 41, 0.94), rgba(14, 15, 20, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .quote-impact {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(37, 99, 235, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.32);
+      margin-bottom: 18px;
+    }
+
+    .quote-impact strong { font-size: 24px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .quote-impact span { font-size: 12px; color: #BFDBFE; }
+
+    .quote-body {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #F4F4F5;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      margin-bottom: 22px;
+    }
+
+    .quote-author {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .qa-name { font-size: 13.5px; font-weight: 700; color: #FFFFFF; }
+    .qa-org { font-size: 11.5px; color: var(--text-secondary); margin-top: 2px; }
+    .stars { color: var(--amber); font-size: 13px; letter-spacing: 2px; }
+
+    .local-pill-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .mini-trust {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 15px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .mini-trust strong { display: block; font-size: 12.5px; color: #FFFFFF; }
+    .mini-trust span { display: block; font-size: 11px; color: var(--text-secondary); }
+
+    /* ============================================
+       OPTION 5: Luxury Minimalist 3D Glass Sculpture
+       ============================================ */
+    .sculpt-wrap { position: relative; height: 420px; display: grid; place-items: center; }
+
+    .sculpt-glow {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.36) 0%, rgba(56, 189, 248, 0.10) 45%, transparent 72%);
+      filter: blur(28px);
+      pointer-events: none;
+    }
+
+    .sculpt-scene { position: relative; width: 350px; height: 350px; display: grid; place-items: center; }
+    .sculpt-ring { position: absolute; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.11); pointer-events: none; }
+    .sculpt-ring.r1 { width: 320px; height: 320px; border-style: dashed; border-color: rgba(147, 197, 253, 0.20); animation: spinSlow 46s linear infinite; }
+    .sculpt-ring.r2 { width: 256px; height: 256px; border-color: rgba(255, 255, 255, 0.08); }
+
+    .glass-stack { position: relative; width: 205px; height: 205px; perspective: 900px; transform-style: preserve-3d; animation: floatSoft 6s ease-in-out infinite; }
+    .glass-slab {
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      transform: rotateX(56deg) rotateZ(-38deg);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      backdrop-filter: blur(12px);
+    }
+    .glass-slab.s1 { top: 50px; background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(30, 58, 138, 0.22)); border-color: rgba(96, 165, 250, 0.25); }
+    .glass-slab.s2 { top: 12px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(37, 99, 235, 0.24)); border-color: rgba(147, 197, 253, 0.42); }
+    .glass-slab.s3 { top: -26px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(59, 130, 246, 0.18) 55%, rgba(255, 255, 255, 0.04)); border-color: rgba(255, 255, 255, 0.55); display: grid; place-items: center; }
+
+    .slab-core {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #2563EB, #60A5FA);
+      box-shadow: 0 0 38px rgba(59, 130, 246, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .sculpt-caption {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(17, 17, 17, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      backdrop-filter: blur(12px);
+    }
+    .sculpt-caption strong { color: #FFFFFF; font-weight: 600; }
+
+    /* ============================================
+       OPTION 6: A Day Running on TechSeed
+       ============================================ */
+    .day-card {
+      background: linear-gradient(165deg, rgba(19, 21, 27, 0.95), rgba(11, 12, 16, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    .day-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .day-title { font-size: 14px; font-weight: 700; color: #FFFFFF; }
+    .day-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+
+    .day-timeline {
+      position: relative;
+      display: grid;
+      gap: 14px;
+      padding-left: 22px;
+    }
+
+    .day-timeline::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 10px;
+      bottom: 10px;
+      width: 1px;
+      background: linear-gradient(to bottom, rgba(59, 130, 246, 0.7), rgba(52, 211, 153, 0.7));
+    }
+
+    .day-event {
+      position: relative;
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .day-event::before {
+      content: "";
+      position: absolute;
+      left: -20px;
+      top: 18px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--blue-soft);
+      border: 2px solid #0A0A0A;
+      box-shadow: 0 0 10px rgba(96, 165, 250, 0.75);
+    }
+
+    .day-event.done::before {
+      background: var(--emerald);
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.75);
+    }
+
+    .day-event-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .day-time { font-family: var(--font-mono); font-size: 10.5px; color: var(--blue-soft); }
+    .day-event.done .day-time { color: var(--emerald); }
+    .day-chip { font-family: var(--font-mono); font-size: 9.5px; text-transform: uppercase; color: var(--text-muted); padding: 2px 6px; border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 4px; }
+    .day-event-title { font-size: 13.5px; font-weight: 600; color: #FFFFFF; }
+    .day-event-desc { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+    /* ============================================
+       OPTION 7: Apple Keynote Impact Bento
+       ============================================ */
+    .impact-bento {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .bento-tile {
+      position: relative;
+      border-radius: 20px;
+      padding: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: linear-gradient(155deg, rgba(22, 24, 30, 0.94), rgba(12, 13, 17, 0.98));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 170px;
+    }
+
+    .bento-tile.blue {
+      background: linear-gradient(145deg, rgba(29, 78, 216, 0.42), rgba(15, 23, 42, 0.96));
+      border-color: rgba(96, 165, 250, 0.35);
+    }
+
+    .bento-tile.wide {
+      grid-column: span 2;
+      min-height: 136px;
+      flex-direction: row;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .bento-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--blue-soft);
+      margin-bottom: 10px;
+    }
+
+    .bento-big {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 8px;
+    }
+
+    .bento-med {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .bento-desc { font-size: 12.5px; color: var(--text-secondary); line-height: 1.45; }
+
+    .bento-badge-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+
+    .bento-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: #E4E4E7;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      white-space: nowrap;
+    }
+
+    /* ---- Compare All 7 Section ---- */
+    .compare-section {
+      display: none;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 44px 28px 80px;
+    }
+
+    .compare-section.active { display: block; animation: fadeUp 0.3s ease both; }
+
+    .compare-header { margin-bottom: 32px; }
+    .compare-header h2 { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 6px; }
+    .compare-header p { font-size: 14.5px; color: var(--text-secondary); }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .compare-col {
+      background: rgba(255, 255, 255, 0.015);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .compare-col.span-full {
+      grid-column: span 2;
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .compare-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .compare-meta h3 { font-size: 15px; font-weight: 700; letter-spacing: -0.015em; }
+
+    .compare-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 3px 8px;
+      border-radius: 4px;
+      color: var(--blue-soft);
+      background: rgba(37, 99, 235, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+    }
+
+    .compare-note {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .compare-col .floating-pill.top-right { right: 0; top: -6px; transform: scale(0.88); transform-origin: top right; }
+    .compare-col .floating-pill.bottom-left { left: 0; bottom: -4px; transform: scale(0.88); transform-origin: bottom left; }
+    .compare-col .sculpt-wrap { height: 350px; }
+    .compare-col .sculpt-scene { transform: scale(0.88); }
+
+    .pick-btn {
+      width: 100%;
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.04);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .pick-btn:hover { background: #FFFFFF; color: #0A0A0A; }
+
+    @media (max-width: 1080px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 44px; }
+      .compare-grid { grid-template-columns: 1fr; }
+      .compare-col.span-full { grid-column: span 1; max-width: none; }
+      .mock-links { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .hero-inner, .compare-section, .mock-nav-inner { padding-left: 18px; padding-right: 18px; }
+      .floating-pill.top-right { right: 0; }
+      .floating-pill.bottom-left { left: 0; }
+      .local-pill-bar, .impact-bento { grid-template-columns: 1fr; }
+      .bento-tile.wide { grid-column: span 1; flex-direction: column; align-items: flex-start; }
+      .bento-badge-list { justify-content: flex-start; }
+      .sculpt-scene { transform: scale(0.82); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Preview Switcher -->
+  <div class="switcher-bar">
+    <div class="switcher-inner">
+      <div class="switcher-title">
+        <span class="switcher-badge">7 Options</span>
+        <span>TechSeed Lanka — Hero Visual Lab</span>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Choose Hero Visual Option">
+        <button class="tab-btn active" data-view="opt1" role="tab" aria-selected="true">1 · Business Pulse</button>
+        <button class="tab-btn" data-view="opt2" role="tab" aria-selected="false">2 · Solution Switcher</button>
+        <button class="tab-btn" data-view="opt3" role="tab" aria-selected="false">3 · Chaos to Clarity</button>
+        <button class="tab-btn" data-view="opt4" role="tab" aria-selected="false">4 · Proof &amp; Quote</button>
+        <button class="tab-btn" data-view="opt5" role="tab" aria-selected="false">5 · 3D Glass</button>
+        <button class="tab-btn" data-view="opt6" role="tab" aria-selected="false">6 · Day on TechSeed</button>
+        <button class="tab-btn" data-view="opt7" role="tab" aria-selected="false">7 · Impact Bento</button>
+        <button class="tab-btn compare-tab" data-view="compare" role="tab" aria-selected="false">Compare All 7</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Single Hero Preview View -->
+  <div id="single-view">
+    <div class="mock-nav">
+      <div class="mock-nav-inner">
+        <div class="mock-logo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/>
+          </svg>
+          <span>TechSeed Lanka</span>
+        </div>
+        <div class="mock-links">
+          <span>Solutions</span>
+          <span>Industries</span>
+          <span>Case Studies</span>
+          <span>About</span>
+        </div>
+        <div class="mock-cta">Start a Project</div>
+      </div>
+    </div>
+
+    <section class="hero-wrap">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <!-- Exact Real Left Column -->
+        <div>
+          <div class="est-pill">
+            <span class="est-dot" aria-hidden="true"></span>
+            Est. 2015 · Sri Lanka
+          </div>
+          <h1 class="hero-h1">
+            Software Engineered for How Your Business <span>Actually Runs.</span>
+          </h1>
+          <p class="hero-copy">
+            We partner with Sri Lankan SMEs and enterprises to build custom software, modernize core workflows, and deploy connected Payroll, POS, and Accounting systems built to scale.
+          </p>
+          <div class="hero-actions">
+            <a href="#preview" class="btn-primary">Scope a Custom Project →</a>
+            <a href="#preview" class="btn-secondary">Explore Solutions</a>
+          </div>
+          <div class="proof-strip">
+            <div class="proof-item">
+              <div class="proof-val">11<span>+</span></div>
+              <div class="proof-label">Years</div>
+            </div>
+            <div class="proof-item">
+              <div class="proof-val">70<span>+</span></div>
+              <div class="proof-label">Systems Delivered</div>
+            </div>
+            <div class="proof-item">
+              <div class="proof-val">50<span>+</span></div>
+              <div class="proof-label">Clients</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Slot -->
+        <div>
+          <!-- OPTION 1: Executive Business Pulse -->
+          <div class="visual-slot active" id="slot-opt1">
+            <div class="opt1-wrap">
+              <div class="floating-pill top-right">
+                <div class="check-circle" aria-hidden="true">✓</div>
+                <div>
+                  <div class="fp-big">-75% Manual Work</div>
+                  <div class="fp-small">Automated monthly ops</div>
+                </div>
+              </div>
+
+              <div class="pulse-card">
+                <div class="pulse-top">
+                  <div>
+                    <div class="pulse-heading">Executive Business Pulse</div>
+                    <div class="pulse-sub">Unified view across branches &amp; departments</div>
+                  </div>
+                  <span class="live-pill"><span class="live-dot" aria-hidden="true"></span>Live</span>
+                </div>
+
+                <div class="pulse-kpi-row">
+                  <div class="pulse-kpi">99.9%</div>
+                  <div class="pulse-delta">↑ Operational Clarity</div>
+                </div>
+
+                <div class="chart-box" aria-hidden="true">
+                  <svg viewBox="0 0 420 120" fill="none" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="pulseFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.38" />
+                        <stop offset="100%" stop-color="#3B82F6" stop-opacity="0" />
+                      </linearGradient>
+                      <linearGradient id="pulseStroke" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#60A5FA" />
+                        <stop offset="100%" stop-color="#34D399" />
+                      </linearGradient>
+                    </defs>
+                    <line x1="0" y1="30" x2="420" y2="30" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" />
+                    <line x1="0" y1="70" x2="420" y2="70" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" />
+                    <path d="M0 98 C50 96, 85 78, 130 72 C175 66, 200 44, 250 48 C300 52, 330 24, 375 20 L420 16 L420 120 L0 120 Z" fill="url(#pulseFill)" />
+                    <path d="M0 98 C50 96, 85 78, 130 72 C175 66, 200 44, 250 48 C300 52, 330 24, 375 20 L420 16" stroke="url(#pulseStroke)" stroke-width="2.5" stroke-linecap="round" />
+                    <circle cx="375" cy="20" r="4.5" fill="#34D399" />
+                    <circle cx="375" cy="20" r="10" fill="#34D399" fill-opacity="0.18" />
+                  </svg>
+                </div>
+
+                <div class="pulse-rows">
+                  <div class="pulse-row">
+                    <div class="pulse-row-left">
+                      <div class="pulse-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+                      </div>
+                      <div>
+                        <div class="pulse-row-title">Monthly Payroll</div>
+                        <div class="pulse-row-desc">240 Staff · EPF / ETF &amp; Tax ready</div>
+                      </div>
+                    </div>
+                    <span class="pulse-status">Compliant</span>
+                  </div>
+
+                  <div class="pulse-row">
+                    <div class="pulse-row-left">
+                      <div class="pulse-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                      </div>
+                      <div>
+                        <div class="pulse-row-title">Multi-Branch Sales</div>
+                        <div class="pulse-row-desc">12 Outlets · Stock &amp; orders synced</div>
+                      </div>
+                    </div>
+                    <span class="pulse-status blue">Live</span>
+                  </div>
+
+                  <div class="pulse-row">
+                    <div class="pulse-row-left">
+                      <div class="pulse-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                      </div>
+                      <div>
+                        <div class="pulse-row-title">Financial Books</div>
+                        <div class="pulse-row-desc">Invoices, expenses &amp; ledgers updated</div>
+                      </div>
+                    </div>
+                    <span class="pulse-status">Audit-Ready</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="floating-pill bottom-left">
+                <div class="fp-big">EPF · ETF · APIT</div>
+                <div class="fp-small">Built for Sri Lankan compliance</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- OPTION 2: Interactive Solution Switcher -->
+          <div class="visual-slot" id="slot-opt2">
+            <div class="switcher-card" data-sol-widget>
+              <div class="sol-tabs" role="tablist" aria-label="Preview TechSeed solutions">
+                <button type="button" class="sol-tab active" data-sol="custom" role="tab" aria-selected="true">Custom Systems</button>
+                <button type="button" class="sol-tab" data-sol="payroll" role="tab" aria-selected="false">Payroll &amp; HR</button>
+                <button type="button" class="sol-tab" data-sol="pos" role="tab" aria-selected="false">POS &amp; Accounts</button>
+              </div>
+
+              <!-- Custom Systems -->
+              <div class="sol-panel active" data-sol-panel="custom">
+                <div class="sol-metric-bar">
+                  <div>
+                    <div class="sol-metric-val">100% Tailored</div>
+                    <div class="sol-metric-label">Built strictly around your real workflow</div>
+                  </div>
+                  <span class="sol-badge">Agency Core</span>
+                </div>
+                <div class="sol-feature-list">
+                  <div class="sol-feature">
+                    <span class="sol-feature-left"><span class="check-circle" aria-hidden="true">✓</span> Custom business portals &amp; approvals</span>
+                    <span class="sol-feature-tag">Web / Cloud</span>
+                  </div>
+                  <div class="sol-feature">
+                    <span class="sol-feature-left"><span class="check-circle" aria-hidden="true">✓</span> Replace manual Excel &amp; paper trails</span>
+                    <span class="sol-feature-tag">Automated</span>
+                  </div>
+                  <div class="sol-feature">
+                    <span class="sol-feature-left"><span class="check-circle" aria-hidden="true">✓</span> Connect existing tools &amp; live reports</span>
+                    <span class="sol-feature-tag">Unified</span>
+                  </div>
+                </div>
+                <div class="sol-footer">
+                  <span class="sol-footer-note">Senior Sri Lankan engineering team</span>
+                  <a href="#preview" class="sol-footer-link">Scope a Project →</a>
+                </div>
+              </div>
+
+              <!-- Payroll & HR -->
+              <div class="sol-panel" data-sol-panel="payroll">
+                <div class="sol-metric-bar">
+                  <div>
+                    <div class="sol-metric-val">-75% Run Time</div>
+                    <div class="sol-metric-label">Close monthly payroll in a single afternoon</div>
+                  </div>
+                  <span class="sol-badge">Flagship</span>
+                </div>
+                <div class="sol-feature-list">
+                  <div class="sol-feature">
+                    <span class="sol-feature-left"><span class="check-circle" aria-hidden="true">✓</span> EPF, ETF, APIT &amp; statutory reports</span>
+                    <span class="sol-feature-tag">Compliant</span>
+                  </div>
+                  <div class="sol-feature">
+                    <span class="sol-feature-left"><span class="check-circle" aria-hidden="true">✓</span> Shift rosters, overtime &amp; biometric sync</span>
+                    <span class="sol-feature-tag">Accurate</span>
+                  </div>
+                  <div class="sol-feature">
+                    <span class="sol-feature-left"><span class="check-circle" aria-hidden="true">✓</span> Digital payslips &amp; leave self-service</span>
+                    <span class="sol-feature-tag">Paperless</span>
+                  </div>
+                </div>
+                <div class="sol-footer">
+                  <span class="sol-footer-note">Built for Sri Lankan labor laws</span>
+                  <a href="#preview" class="sol-footer-link">Book Payroll Demo →</a>
+                </div>
+              </div>
+
+              <!-- POS & Accounts -->
+              <div class="sol-panel" data-sol-panel="pos">
+                <div class="sol-metric-bar">
+                  <div>
+                    <div class="sol-metric-val">12+ Branches</div>
+                    <div class="sol-metric-label">Sales, stock &amp; books synced in real time</div>
+                  </div>
+                  <span class="sol-badge">Connected</span>
+                </div>
+                <div class="sol-feature-list">
+                  <div class="sol-feature">
+                    <span class="sol-feature-left"><span class="check-circle" aria-hidden="true">✓</span> Fast retail &amp; restaurant checkout</span>
+                    <span class="sol-feature-tag">Zero Lag</span>
+                  </div>
+                  <div class="sol-feature">
+                    <span class="sol-feature-left"><span class="check-circle" aria-hidden="true">✓</span> Live inventory &amp; low-stock alerts</span>
+                    <span class="sol-feature-tag">Real-Time</span>
+                  </div>
+                  <div class="sol-feature">
+                    <span class="sol-feature-left"><span class="check-circle" aria-hidden="true">✓</span> Audit-ready ledgers &amp; daily P&amp;L</span>
+                    <span class="sol-feature-tag">Auto-Synced</span>
+                  </div>
+                </div>
+                <div class="sol-footer">
+                  <span class="sol-footer-note">Single view for owners &amp; finance</span>
+                  <a href="#preview" class="sol-footer-link">See POS Demo →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- OPTION 3: Chaos to Clarity -->
+          <div class="visual-slot" id="slot-opt3">
+            <div class="c2c-wrap">
+              <div class="c2c-before">
+                <div class="c2c-label muted">
+                  <span>Before TechSeed</span>
+                  <span>Fragmented Manual Ops</span>
+                </div>
+                <div class="c2c-list">
+                  <div class="c2c-item-old">
+                    <span><span class="x-mark">×</span> Disconnected Excel spreadsheets</span>
+                    <span class="c2c-old-tag">Error-prone</span>
+                  </div>
+                  <div class="c2c-item-old">
+                    <span><span class="x-mark">×</span> 4-day manual payroll cycles</span>
+                    <span class="c2c-old-tag">Slow</span>
+                  </div>
+                  <div class="c2c-item-old">
+                    <span><span class="x-mark">×</span> Blind branch stock &amp; cashflow</span>
+                    <span class="c2c-old-tag">Delayed</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="c2c-bridge">
+                <div class="c2c-bridge-line" aria-hidden="true"></div>
+                <span class="c2c-bridge-pill">↓ Digital Transformation</span>
+                <div class="c2c-bridge-line" aria-hidden="true"></div>
+              </div>
+
+              <div class="c2c-after">
+                <div class="c2c-label bright">
+                  <span>With TechSeed</span>
+                  <span>One Connected Platform</span>
+                </div>
+                <div class="c2c-list">
+                  <div class="c2c-item-new">
+                    <div class="c2c-item-new-left">
+                      <span class="check-circle" aria-hidden="true">✓</span>
+                      <span>One unified system built for your workflow</span>
+                    </div>
+                    <span class="c2c-new-tag">Synced</span>
+                  </div>
+                  <div class="c2c-item-new">
+                    <div class="c2c-item-new-left">
+                      <span class="check-circle" aria-hidden="true">✓</span>
+                      <span>2-hour automated payroll &amp; filings</span>
+                    </div>
+                    <span class="c2c-new-tag">-75% Time</span>
+                  </div>
+                  <div class="c2c-item-new">
+                    <div class="c2c-item-new-left">
+                      <span class="check-circle" aria-hidden="true">✓</span>
+                      <span>Live visibility across every branch</span>
+                    </div>
+                    <span class="c2c-new-tag">Real-Time</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- OPTION 4: Proof & Quote Stack -->
+          <div class="visual-slot" id="slot-opt4">
+            <div class="proof-stack">
+              <div class="trust-banner">
+                <div class="avatar-row" aria-hidden="true">
+                  <div class="avatar-chip" style="background:#1D4ED8;">GS</div>
+                  <div class="avatar-chip" style="background:#0F766E;">PH</div>
+                  <div class="avatar-chip" style="background:#4338CA;">WD</div>
+                  <div class="avatar-chip" style="background:#334155;">+47</div>
+                </div>
+                <div style="text-align:right;">
+                  <div class="trust-text">50+ Sri Lankan Businesses</div>
+                  <div class="trust-sub">Running daily in production</div>
+                </div>
+              </div>
+
+              <div class="quote-hero-card">
+                <div class="quote-impact">
+                  <strong>-75%</strong>
+                  <span>Monthly payroll processing time</span>
+                </div>
+                <p class="quote-body">
+                  &ldquo;Moving from manual spreadsheets to TechSeed cut our monthly payroll cycle from four days to a single afternoon — with zero statutory filing errors.&rdquo;
+                </p>
+                <div class="quote-author">
+                  <div>
+                    <div class="qa-name">Head of Finance &amp; HR</div>
+                    <div class="qa-org">Multi-Site Manufacturing Group · Western Province</div>
+                  </div>
+                  <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+                </div>
+              </div>
+
+              <div class="local-pill-bar">
+                <div class="mini-trust">
+                  <div class="check-circle" aria-hidden="true">✓</div>
+                  <div>
+                    <strong>100% Local Team</strong>
+                    <span>Direct support, same timezone</span>
+                  </div>
+                </div>
+                <div class="mini-trust">
+                  <div class="check-circle" aria-hidden="true">✓</div>
+                  <div>
+                    <strong>Since 2015</strong>
+                    <span>11+ years &amp; 70+ systems live</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- OPTION 5: Luxury Minimalist 3D Glass Sculpture -->
+          <div class="visual-slot" id="slot-opt5">
+            <div class="sculpt-wrap">
+              <div class="sculpt-glow" aria-hidden="true"></div>
+              <div class="sculpt-scene">
+                <div class="sculpt-ring r1" aria-hidden="true"></div>
+                <div class="sculpt-ring r2" aria-hidden="true"></div>
+                <div class="glass-stack" aria-hidden="true">
+                  <div class="glass-slab s1"></div>
+                  <div class="glass-slab s2"></div>
+                  <div class="glass-slab s3">
+                    <div class="slab-core"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="sculpt-caption">
+                <strong>Connected Precision</strong> · Est. 2015
+              </div>
+            </div>
+          </div>
+
+          <!-- OPTION 6: A Day Running on TechSeed -->
+          <div class="visual-slot" id="slot-opt6">
+            <div class="day-card">
+              <div class="day-header">
+                <div>
+                  <div class="day-title">A Day Running on TechSeed</div>
+                  <div class="day-sub">Calm, automated operations from morning to close</div>
+                </div>
+                <span class="live-pill"><span class="live-dot" aria-hidden="true"></span>Auto</span>
+              </div>
+
+              <div class="day-timeline">
+                <div class="day-event">
+                  <div class="day-event-top">
+                    <span class="day-time">08:45 AM</span>
+                    <span class="day-chip">Workforce</span>
+                  </div>
+                  <div class="day-event-title">240 staff shifts &amp; attendance synced</div>
+                  <div class="day-event-desc">Late marks, overtime, and leave balances updated automatically.</div>
+                </div>
+
+                <div class="day-event">
+                  <div class="day-event-top">
+                    <span class="day-time">12:30 PM</span>
+                    <span class="day-chip">Retail &amp; Dining</span>
+                  </div>
+                  <div class="day-event-title">12 branch outlets reconciled live</div>
+                  <div class="day-event-desc">Inventory levels adjusted and low-stock alerts dispatched.</div>
+                </div>
+
+                <div class="day-event">
+                  <div class="day-event-top">
+                    <span class="day-time">04:15 PM</span>
+                    <span class="day-chip">Compliance</span>
+                  </div>
+                  <div class="day-event-title">EPF, ETF &amp; APIT schedules ready</div>
+                  <div class="day-event-desc">Audit-ready statutory reports prepared with zero spreadsheets.</div>
+                </div>
+
+                <div class="day-event done">
+                  <div class="day-event-top">
+                    <span class="day-time">06:00 PM</span>
+                    <span class="day-chip">Executive</span>
+                  </div>
+                  <div class="day-event-title">Daily P&amp;L summary sent to leadership</div>
+                  <div class="day-event-desc">Owners close the day with one clear, accurate set of numbers.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- OPTION 7: Apple Keynote Impact Bento -->
+          <div class="visual-slot" id="slot-opt7">
+            <div class="impact-bento">
+              <div class="bento-tile blue">
+                <div class="bento-eyebrow">Efficiency Gain</div>
+                <div>
+                  <div class="bento-big">-75%</div>
+                  <div class="bento-desc">Time spent on manual payroll, billing &amp; monthly reporting.</div>
+                </div>
+              </div>
+
+              <div class="bento-tile">
+                <div class="bento-eyebrow">Track Record</div>
+                <div>
+                  <div class="bento-big">11<span style="color:#60A5FA;">+</span></div>
+                  <div class="bento-desc">Years building production software for Sri Lankan teams.</div>
+                </div>
+              </div>
+
+              <div class="bento-tile wide">
+                <div>
+                  <div class="bento-eyebrow">Local Compliance Built In</div>
+                  <div class="bento-med">Ready for Sri Lankan Regulations</div>
+                  <div class="bento-desc">Tax rules, statutory filings, and multi-branch billing handled natively.</div>
+                </div>
+                <div class="bento-badge-list">
+                  <span class="bento-pill">EPF / ETF</span>
+                  <span class="bento-pill">APIT Tax</span>
+                  <span class="bento-pill">Audit-Ready</span>
+                </div>
+              </div>
+
+              <div class="bento-tile wide" style="background:rgba(255,255,255,0.025);">
+                <div>
+                  <div class="bento-eyebrow">Partnership Model</div>
+                  <div class="bento-med">Dedicated Local Engineering &amp; Support</div>
+                  <div class="bento-desc">No vanishing vendors — direct access to the people who built your system.</div>
+                </div>
+                <div class="check-circle" style="width:36px;height:36px;font-size:15px;" aria-hidden="true">✓</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Side-by-Side Comparison View (All 7) -->
+  <section id="compare-view" class="compare-section" aria-label="Compare All 7 Hero Options">
+    <div class="compare-header">
+      <h2>Compare All 7 Hero Right-Side Options</h2>
+      <p>Every option pairs cleanly with the obsidian TechSeed Lanka hero. Click &ldquo;View Full Hero →&rdquo; on any card to inspect it at full scale next to the headline.</p>
+    </div>
+
+    <div class="compare-grid" id="compare-grid"></div>
+  </section>
+
+  <script>
+    (function () {
+      const meta = [
+        { id: 'opt1', title: 'Option 1 · Business Pulse', tag: 'Recommended', note: 'Sleek Stripe/Linear-style dashboard preview. Executives grasp the value in 2 seconds with zero tech jargon.' },
+        { id: 'opt2', title: 'Option 2 · Solution Switcher', tag: 'Interactive', note: 'Interactive 3-tab card letting visitors self-select Custom Systems, Payroll & HR, or POS & Accounts right in the hero.' },
+        { id: 'opt3', title: 'Option 3 · Chaos to Clarity', tag: 'Storytelling', note: 'High-emotion Before/After visual speaking directly to owners tired of spreadsheets, slow payroll, and blind stock.' },
+        { id: 'opt4', title: 'Option 4 · Proof & Quote', tag: 'Trust-First', note: 'Human social proof upfront — quantified client outcome, 50+ businesses bar, and 100% local support reassurance.' },
+        { id: 'opt5', title: 'Option 5 · 3D Glass Sculpture', tag: 'Luxury Minimal', note: 'Editorial restraint with zero UI clutter. Lets the bold headline on the left carry 100% of the message.' },
+        { id: 'opt6', title: 'Option 6 · Day on TechSeed', tag: 'Relatable', note: 'Calm workday timeline showing real business wins happening automatically from 8:45 AM to 6:00 PM.' },
+        { id: 'opt7', title: 'Option 7 · Impact Bento', tag: 'Bold Keynote', note: 'Apple Keynote-style bold metric & compliance tiles — clean, scannable, and super strong on mobile too.' }
+      ];
+
+      const tabs = Array.from(document.querySelectorAll('.tab-btn'));
+      const singleView = document.getElementById('single-view');
+      const compareView = document.getElementById('compare-view');
+      const compareGrid = document.getElementById('compare-grid');
+
+      // Populate Compare All 7 grid dynamically with unique SVG gradient IDs
+      meta.forEach((item, idx) => {
+        const source = document.getElementById(`slot-${item.id}`);
+        let html = source.innerHTML;
+        if (item.id === 'opt1') {
+          html = html.replaceAll('pulseFill', 'pulseFillC').replaceAll('pulseStroke', 'pulseStrokeC');
+        }
+        const col = document.createElement('div');
+        col.className = `compare-col${idx === meta.length - 1 ? ' span-full' : ''}`;
+        col.innerHTML = `
+          <div class="compare-meta">
+            <h3>${item.title}</h3>
+            <span class="compare-tag">${item.tag}</span>
+          </div>
+          <div>${html}</div>
+          <p class="compare-note"><strong>Best for:</strong> ${item.note}</p>
+          <button type="button" class="pick-btn" data-jump="${item.id}">View Full Hero →</button>
+        `;
+        compareGrid.appendChild(col);
+      });
+
+      const setView = (view) => {
+        tabs.forEach((btn) => {
+          const active = btn.getAttribute('data-view') === view;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+
+        if (view === 'compare') {
+          singleView.style.display = 'none';
+          compareView.classList.add('active');
+        } else {
+          compareView.classList.remove('active');
+          singleView.style.display = 'block';
+          meta.forEach((item) => {
+            document.getElementById(`slot-${item.id}`).classList.toggle('active', item.id === view);
+          });
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => setView(btn.getAttribute('data-view')));
+      });
+
+      // Event delegation for "View Full Hero" buttons AND Option 2 inner solution switcher tabs
+      document.addEventListener('click', (event) => {
+        const jumpBtn = event.target.closest('.pick-btn');
+        if (jumpBtn) {
+          setView(jumpBtn.getAttribute('data-jump'));
+          return;
+        }
+
+        const solTab = event.target.closest('.sol-tab');
+        if (solTab) {
+          const widget = solTab.closest('[data-sol-widget]');
+          if (!widget) return;
+          const target = solTab.getAttribute('data-sol');
+          widget.querySelectorAll('.sol-tab').forEach((t) => {
+            const on = t.getAttribute('data-sol') === target;
+            t.classList.toggle('active', on);
+            t.setAttribute('aria-selected', String(on));
+          });
+          widget.querySelectorAll('.sol-panel').forEach((p) => {
+            p.classList.toggle('active', p.getAttribute('data-sol-panel') === target);
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

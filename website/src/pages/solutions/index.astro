@@ -1,0 +1,293 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import { getProductLogo } from '../../utils/productLogos';
+
+const techSeedPosLogo = getProductLogo('TechSeedPos.png');
+
+const title = "Business Software Solutions | Custom Engineering, Payroll, Inventory & POS";
+const description = "Explore TechSeed Lanka's custom software engineering and ready-made business software — Payroll & HR, Field Operations, Inventory, Patrol Monitoring, Restaurant & Retail POS, and Web Development.";
+
+const allServices = (await getCollection('services')).sort(
+  (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)
+);
+const agencyServices = allServices.filter((s) => s.data.category === 'Agency Service');
+const productSuite = allServices.filter((s) => s.data.category === 'Business Product');
+
+const faqs = [
+  {
+    q: "Do I need to use all of TechSeed's solutions, or can I start with just one?",
+    a: "You can start with a single solution — like Custom Software, Payroll & HR, or POS — and add others later. Every system runs independently or connects into a unified ecosystem at your own pace."
+  },
+  {
+    q: "Do TechSeed's products integrate with each other?",
+    a: "Yes. Our Payroll, Field Operations, Inventory, and POS systems are built to share data directly, reducing duplicate manual entry and keeping your branch and operations records accurate across the business."
+  },
+  {
+    q: "Can you build something custom if none of your existing products fit our needs?",
+    a: "Yes — Custom Software Development is our core agency capability. We design and engineer tailored platforms around your exact workflows, approvals, and reporting requirements."
+  },
+  {
+    q: "Is ongoing support included after deployment?",
+    a: "Yes. We provide long-term post-launch support, updates, troubleshooting, and regulatory patches because our focus is lasting operational reliability, not a one-time handover."
+  },
+  {
+    q: "Do your systems comply with Sri Lankan payroll and tax regulations?",
+    a: "Yes. Our Payroll & HR Suite handles local EPF, ETF, APIT, and statutory reporting requirements and is updated continuously when regulations change."
+  },
+  {
+    q: "How long does implementation take?",
+    a: "Ready-made product rollouts typically go live in weeks depending on data migration and staff training. Custom software timelines are mapped clearly into milestones during discovery."
+  }
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((faq) => ({
+    "@type": "Question",
+    "name": faq.q,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.a
+    }
+  }))
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  aeoSummary="TechSeed Lanka offers custom software engineering and a connected suite of ready-made business software — Payroll & HR, Field Operations, Inventory, Patrol Monitoring, Restaurant POS, Retail POS, and Web Development — tailored for Sri Lankan SMEs and enterprises."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+  <!-- 1. Hero Section (Full Obsidian Monochrome) -->
+  <section class="relative bg-[#0A0A0A] text-white pt-32 pb-16 border-b border-white/10 overflow-hidden">
+    <div
+      class="absolute inset-0 bg-grid-dark pointer-events-none"
+      style="mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 100%);"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="absolute -top-36 left-1/3 w-[680px] h-[360px] rounded-full bg-blue-600/15 blur-[130px] pointer-events-none"
+      aria-hidden="true"
+    ></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-3xl">
+        <p class="eyebrow-mono text-blue-400 mb-3">Solutions Overview</p>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.035em] leading-[1.08] text-white mb-5">
+          Custom Systems &amp; Connected Business Software
+        </h1>
+        <p class="text-sm sm:text-base text-text-secondary leading-relaxed max-w-2xl mb-8">
+          Whether you need a bespoke operational platform built from the ground up or a proven Payroll, Inventory, or POS system ready to deploy — everything works independently or together.
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            href="/contact?intent=custom"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-white text-[#0A0A0A] hover:bg-slate-200 px-6 py-2.5 text-sm font-semibold transition-colors"
+          >
+            Scope a Custom Project <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href="/contact?intent=demo"
+            class="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.08] text-white px-6 py-2.5 text-sm font-semibold transition-colors"
+          >
+            Book a Product Demo
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Agency Services (Custom Engineering) -->
+  <section class="bg-[#0F1014] text-white py-16 lg:py-20 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-9">
+        <p class="eyebrow-mono text-blue-400 mb-2">01 / Custom Engineering</p>
+        <h2 class="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white">
+          Agency Services
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {agencyServices.map((service) => (
+          <a
+            href={`/solutions/${service.id}`}
+            class="group p-7 rounded-2xl border border-white/10 bg-[#111111]/90 hover:border-white/25 hover:bg-[#15161A] transition-all flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-5">
+                <div class="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/10 text-zinc-200 group-hover:text-white flex items-center justify-center transition-colors">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={service.data.icon} />
+                </div>
+                {service.data.badge && (
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-blue-300 border border-blue-400/30 bg-blue-500/12 px-2.5 py-0.5 rounded-full">
+                    {service.data.badge}
+                  </span>
+                )}
+              </div>
+              <h3 class="text-xl font-bold tracking-[-0.02em] text-white mb-2">
+                {service.data.title}
+              </h3>
+              <p class="text-sm text-text-secondary leading-relaxed mb-5">
+                {service.data.description}
+              </p>
+              {service.data.highlights && (
+                <ul class="space-y-1.5 mb-6">
+                  {service.data.highlights.slice(0, 3).map((point) => (
+                    <li class="flex items-start gap-2 text-xs text-zinc-300">
+                      <span class="text-blue-400 font-bold" aria-hidden="true">✓</span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <span class="text-xs font-semibold text-blue-400 group-hover:text-blue-300 transition-colors">
+              Explore Details →
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Ready-Made Business Suite -->
+  <section class="bg-[#0A0A0A] text-white py-16 lg:py-20 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-9">
+        <p class="eyebrow-mono text-blue-400 mb-2">02 / Ready-Made Suite</p>
+        <h2 class="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white">
+          Proven Business Software Products
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        {productSuite.map((product) => (
+          <a
+            href={`/solutions/${product.id}`}
+            class="group p-6 rounded-2xl border border-white/10 bg-[#111111]/90 hover:border-white/25 hover:bg-[#15161A] transition-all flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                {(product.data.logo ?? (product.id === 'retail-pos' ? techSeedPosLogo : undefined)) ? (
+                  <div class="shrink-0" transition:name={`product-logo-${product.id}`}>
+                    <Image
+                      src={(product.data.logo ?? techSeedPosLogo)!}
+                      alt={product.data.logoAlt || `${product.data.title} logo`}
+                      width={40}
+                      height={40}
+                      densities={[1, 2, 3]}
+                      format="png"
+                      class="w-10 h-10 rounded-lg object-contain border border-white/10 bg-white/[0.04]"
+                    />
+                  </div>
+                ) : (
+                  <div
+                    transition:name={`product-logo-${product.id}`}
+                    class="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/10 text-zinc-200 group-hover:text-white flex items-center justify-center transition-colors"
+                  >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={product.data.icon} />
+                  </div>
+                )}
+                {product.data.badge && (
+                  <span class="font-mono text-[9.5px] uppercase tracking-wider text-blue-300 border border-blue-400/30 bg-blue-500/12 px-2 py-0.5 rounded-full">
+                    {product.data.badge}
+                  </span>
+                )}
+              </div>
+              <h3 class="text-base font-bold tracking-[-0.015em] text-white mb-2">
+                {product.data.title}
+              </h3>
+              <p class="text-xs text-text-secondary leading-relaxed mb-5">
+                {product.data.description}
+              </p>
+            </div>
+            <div class="pt-3 border-t border-white/[0.07] flex items-center justify-between text-xs">
+              <span class="font-medium text-blue-400 group-hover:text-blue-300 transition-colors">View Product</span>
+              <span class="text-zinc-500 group-hover:text-blue-400 transition-colors" aria-hidden="true">→</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Connected Ecosystem Summary (Monochrome) -->
+  <section class="bg-[#0F1014] text-white py-16 lg:py-20 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5">
+          <p class="eyebrow-mono text-blue-400 mb-2">03 / Ecosystem Advantage</p>
+          <h2 class="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white mb-3">
+            Start Small. Connect Everything Later.
+          </h2>
+          <p class="text-sm text-text-secondary leading-relaxed">
+            No forced bundle purchases. Begin with the single system solving your biggest bottleneck today — and plug in Payroll, POS, Inventory, or custom workflows as your business expands.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="rounded-2xl border border-white/10 bg-[#111111] p-6">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+              <div class="rounded-xl border border-white/10 bg-white/[0.02] p-4 text-center">
+                <div class="font-mono text-[10px] text-text-muted mb-1">01</div>
+                <div class="text-sm font-semibold text-white">Payroll &amp; HR</div>
+                <div class="text-[11px] text-text-secondary mt-0.5">Workforce &amp; Tax</div>
+              </div>
+              <div class="rounded-xl border border-white/10 bg-white/[0.02] p-4 text-center">
+                <div class="font-mono text-[10px] text-text-muted mb-1">02</div>
+                <div class="text-sm font-semibold text-white">POS Systems</div>
+                <div class="text-[11px] text-text-secondary mt-0.5">Sales &amp; Stock</div>
+              </div>
+              <div class="rounded-xl border border-white/10 bg-white/[0.02] p-4 text-center">
+                <div class="font-mono text-[10px] text-text-muted mb-1">03</div>
+                <div class="text-sm font-semibold text-white">Procurement &amp; Field</div>
+                <div class="text-[11px] text-text-secondary mt-0.5">Inventory, Patrol &amp; Ops</div>
+              </div>
+            </div>
+            <div class="rounded-xl border border-blue-400/30 bg-blue-500/[0.08] px-4 py-3 flex items-center justify-between gap-3">
+              <span class="text-xs font-semibold text-white">Unified Data &amp; Custom API Layer</span>
+              <span class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-blue-300">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                Synced
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. AEO FAQ Section (Zero-JS Native Accordions) -->
+  <section class="bg-[#0A0A0A] text-white py-16 lg:py-20" aria-labelledby="solutions-faq-heading">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <p class="eyebrow-mono text-blue-400 mb-2">FAQ</p>
+        <h2 id="solutions-faq-heading" class="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white">
+          Common Questions
+        </h2>
+      </div>
+
+      <div class="divide-y divide-white/10 border-y border-white/10">
+        {faqs.map((faq) => (
+          <details class="group py-4">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-sm font-semibold text-white hover:text-blue-300 transition-colors">
+              <span>{faq.q}</span>
+              <span class="font-mono text-base text-text-muted group-open:rotate-45 transition-transform shrink-0" aria-hidden="true">+</span>
+            </summary>
+            <p class="pt-3 pr-8 text-sm text-text-secondary leading-relaxed">
+              {faq.a}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaSection />
+</Layout>

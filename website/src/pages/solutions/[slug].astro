@@ -1,0 +1,381 @@
+---
+export const prerender = true;
+
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import { getProductLogo } from '../../utils/productLogos';
+
+const techSeedPosLogo = getProductLogo('TechSeedPos.png');
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  return services
+    .filter((service) => !['payroll-hr', 'workforce', 'pointguard', 'supplymaster', 'restaurant-pos', 'retail-pos'].includes(service.id))
+    .map((service) => ({
+      params: { slug: service.id },
+      props: { service },
+    }));
+}
+
+const { service } = Astro.props;
+if (!service) {
+  return Astro.redirect('/404');
+}
+
+const { Content } = await render(service);
+const allServices = (await getCollection('services')).sort(
+  (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)
+);
+const otherServices = allServices.filter((s) => s.id !== service.id);
+
+const ctaIntent = service.data.ctaIntent || 'custom';
+const ctaLabel = ctaIntent === 'demo' ? 'Book a Live Demo' : 'Scope Your Project';
+const categoryLabel = service.data.category || 'Solution';
+
+const siteUrl = Astro.site || new URL('https://techseed.lk');
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
+
+const extraSchemas: Record<string, unknown>[] = [];
+
+if (service.data.category === 'Business Product') {
+  extraSchemas.push({
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": service.data.title,
+    "description": service.data.description,
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, Windows",
+    "url": canonicalUrl,
+    "provider": {
+      "@type": "Organization",
+      "name": "TechSeed Lanka",
+      "url": siteUrl.toString()
+    },
+    ...(service.data.highlights && { "featureList": service.data.highlights })
+  });
+}
+
+if (service.data.faqs && service.data.faqs.length > 0) {
+  extraSchemas.push({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": service.data.faqs.map((faq) => ({
+      "@type": "Question",
+      "name": faq.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.a
+      }
+    }))
+  });
+}
+---
+
+<Layout
+  title={service.data.title}
+  description={service.data.description}
+  aeoSummary={service.data.aeoSummary}
+  type="website"
+>
+  {extraSchemas.length > 0 && (
+    <script type="application/ld+json" set:html={JSON.stringify(extraSchemas)} />
+  )}
+
+  <!-- Hero Section (Full Obsidian Monochrome) -->
+  <section class="relative bg-[#0A0A0A] text-white pt-28 pb-14 border-b border-white/10 overflow-hidden">
+    <div
+      class="absolute inset-0 bg-grid-dark pointer-events-none"
+      style="mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 30%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 30%, transparent 100%);"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="absolute -top-36 right-1/4 w-[620px] h-[340px] rounded-full bg-blue-600/15 blur-[120px] pointer-events-none"
+      aria-hidden="true"
+    ></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-text-muted mb-8">
+        <a href="/solutions" class="hover:text-white transition-colors">Solutions</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-zinc-300">{service.data.title}</span>
+      </nav>
+
+      <div class="max-w-3xl">
+        <div class="flex items-center gap-3.5 mb-5">
+          {service.data.logo ? (
+            <div class="shrink-0" transition:name={`product-logo-${service.id}`}>
+              <Image
+                src={service.data.logo}
+                alt={service.data.logoAlt || `${service.data.title} logo`}
+                width={52}
+                height={52}
+                densities={[1, 2, 3]}
+                format="png"
+                loading="eager"
+                class="w-13 h-13 rounded-xl object-contain border border-white/15 bg-white/[0.04] shadow-lg shrink-0"
+              />
+            </div>
+          ) : (
+            <div
+              transition:name={`product-logo-${service.id}`}
+              class="w-11 h-11 rounded-xl bg-white/[0.04] border border-white/10 text-zinc-200 flex items-center justify-center shrink-0"
+            >
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={service.data.icon} />
+            </div>
+          )}
+          <span class="font-mono text-[10.5px] uppercase tracking-wider text-text-secondary border border-white/10 bg-white/[0.03] px-2.5 py-1 rounded-full">
+            {categoryLabel}
+          </span>
+          {service.data.badge && (
+            <span class="font-mono text-[10.5px] uppercase tracking-wider text-blue-300 border border-blue-400/30 bg-blue-500/12 px-2.5 py-1 rounded-full">
+              {service.data.badge}
+            </span>
+          )}
+        </div>
+
+        <h1 class="text-3xl md:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] leading-[1.1] text-white mb-6">
+          {service.data.title}
+        </h1>
+
+        <!-- Answer-First AEO Extraction Node -->
+        <div class="aeo-summary-box border border-white/10 border-l-2 border-l-blue-500 bg-[#111111]/90 p-5 rounded-r-xl">
+          <p class="text-sm md:text-base text-zinc-200 leading-relaxed">
+            {service.data.aeoSummary}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content + Sticky Sidebar -->
+  <section class="bg-[#0F1014] text-white py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+        <!-- Left Article Content -->
+        <article class="lg:col-span-8 solution-prose">
+          <Content />
+        </article>
+
+        <!-- Right Sticky Action Sidebar -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-24 space-y-5">
+          {service.data.highlights && service.data.highlights.length > 0 && (
+            <div class="rounded-2xl border border-white/10 bg-[#111111] p-6">
+              <p class="eyebrow-mono text-blue-400 mb-4">Key Capabilities</p>
+              <ul class="space-y-3">
+                {service.data.highlights.map((item) => (
+                  <li class="flex items-start gap-2.5 text-sm text-zinc-200 leading-snug">
+                    <span class="text-blue-400 font-bold mt-0.5 shrink-0" aria-hidden="true">✓</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {service.data.optionalModules && service.data.optionalModules.length > 0 && (
+            <div class="rounded-2xl border border-white/10 bg-[#111111] p-6">
+              <p class="eyebrow-mono text-blue-400 mb-3">Optional Attachable Modules</p>
+              <div class="flex flex-wrap gap-2">
+                {service.data.optionalModules.map((mod) => (
+                  <span class="px-2.5 py-1 rounded-full border border-white/10 bg-white/[0.03] text-xs text-zinc-200">
+                    + {mod}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {service.data.idealFor && service.data.idealFor.length > 0 && (
+            <div class="rounded-2xl border border-white/10 bg-[#111111] p-6">
+              <p class="eyebrow-mono text-text-muted mb-3">Ideal For</p>
+              <div class="flex flex-wrap gap-2">
+                {service.data.idealFor.map((tag) => (
+                  <span class="px-2.5 py-1 rounded-full border border-white/10 bg-white/[0.03] text-xs text-zinc-300">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div class="rounded-2xl border border-white/12 bg-gradient-to-br from-[#141519] to-[#0D0E11] p-6">
+            <h2 class="text-base font-semibold text-white mb-2">Ready to see how it fits?</h2>
+            <p class="text-xs text-text-secondary leading-relaxed mb-5">
+              Speak directly with our Sri Lankan engineering team — no pushy sales scripts.
+            </p>
+            <div class="grid gap-2.5">
+              <a
+                href={`/contact?intent=${ctaIntent}`}
+                class="inline-flex items-center justify-center gap-2 rounded-full bg-white text-[#0A0A0A] hover:bg-slate-200 px-5 py-2.5 text-sm font-semibold transition-colors"
+              >
+                {ctaLabel} <span aria-hidden="true">→</span>
+              </a>
+              <a
+                href="https://wa.me/94772405177"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.08] text-white px-5 py-2.5 text-xs font-medium transition-colors"
+              >
+                WhatsApp Direct: +94 77 240 51 77
+              </a>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Product-Specific AEO FAQ Section -->
+  {service.data.faqs && service.data.faqs.length > 0 && (
+    <section class="bg-[#0A0A0A] text-white py-16 border-t border-white/10" aria-labelledby="solution-faq-heading">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <p class="eyebrow-mono text-blue-400 mb-2">FAQ</p>
+          <h2 id="solution-faq-heading" class="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white">
+            Frequently Asked Questions
+          </h2>
+        </div>
+
+        <div class="divide-y divide-white/10 border-y border-white/10">
+          {service.data.faqs.map((faq) => (
+            <details class="group py-4">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-sm font-semibold text-white hover:text-blue-300 transition-colors">
+                <span>{faq.q}</span>
+                <span class="font-mono text-base text-text-muted group-open:rotate-45 transition-transform shrink-0" aria-hidden="true">+</span>
+              </summary>
+              <p class="pt-3 pr-8 text-sm text-text-secondary leading-relaxed">
+                {faq.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Explore Other Solutions Strip -->
+  <section class="bg-[#0F1014] text-white py-16 border-t border-white/10" aria-labelledby="other-solutions-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="eyebrow-mono text-blue-400 mb-2">More Capabilities</p>
+          <h2 id="other-solutions-heading" class="text-2xl font-bold tracking-[-0.025em] text-white">
+            Explore Other Solutions
+          </h2>
+        </div>
+        <a href="/solutions" class="text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors">
+          View All Solutions →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+        {otherServices.map((other) => (
+          <a
+            href={`/solutions/${other.id}`}
+            class="group p-5 rounded-xl border border-white/10 bg-[#111111]/90 hover:border-white/25 hover:bg-[#15161A] transition-all flex flex-col justify-between"
+          >
+            <div>
+              {(other.data.logo ?? (other.id === 'retail-pos' ? techSeedPosLogo : undefined)) ? (
+                <Image
+                  src={(other.data.logo ?? techSeedPosLogo)!}
+                  alt={other.data.logoAlt || `${other.data.title} logo`}
+                  width={36}
+                  height={36}
+                  densities={[1, 2, 3]}
+                  format="png"
+                  class="w-9 h-9 rounded-lg object-contain border border-white/10 bg-white/[0.04] mb-3.5"
+                />
+              ) : (
+                <div class="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/10 text-zinc-300 group-hover:text-white flex items-center justify-center mb-3.5 transition-colors">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={other.data.icon} />
+                </div>
+              )}
+              <h3 class="text-sm font-semibold text-white mb-1">{other.data.title}</h3>
+              <p class="text-xs text-text-secondary line-clamp-2 leading-relaxed">{other.data.description}</p>
+            </div>
+            <span class="mt-4 text-xs font-medium text-blue-400 group-hover:text-blue-300 transition-colors">
+              Explore →
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaSection />
+</Layout>
+
+<style is:global>
+  .solution-prose h2 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    margin-top: 2.5rem;
+    margin-bottom: 0.875rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    scroll-margin-top: 6rem;
+  }
+
+  .solution-prose > h2:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .solution-prose h3 {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: #f4f4f5;
+    margin-top: 1.75rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .solution-prose p {
+    font-size: 0.9375rem;
+    line-height: 1.75;
+    color: #d4d4d8;
+    margin-bottom: 1rem;
+  }
+
+  .solution-prose ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0.875rem 0 1.375rem;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .solution-prose ul li {
+    position: relative;
+    padding: 0.8rem 1rem 0.8rem 2.2rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(17, 17, 17, 0.85);
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: #d4d4d8;
+  }
+
+  .solution-prose ul li::before {
+    content: "→";
+    position: absolute;
+    left: 0.95rem;
+    top: 0.82rem;
+    font-family: var(--font-mono);
+    color: #60a5fa;
+    font-size: 0.8125rem;
+  }
+
+  .solution-prose strong {
+    color: #ffffff;
+    font-weight: 600;
+  }
+</style>

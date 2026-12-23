@@ -1,0 +1,810 @@
+---
+export const prerender = true;
+
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import { getProductLogo } from '../../utils/productLogos';
+
+const techSeedPosLogo = getProductLogo('TechSeedPos.png');
+
+const title = "TechSeed POS | Sri Lankan Retail, Grocery & Supermarket POS Software";
+const description = "Ultra-fast Sri Lankan retail POS engineered for 4 GB RAM Windows PCs with English & Sinhala thermal receipts, pack auto-break, barcode & touch checkout, mobile billing, web back-office, cloud multi-branch sync, and pharmacy FEFO mode.";
+const aeoSummary = "TechSeed POS is an ultra-fast retail, grocery, mini-mart, supermarket, and pharmacy POS engineered to run smoothly even on 4 GB RAM Windows 10/11 PCs. It delivers keyboard-first and touchscreen billing for 50,000+ items, English and 203-DPI Sinhala thermal receipts, pack mapping with auto-break and weighted average costing, offline-first LAN and cloud multi-branch sync, mobile billing and owner apps, web back-office management, and FEFO batch/expiry pharmacy control.";
+
+const coreModules = [
+  {
+    id: 'checkout',
+    num: '01',
+    shortTitle: 'Checkout & Printing',
+    title: 'Fast Billing Counter, Thermal Receipts & Barcode Studio',
+    summary: 'Built for high-speed Sri Lankan counters with sub-100ms search across 50,000+ items, zero-mouse keyboard shortcuts, dedicated touch mode, English & Sinhala thermal receipts, and built-in barcode label printing.',
+    features: [
+      {
+        label: 'Smart Entry Bar (50,000+ SKUs)',
+        desc: 'Type 5*barcode, 0.5 rice, or scan rapidly with sub-100ms search, repeat-scan merging & zero-mouse navigation (F1–F12, ↑/↓, +/-).'
+      },
+      {
+        label: 'Touch Screen Mode & Numpads',
+        desc: 'Quick-Pick category tiles, inline Checkout Touch Numpad, and smart numpad popups across quantity, discount, shift & payment inputs.'
+      },
+      {
+        label: 'Weighing Scale Barcodes & USB Scales',
+        desc: 'Auto-parses EAN-13 (20/21/22) weight- & price-embedded labels and reads live weights directly from USB/Serial digital scales.'
+      },
+      {
+        label: 'Split Payments & Local Tenders',
+        desc: 'Combine Cash (quick LKR buttons), Card, LankaQR, Bank Transfer, Customer Credit & Credit Notes on a single bill.'
+      },
+      {
+        label: 'Hold/Recall, Returns & Power-Cut Safety',
+        desc: 'Park named bills with live timers, handle PIN-approved returns/exchanges, recover drafts after power cuts & block double charges.'
+      },
+      {
+        label: 'English & Sinhala 80mm/58mm Printing',
+        desc: 'Native ESC/POS English speed, 203-DPI Sinhala & logo raster receipts, MRP "YOU SAVED / ඔබ ඉතිරි කළ මුදල" template, drawer kick & COPY #N reprints.'
+      },
+      {
+        label: 'In-Store Barcode & Label Studio',
+        desc: 'Generate GS1 EAN-13 & Code128 barcodes and print Thermal 50×25mm, 38×25mm, or A4 24-up / 40-up sheets directly or to PDF.'
+      },
+      {
+        label: 'Owner-Only Live Margin View',
+        desc: 'Optional real-time line margin display visible exclusively to authorized roles via PERM_VIEW_COST.'
+      }
+    ],
+    benefits: ['Sub-100ms search', 'EN / සිංහල receipts', 'Power-cut recovery', 'Pin 2/5 drawer kick']
+  },
+  {
+    id: 'inventory',
+    num: '02',
+    shortTitle: 'Inventory & Pharmacy',
+    title: 'Catalog Control, Pack Auto-Break & Pharmacy FEFO Mode',
+    summary: 'Track every carton, loose gram, batch, and expiry date with an append-only Weighted Average Cost (WAC) stock ledger, bulk Excel imports, and fast scan-based stock takes.',
+    features: [
+      {
+        label: 'Complete Item Master & Bulk Import',
+        desc: '3-level categories, brands, multi-barcode, MRP, min price, shelf location & immutable history. Chunked Excel/CSV import for 5,000+ items with dry-run validation.'
+      },
+      {
+        label: 'Append-Only Stock Ledger & WAC',
+        desc: 'Every sale, return, GRN, adjustment, pack break & stock take posts with running balance, weighted average cost & A4 PDF Stock Cards.'
+      },
+      {
+        label: 'Pack Mapping & Auto-Break (Bulk ↔ Single)',
+        desc: 'Link sacks/cartons to retail units (WHOLE_PACK e.g. 24-pack case or PROPORTIONAL e.g. 25kg sack → 250g) with auto break-on-sale, manual Break/Build WAC splitting & EN/SI visual guide.'
+      },
+      {
+        label: 'Wastage & Stock Adjustments',
+        desc: 'Controlled WST-###### / ADJ-###### vouchers for damage, spoilage & corrections with Manager/Supervisor PIN approval and A4 PDF export.'
+      },
+      {
+        label: 'Scan-Based Physical Stock Take',
+        desc: 'Fast barcode or qty*code counting, full or category prefill, live locked variance calculations & A4 PDF audit sheets.'
+      },
+      {
+        label: 'Pharmacy Mode (Batch, Expiry & FEFO)',
+        desc: 'Capture batch & expiry on GRN, apply automatic FEFO (First-Expired, First-Out) selection at billing, near-expiry alerts & batch-level MRP/selling prices.'
+      },
+      {
+        label: 'Reorder Alerts & Valuation Reports',
+        desc: 'Low-stock reorder watchlist plus Cost & Retail Stock Valuation by Category or Item with CSV & A4 PDF exports.'
+      }
+    ],
+    benefits: ['Bulk ↔ single auto-break', 'Running WAC ledger', 'FEFO pharmacy control', '5,000+ row Excel import']
+  },
+  {
+    id: 'pricing',
+    num: '03',
+    shortTitle: 'Pricing, Credit & Suppliers',
+    title: 'Customer Credit, Price Matrix, Promotions & Supplier GRNs',
+    summary: 'Manage wholesale and retail price tiers, loyalty rewards, strict customer credit controls, landed-cost GRNs, purchase orders, and supplier cheque registers in one workflow.',
+    features: [
+      {
+        label: 'Instant Customer Lookup (Ctrl+K)',
+        desc: 'Search by name, phone, or code directly on the billing screen and quick-add new customers without leaving the active bill.'
+      },
+      {
+        label: 'Flexible Credit Controls & Settlements',
+        desc: 'No Credit, Capped, or Unlimited policies with Warn or PIN-Block enforcement, CP-###### settlements, A4 PDF statements & original bill drill-down.'
+      },
+      {
+        label: 'Price Matrix & Tiered Rates',
+        desc: 'Retail, Wholesale, VIP & Staff price tiers, quantity-break rates (e.g., buy 10+ for wholesale), and branch-level price override grids.'
+      },
+      {
+        label: 'Discount Rules & Below-Cost Guard',
+        desc: 'Scheduled item, category, brand, or bill discounts (% or fixed LKR), role-based max-discount limits with PIN override & automatic below-cost selling guard.'
+      },
+      {
+        label: 'Promotions, Loyalty & Gift Cards',
+        desc: 'Buy-X-Get-Y deals, mix-and-match bundles, happy hour promos, customer loyalty points/tiers & redeemable gift vouchers.'
+      },
+      {
+        label: 'Supplier POs & GRN Approval Workflow',
+        desc: 'Raise Purchase Orders from reorder alerts, receive partial/full GRNs (Draft → Pending → Approved), compute SSCL/VAT landed cost & proportional WAC, and prompt price updates.'
+      },
+      {
+        label: 'Supplier Ledger, Returns & Cheques',
+        desc: 'Track supplier dues, record Cash/Bank/Cheque payments, issue purchase returns/debit notes, manage post-dated cheques & export A4 PDF statements.'
+      }
+    ],
+    benefits: ['Ctrl+K credit lookup', 'Quantity-break pricing', 'Below-cost margin guard', 'Landed-cost GRN & POs']
+  },
+  {
+    id: 'mobile',
+    num: '04',
+    shortTitle: 'Mobile, Web & Multi-Branch',
+    title: 'Mobile POS Billing, Owner Views & Multi-Branch Cloud Sync',
+    summary: 'Extend your checkout counter into the aisles and onto the road with Android/iOS billing, give owners real-time mobile visibility, and synchronize branches via offline-safe cloud sync.',
+    features: [
+      {
+        label: 'Mobile POS Billing App (Android / iOS)',
+        desc: 'Queue-busting aisle billing with phone camera barcode scanning, van/field wholesale billing with credit visibility, Bluetooth thermal printing, LankaQR & hold-to-counter.'
+      },
+      {
+        label: 'Owner & Manager Mobile Views',
+        desc: 'Live dashboard for today’s sales, gross profit, cash/card/QR split & active shifts, plus push alerts for low stock, large voids/discounts & cash variances.'
+      },
+      {
+        label: 'Remote Lookups & Mobile Approvals',
+        desc: 'Check live stock, prices, customer/supplier dues and approve GRNs, stock adjustments, or credit overrides directly from your phone.'
+      },
+      {
+        label: 'Web Back-Office Portal',
+        desc: 'Manage items, Head Office global prices, branch-specific price overrides, suppliers & management reports from any modern browser.'
+      },
+      {
+        label: 'Cloud-Connected Multi-Branch Sync',
+        desc: 'Move seamlessly between local-only shop setups and cloud-connected multi-branch operations with offline outbox queuing and zero duplicate bills.'
+      },
+      {
+        label: 'Inter-Branch Stock Transfers & LAN Sync',
+        desc: 'Transfer stock between branches with in-transit tracking and receiving confirmation, while real-time SSE + fallback polling syncs LAN counters instantly.'
+      }
+    ],
+    benefits: ['Android & iOS billing', 'Bluetooth & LankaQR', 'Zero-duplicate cloud sync', 'Browser back-office']
+  }
+];
+
+const accordions = [
+  {
+    num: '01',
+    title: 'Shift Control, Cash Drawer & Role Security',
+    subtitle: 'Blind shift close, accurate Cash vs. Non-Cash reconciliation, Quick PIN login & audit logs.',
+    open: true,
+    items: [
+      { title: 'Strict Shift & Pay-In / Pay-Out Control', desc: 'Open-shift gate before billing, categorized cash vouchers (PI- / PO-), and Blind Shift Close with LKR denomination counting.' },
+      { title: 'Exact Drawer Math Reconciliation', desc: 'Separates Cash vs. Non-Cash customer payments (Opening Float + Cash Sales + Cash Payments + Pay-Ins − Cash Returns − Pay-Outs) on thermal & A4 PDF Shift Reports.' },
+      { title: 'RBAC, Quick PIN & Badge Login', desc: 'Owner, Manager, Cashier & Storekeeper roles, fast Cashier PIN / Employee Badge login, rate-limited auth & Supervisor PIN overrides.' },
+      { title: 'Complete Immutable Audit Trail', desc: 'Searchable log covering voids, returns, reprints, price overrides, credit overrides, backups & every user action.' }
+    ]
+  },
+  {
+    num: '02',
+    title: 'Finance, Day-End Dashboard, Tax & Payroll',
+    subtitle: 'Expenses, P&L reporting, VAT/SSCL tax invoices & EPF/ETF staff payroll in one suite.',
+    open: false,
+    items: [
+      { title: 'Expenses & Petty Cash Linkage', desc: 'Record categorized shop expenses funded from till or bank — counter Pay-Outs flow automatically into the expense ledger.' },
+      { title: 'P&L & Core Business Reports', desc: 'Net Sales, COGS, Gross Profit, Expenses & Net Profit for any range, plus Sales by Cashier, Category, Item, Payment Method & Margin (CSV & A4 PDF).' },
+      { title: 'One-Screen Day-End Dashboard', desc: 'See today’s sales, profit, expected vs. counted cash, expenses, supplier dues & customer dues at a single glance.' },
+      { title: 'VAT / SSCL Tax Invoices', desc: 'Tax-inclusive and tax-exclusive pricing toggles, compliant VAT/SSCL invoice formats & periodic tax summary reports.' },
+      { title: 'Staff Payroll & Attendance', desc: 'Clock-in/out records, salary advances/loans, payslips & Sri Lankan statutory deductions (EPF/ETF).' }
+    ]
+  },
+  {
+    num: '03',
+    title: '4 GB RAM Performance, Backups & White-Labeling',
+    subtitle: 'Bundled Windows installer, verified .sql.gz backups, signed auto-updates & reseller branding.',
+    open: false,
+    items: [
+      { title: 'One-Click 64-Bit Windows Installer', desc: 'Bundled jpackage installer tuned specifically for 4 GB RAM Windows 10/11 PCs with offline/hardware licensing & support bundle export.' },
+      { title: 'Pure-JDBC Compressed Backups', desc: 'One-click & scheduled .sql.gz database backups with SHA-256 integrity checks, retention policies, offsite download & pre-restore snapshots.' },
+      { title: 'Signed Auto-Updates with Rollback', desc: 'Seamless signed software updates protected by automatic pre-update database backup rollback.' },
+      { title: 'Light/Dark Mode & White-Label Ready', desc: 'Instant Light/Dark theme switch, customizable Shop Identity & build-time white-label branding for resellers.' }
+    ]
+  }
+];
+
+const faqs = [
+  {
+    q: "Will TechSeed POS run smoothly on older 4 GB RAM shop PCs?",
+    a: "Yes. TechSeed POS is engineered as a lightweight desktop system with a bundled 64-bit Windows installer tuned specifically for 4 GB RAM Windows 10/11 computers, delivering sub-100ms billing search across 50,000+ SKUs."
+  },
+  {
+    q: "Does TechSeed POS print Sinhala thermal receipts and savings totals?",
+    a: "Yes. It uses fast native ESC/POS text mode for English receipts and automatic 203-DPI raster printing for Sinhala receipts and shop logos on both 80mm and 58mm printers, including an MRP & Total Savings template displaying \"YOU SAVED / ඔබ ඉතිරි කළ මුදල\"."
+  },
+  {
+    q: "How does Pack Mapping & Auto-Break work for bulk sacks and cartons?",
+    a: "Link bulk items to retail units using WHOLE_PACK (e.g., 24-pack case to single bottle) or PROPORTIONAL (e.g., 25kg rice sack to 250g loose pack) rules. Selling the retail unit automatically breaks bulk stock and splits Weighted Average Cost (WAC) accurately, with a built-in English/Sinhala visual guide."
+  },
+  {
+    q: "Can cashiers keep billing if the internet drops or power goes out?",
+    a: "Yes. Multi-counter shops sync locally over your LAN using real-time SSE + fallback polling, and cloud-connected branches use offline outbox queuing with zero duplicate bills. Active draft bills also survive sudden power cuts, and idempotent payment processing prevents double charges."
+  },
+  {
+    q: "Does TechSeed POS support pharmacies, supermarkets, and mobile billing?",
+    a: "Yes. Pharmacy Mode handles batch/expiry capture on GRN, automatic FEFO (First-Expired, First-Out) dispensing, near-expiry alerts, and batch-level MRP. Mobile POS apps (Android/iOS) support camera barcode scanning, Bluetooth printing, LankaQR, aisle queue-busting, and live owner dashboards."
+  },
+  {
+    q: "How are database backups and multi-branch pricing managed?",
+    a: "TechSeed POS creates scheduled and one-click pure-JDBC .sql.gz backups with SHA-256 verification and automatic pre-restore snapshots. Through the Web Back-Office Portal, Head Office manages global item catalogs and pushes branch-specific price overrides and inter-branch stock transfers."
+  }
+];
+
+const allServices = (await getCollection('services')).sort(
+  (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)
+);
+const otherServices = allServices.filter((s) => s.id !== 'retail-pos');
+
+const siteUrl = Astro.site || new URL('https://techseed.lk');
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
+
+const schemas = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TechSeed POS",
+    "description": description,
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Windows 10/11 (4 GB RAM+), Android, iOS, Web Back-Office",
+    "url": canonicalUrl,
+    "provider": {
+      "@type": "Organization",
+      "name": "TechSeed Lanka",
+      "url": siteUrl.toString()
+    },
+    "featureList": [
+      "50,000+ SKU sub-100ms keyboard & touch billing tuned for 4 GB RAM Windows PCs",
+      "English & 203-DPI Sinhala 80mm/58mm ESC/POS thermal receipts & Barcode Label Studio",
+      "Pack mapping & auto-break (WHOLE_PACK & PROPORTIONAL) with Weighted Average Cost",
+      "Weighing scale EAN-13 barcodes & direct USB/Serial scale integration",
+      "Customer credit controls (Ctrl+K), price matrix, promotions & loyalty points",
+      "Mobile POS billing app, live owner mobile views & Web Back-Office portal",
+      "Offline-first LAN & cloud-connected multi-branch sync with inter-branch transfers",
+      "Pharmacy mode with batch, expiry & automatic FEFO dispensing"
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map((faq) => ({
+      "@type": "Question",
+      "name": faq.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.a
+      }
+    }))
+  }
+];
+---
+
+<Layout title={title} description={description} aeoSummary={aeoSummary}>
+  <script type="application/ld+json" set:html={JSON.stringify(schemas)} />
+
+  <!-- 1. Hero Section (Mobile-First 2-Column) -->
+  <section class="relative bg-[#0A0A0A] text-white pt-24 sm:pt-28 pb-14 lg:pb-16 border-b border-white/10 overflow-hidden">
+    <div
+      class="absolute inset-0 bg-grid-dark pointer-events-none"
+      style="mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%);"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="absolute -top-36 right-1/4 w-[640px] h-[360px] rounded-full bg-blue-600/15 blur-[120px] pointer-events-none"
+      aria-hidden="true"
+    ></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 font-mono text-[10.5px] uppercase tracking-wider text-text-muted mb-7">
+        <a href="/solutions" class="hover:text-white transition-colors">Solutions</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-zinc-300">TechSeed POS</span>
+      </nav>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Column -->
+        <div class="lg:col-span-7">
+          <!-- Official TechSeed POS Logo Lockup (auto-picks TechSeedPos.png when added) -->
+          <div class="inline-flex flex-wrap items-center gap-3 mb-6 p-2 pr-4 rounded-2xl border border-white/10 bg-[#111111]/90">
+            <div transition:name="product-logo-retail-pos" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white/[0.04] border border-white/10 p-1.5 flex items-center justify-center shrink-0">
+              {techSeedPosLogo ? (
+                <Image
+                  src={techSeedPosLogo}
+                  alt="TechSeed POS official logo"
+                  width={44}
+                  height={44}
+                  densities={[1, 2, 3]}
+                  format="png"
+                  loading="eager"
+                  class="w-full h-full object-contain"
+                />
+              ) : (
+                <svg class="w-6 h-6 text-zinc-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                  <path d="M3 6h18" />
+                  <path d="M16 10a4 4 0 0 1-8 0" />
+                </svg>
+              )}
+            </div>
+            <div>
+              <div class="text-sm sm:text-base font-bold tracking-[-0.02em] text-white leading-tight">TechSeed POS</div>
+              <div class="font-mono text-[10px] uppercase tracking-wider text-blue-400 mt-0.5">Retail, Grocery &amp; Supermarket POS</div>
+            </div>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold tracking-[-0.035em] leading-[1.08] text-white mb-5">
+            Fast Retail Checkout. <span class="text-text-secondary">Built for Sri Lankan Stores.</span>
+          </h1>
+
+          <!-- Answer-First AEO Node -->
+          <div class="aeo-summary-box border border-white/10 border-l-2 border-l-blue-500 bg-[#111111]/85 p-4 rounded-r-xl mb-7 max-w-2xl">
+            <p class="text-sm text-zinc-200 leading-relaxed">
+              {aeoSummary}
+            </p>
+          </div>
+
+          <!-- Mobile-Friendly CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-9">
+            <a
+              href="/contact?intent=demo"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-white text-[#0A0A0A] hover:bg-slate-200 px-6 py-3 text-sm font-semibold transition-colors min-h-[44px]"
+            >
+              Book a Live Demo <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="https://wa.me/94772405177"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.08] text-white px-6 py-3 text-sm font-medium transition-colors min-h-[44px]"
+            >
+              WhatsApp Direct
+            </a>
+          </div>
+
+          <!-- Proof Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 border-t border-white/10 pt-5 max-w-xl gap-4 sm:gap-5">
+            <div>
+              <div class="text-lg sm:text-xl font-bold text-white tabular-nums tracking-tight">50,000<span class="text-blue-400">+</span></div>
+              <div class="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-wider text-text-secondary mt-0.5">SKUs &lt;100ms</div>
+            </div>
+            <div class="sm:border-l border-white/10 sm:pl-4">
+              <div class="text-lg sm:text-xl font-bold text-white tracking-tight">4 GB RAM</div>
+              <div class="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-wider text-text-secondary mt-0.5">Windows Ready</div>
+            </div>
+            <div class="sm:border-l border-white/10 sm:pl-4">
+              <div class="text-lg sm:text-xl font-bold text-white tracking-tight">EN / සිං</div>
+              <div class="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-wider text-text-secondary mt-0.5">Thermal Receipts</div>
+            </div>
+            <div class="sm:border-l border-white/10 sm:pl-4">
+              <div class="text-lg sm:text-xl font-bold text-white tracking-tight">LAN+Cloud</div>
+              <div class="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-wider text-text-secondary mt-0.5">Multi-Counter</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: 80mm Sri Lankan Thermal Receipt Sample -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl border border-white/12 bg-gradient-to-br from-[#141519] to-[#0D0E11] p-4 sm:p-5 shadow-[0_28px_70px_rgba(0,0,0,0.65)]">
+            <!-- Preview Frame Header -->
+            <div class="flex items-center justify-between gap-2 pb-3.5 mb-4 border-b border-white/10">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-6.5 h-6.5 rounded-md bg-white/[0.06] border border-white/10 p-1 flex items-center justify-center shrink-0">
+                  {techSeedPosLogo ? (
+                    <Image src={techSeedPosLogo} alt="" width={20} height={20} densities={[1, 2, 3]} format="png" class="w-full h-full object-contain" />
+                  ) : (
+                    <svg class="w-3.5 h-3.5 text-zinc-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                      <path d="M3 6h18" />
+                    </svg>
+                  )}
+                </div>
+                <span class="text-xs font-semibold text-white truncate">80mm Thermal Receipt Preview</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 font-mono text-[9.5px] sm:text-[10px] uppercase tracking-wider text-zinc-300 shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                203-DPI · ESC/POS
+              </span>
+            </div>
+
+            <!-- Matte Thermal Paper Receipt -->
+            <div
+              class="bg-[#F8F8F6] text-zinc-900 rounded-xl p-4 sm:p-5 font-mono text-[11px] leading-snug border border-white/20 tabular-nums shadow-[0_12px_30px_rgba(0,0,0,0.35)]"
+              role="img"
+              aria-label="Sample 80mm bilingual English and Sinhala thermal receipt printed by TechSeed POS showing split Cash and LankaQR payment and LKR 200.00 total savings"
+            >
+              <!-- Shop Header -->
+              <div class="text-center pb-3 mb-2.5 border-b border-dashed border-zinc-400">
+                <div class="text-[12.5px] font-bold tracking-wide text-zinc-950">LANKA FRESH SUPERMART</div>
+                <div class="text-[9.5px] text-zinc-600 mt-0.5">No. 42, High Level Rd, Maharagama · 011-284-5177</div>
+              </div>
+
+              <!-- Invoice Metadata -->
+              <div class="flex items-center justify-between gap-2 text-[9.5px] text-zinc-600 pb-2.5 mb-2.5 border-b border-dashed border-zinc-400">
+                <span>INV #04819 · CTR-02</span>
+                <span>Cashier: Kasun</span>
+              </div>
+
+              <!-- Column Labels -->
+              <div class="flex items-center justify-between text-[9.5px] uppercase tracking-wider text-zinc-500 font-semibold pb-1.5 mb-2 border-b border-zinc-300">
+                <span>Item</span>
+                <span>Amount (LKR)</span>
+              </div>
+
+              <!-- Line Items -->
+              <div class="space-y-2 pb-3 mb-2.5 border-b border-dashed border-zinc-400">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="font-semibold text-zinc-900 truncate">Keeri Samba Rice (කීරි සම්බා)</div>
+                    <div class="text-[9.5px] text-zinc-600">2.50 kg × 260.00 <span class="text-zinc-500">(MRP 280.00)</span></div>
+                  </div>
+                  <span class="font-semibold text-zinc-900 shrink-0">650.00</span>
+                </div>
+
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="font-semibold text-zinc-900 truncate">Anchor Full Cream 400g</div>
+                    <div class="text-[9.5px] text-zinc-600">2 × 1,080.00 <span class="text-zinc-500">(MRP 1,140.00)</span></div>
+                  </div>
+                  <span class="font-semibold text-zinc-900 shrink-0">2,160.00</span>
+                </div>
+
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="font-semibold text-zinc-900 truncate">Red Lentils / පරිප්පු (Scale)</div>
+                    <div class="text-[9.5px] text-zinc-600">0.50 kg × 320.00</div>
+                  </div>
+                  <span class="font-semibold text-zinc-900 shrink-0">160.00</span>
+                </div>
+
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="font-semibold text-zinc-900 truncate">Sunlight Soap 115g</div>
+                    <div class="text-[9.5px] text-zinc-600">3 × 145.00 <span class="text-zinc-500">(MRP 155.00)</span></div>
+                  </div>
+                  <span class="font-semibold text-zinc-900 shrink-0">435.00</span>
+                </div>
+              </div>
+
+              <!-- Totals & Split Tender -->
+              <div class="space-y-1 pb-2.5 mb-2.5 border-b border-dashed border-zinc-400">
+                <div class="flex items-center justify-between text-[12px] font-bold text-zinc-950">
+                  <span>NET TOTAL (LKR)</span>
+                  <span>3,405.00</span>
+                </div>
+                <div class="flex items-center justify-between text-[10px] text-zinc-700 pt-0.5">
+                  <span>Cash</span>
+                  <span>2,000.00</span>
+                </div>
+                <div class="flex items-center justify-between text-[10px] text-zinc-700">
+                  <span>LankaQR</span>
+                  <span>1,405.00</span>
+                </div>
+              </div>
+
+              <!-- MRP Total Savings Box -->
+              <div class="rounded-md border border-dashed border-zinc-500 bg-zinc-200/70 px-2.5 py-2 mb-3 text-center">
+                <div class="text-[9.5px] font-semibold tracking-wide text-zinc-700">YOU SAVED / ඔබ ඉතිරි කළ මුදල</div>
+                <div class="text-[12px] font-bold text-zinc-950 mt-0.5">LKR 200.00</div>
+              </div>
+
+              <!-- Pure-CSS Barcode Strip -->
+              <div class="flex items-end justify-center gap-[2px] h-7 px-3 mb-1.5" aria-hidden="true">
+                <span class="w-[2px] h-full bg-zinc-900"></span>
+                <span class="w-[1px] h-full bg-zinc-900"></span>
+                <span class="w-[3px] h-full bg-zinc-900 ml-[2px]"></span>
+                <span class="w-[1px] h-full bg-zinc-900"></span>
+                <span class="w-[2px] h-full bg-zinc-900 ml-[1px]"></span>
+                <span class="w-[1px] h-full bg-zinc-900 ml-[2px]"></span>
+                <span class="w-[3px] h-full bg-zinc-900"></span>
+                <span class="w-[1px] h-full bg-zinc-900 ml-[1px]"></span>
+                <span class="w-[2px] h-full bg-zinc-900 ml-[2px]"></span>
+                <span class="w-[1px] h-full bg-zinc-900"></span>
+                <span class="w-[2px] h-full bg-zinc-900 ml-[1px]"></span>
+                <span class="w-[3px] h-full bg-zinc-900 ml-[2px]"></span>
+                <span class="w-[1px] h-full bg-zinc-900"></span>
+                <span class="w-[2px] h-full bg-zinc-900 ml-[1px]"></span>
+                <span class="w-[1px] h-full bg-zinc-900 ml-[2px]"></span>
+                <span class="w-[3px] h-full bg-zinc-900"></span>
+                <span class="w-[2px] h-full bg-zinc-900 ml-[1px]"></span>
+                <span class="w-[1px] h-full bg-zinc-900 ml-[2px]"></span>
+                <span class="w-[2px] h-full bg-zinc-900"></span>
+                <span class="w-[1px] h-full bg-zinc-900 ml-[1px]"></span>
+                <span class="w-[3px] h-full bg-zinc-900 ml-[2px]"></span>
+                <span class="w-[1px] h-full bg-zinc-900"></span>
+                <span class="w-[2px] h-full bg-zinc-900 ml-[1px]"></span>
+                <span class="w-[1px] h-full bg-zinc-900 ml-[2px]"></span>
+                <span class="w-[2px] h-full bg-zinc-900"></span>
+                <span class="w-[3px] h-full bg-zinc-900 ml-[1px]"></span>
+                <span class="w-[1px] h-full bg-zinc-900 ml-[2px]"></span>
+                <span class="w-[2px] h-full bg-zinc-900"></span>
+                <span class="w-[1px] h-full bg-zinc-900 ml-[1px]"></span>
+                <span class="w-[2px] h-full bg-zinc-900 ml-[1px]"></span>
+              </div>
+
+              <div class="text-center text-[9px] text-zinc-500 tracking-wide">
+                INV-2026-04819 · TechSeed POS
+              </div>
+            </div>
+
+            <!-- Compact 3-Chip Monochrome Footer -->
+            <div class="grid grid-cols-3 gap-2 mt-3.5">
+              <div class="rounded-lg border border-white/10 bg-white/[0.03] px-2 py-2 text-center font-mono text-[9.5px] text-zinc-300 truncate">
+                EN / සිංහල Raster
+              </div>
+              <div class="rounded-lg border border-white/10 bg-white/[0.03] px-2 py-2 text-center font-mono text-[9.5px] text-zinc-300 truncate">
+                Drawer Kick
+              </div>
+              <div class="rounded-lg border border-white/10 bg-white/[0.03] px-2 py-2 text-center font-mono text-[9.5px] text-zinc-300 truncate">
+                Split Tenders
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Core Capabilities Explorer -->
+  <section class="bg-[#0F1014] text-white py-16 lg:py-20 border-b border-white/10" aria-labelledby="tp-modules-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-9 max-w-2xl">
+        <p class="eyebrow-mono text-blue-400 mb-2">01 / Core Capabilities</p>
+        <h2 id="tp-modules-heading" class="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white mb-2">
+          Everything a Modern Sri Lankan Store Needs
+        </h2>
+        <p class="text-sm text-text-secondary">
+          Tap any area below to explore TechSeed POS across checkout, inventory, pricing, mobile, and multi-branch operations.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start" data-tp-explorer>
+        <!-- Mobile 2x2 Grid / Desktop Vertical Rail -->
+        <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-2.5" role="tablist" aria-label="TechSeed POS core modules">
+          {coreModules.map((mod, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              aria-controls={`tp-panel-${mod.id}`}
+              data-tp-tab={mod.id}
+              class={`tp-tab text-left rounded-xl border p-3.5 sm:p-4 min-h-[56px] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light ${
+                idx === 0
+                  ? 'border-blue-400/45 bg-blue-500/[0.10] text-white'
+                  : 'border-white/10 bg-[#111111]/80 text-text-secondary hover:border-white/25 hover:text-white'
+              }`}
+            >
+              <span class="font-mono text-[10px] uppercase tracking-wider text-blue-400 block mb-1">{mod.num}</span>
+              <span class="text-xs sm:text-sm font-semibold block leading-tight">{mod.shortTitle}</span>
+            </button>
+          ))}
+        </div>
+
+        <!-- Detail Stage -->
+        <div class="lg:col-span-8">
+          {coreModules.map((mod, idx) => (
+            <div
+              id={`tp-panel-${mod.id}`}
+              role="tabpanel"
+              data-tp-panel={mod.id}
+              class={`rounded-2xl border border-white/10 bg-[#111111] p-5 sm:p-7 ${idx === 0 ? '' : 'hidden'}`}
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10">
+                <span class="font-mono text-[10.5px] uppercase tracking-widest text-blue-400">Module {mod.num}</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400 border border-white/10 bg-white/[0.03] px-2.5 py-0.5 rounded-full">
+                  TechSeed POS
+                </span>
+              </div>
+
+              <h3 class="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-white mb-2">
+                {mod.title}
+              </h3>
+              <p class="text-sm text-text-secondary leading-relaxed mb-6">
+                {mod.summary}
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                {mod.features.map((feat) => (
+                  <div class="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4">
+                    <div class="text-sm font-semibold text-white mb-1">{feat.label}</div>
+                    <p class="text-xs text-text-secondary leading-relaxed">{feat.desc}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div class="pt-4 border-t border-white/[0.08] flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-text-muted mr-1">Highlights:</span>
+                {mod.benefits.map((benefit) => (
+                  <span class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-zinc-200">
+                    <span class="text-blue-400 font-bold" aria-hidden="true">✓</span>
+                    {benefit}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Governance, Finance & Reliability (Zero-JS Accordions) -->
+  <section class="bg-[#0A0A0A] text-white py-16 lg:py-20 border-b border-white/10" aria-labelledby="tp-oversight-heading">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10 max-w-2xl">
+        <p class="eyebrow-mono text-blue-400 mb-2">02 / Security, Finance &amp; Architecture</p>
+        <h2 id="tp-oversight-heading" class="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white mb-2">
+          Cash Discipline, Financial Reporting &amp; Reliability
+        </h2>
+        <p class="text-sm text-text-secondary">
+          Tap any section below to inspect shift reconciliation, P&amp;L and tax reporting, backups, and Windows performance tuning.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        {accordions.map((section) => (
+          <details open={section.open} class="group rounded-2xl border border-white/10 bg-[#111111]/90 overflow-hidden">
+            <summary class="flex items-start sm:items-center justify-between gap-4 p-5 sm:p-6 cursor-pointer list-none min-h-[64px] hover:bg-white/[0.03] transition-colors">
+              <div class="flex items-start gap-3.5 min-w-0">
+                <span class="font-mono text-xs font-semibold text-blue-400 bg-blue-500/12 border border-blue-400/25 px-2 py-0.5 rounded shrink-0 mt-0.5 sm:mt-0">
+                  {section.num}
+                </span>
+                <div class="min-w-0">
+                  <h3 class="text-sm sm:text-base font-bold text-white leading-snug">{section.title}</h3>
+                  <p class="text-xs text-text-secondary mt-1">{section.subtitle}</p>
+                </div>
+              </div>
+              <span class="font-mono text-lg text-text-muted group-open:rotate-45 transition-transform shrink-0 leading-none pt-0.5" aria-hidden="true">+</span>
+            </summary>
+
+            <div class="px-5 sm:px-6 pb-6 pt-2 border-t border-white/[0.07]">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+                {section.items.map((item) => (
+                  <div class="rounded-xl border border-white/[0.07] bg-[#0A0A0D]/70 p-4">
+                    <div class="text-xs sm:text-sm font-semibold text-white mb-1">{item.title}</div>
+                    <p class="text-xs text-text-secondary leading-relaxed">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. AEO FAQ Accordions -->
+  <section class="bg-[#0F1014] text-white py-16 lg:py-20 border-b border-white/10" aria-labelledby="tp-faq-heading">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <p class="eyebrow-mono text-blue-400 mb-2">FAQ</p>
+        <h2 id="tp-faq-heading" class="text-2xl md:text-3xl font-bold tracking-[-0.025em] text-white">
+          Frequently Asked Questions
+        </h2>
+      </div>
+
+      <div class="divide-y divide-white/10 border-y border-white/10">
+        {faqs.map((faq) => (
+          <details class="group py-4">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-sm font-semibold text-white hover:text-blue-300 transition-colors min-h-[44px]">
+              <span>{faq.q}</span>
+              <span class="font-mono text-base text-text-muted group-open:rotate-45 transition-transform shrink-0" aria-hidden="true">+</span>
+            </summary>
+            <p class="pt-3 pr-6 text-sm text-text-secondary leading-relaxed">
+              {faq.a}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Explore Other Solutions -->
+  <section class="bg-[#0A0A0A] text-white py-16" aria-labelledby="tp-other-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="eyebrow-mono text-blue-400 mb-2">More Capabilities</p>
+          <h2 id="tp-other-heading" class="text-2xl font-bold tracking-[-0.025em] text-white">
+            Explore Other Solutions
+          </h2>
+        </div>
+        <a href="/solutions" class="text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors">
+          View All Solutions →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        {otherServices.map((other) => (
+          <a
+            href={`/solutions/${other.id}`}
+            class="group p-5 rounded-xl border border-white/10 bg-[#111111]/90 hover:border-white/25 hover:bg-[#15161A] transition-all flex flex-col justify-between"
+          >
+            <div>
+              {other.data.logo ? (
+                <Image
+                  src={other.data.logo}
+                  alt={other.data.logoAlt || `${other.data.title} logo`}
+                  width={36}
+                  height={36}
+                  densities={[1, 2, 3]}
+                  format="png"
+                  class="w-9 h-9 rounded-lg object-contain border border-white/10 bg-white/[0.04] mb-3.5"
+                />
+              ) : (
+                <div class="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/10 text-zinc-300 group-hover:text-white flex items-center justify-center mb-3.5 transition-colors">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={other.data.icon} />
+                </div>
+              )}
+              <h3 class="text-sm font-semibold text-white mb-1">{other.data.title}</h3>
+              <p class="text-xs text-text-secondary line-clamp-2 leading-relaxed">{other.data.description}</p>
+            </div>
+            <span class="mt-4 text-xs font-medium text-blue-400 group-hover:text-blue-300 transition-colors">
+              Explore →
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaSection />
+</Layout>
+
+<script>
+  let tpController: AbortController | null = null;
+
+  const initTechSeedPosExplorer = () => {
+    if (tpController) tpController.abort();
+    const explorer = document.querySelector('[data-tp-explorer]');
+    if (!explorer) return;
+
+    tpController = new AbortController();
+    const { signal } = tpController;
+
+    const tabs = Array.from(explorer.querySelectorAll<HTMLButtonElement>('[data-tp-tab]'));
+    const panels = Array.from(explorer.querySelectorAll<HTMLElement>('[data-tp-panel]'));
+
+    const activate = (id: string) => {
+      tabs.forEach((tab) => {
+        const isActive = tab.getAttribute('data-tp-tab') === id;
+        tab.setAttribute('aria-selected', String(isActive));
+        tab.classList.toggle('border-blue-400/45', isActive);
+        tab.classList.toggle('bg-blue-500/[0.10]', isActive);
+        tab.classList.toggle('text-white', isActive);
+        tab.classList.toggle('border-white/10', !isActive);
+        tab.classList.toggle('bg-[#111111]/80', !isActive);
+        tab.classList.toggle('text-text-secondary', !isActive);
+      });
+
+      panels.forEach((panel) => {
+        panel.classList.toggle('hidden', panel.getAttribute('data-tp-panel') !== id);
+      });
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener(
+        'click',
+        () => {
+          const targetId = tab.getAttribute('data-tp-tab');
+          if (targetId) activate(targetId);
+        },
+        { signal }
+      );
+    });
+  };
+
+  document.addEventListener('astro:page-load', initTechSeedPosExplorer);
+  document.addEventListener('astro:before-swap', () => {
+    if (tpController) {
+      tpController.abort();
+      tpController = null;
+    }
+  });
+</script>

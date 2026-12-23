@@ -1,0 +1,88 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const pageTitle = "Privacy Policy";
+const pageDescription = "Privacy Policy for TechSeed Lanka. Learn how we collect, use, and protect your personal data when you use our website and services.";
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  aeoSummary="TechSeed Lanka respects user privacy and complies with standard data protection practices. We collect minimal analytics and contact information solely to provide software engineering services and respond to inquiries."
+>
+  <section class="relative bg-[#0A0A0A] text-white pt-24 sm:pt-28 pb-20 overflow-hidden">
+    <div
+      class="absolute inset-0 bg-grid-dark pointer-events-none"
+      style="mask-image: radial-gradient(ellipse 85% 65% at 50% 15%, #000 30%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 15%, #000 30%, transparent 100%);"
+      aria-hidden="true"
+    ></div>
+
+    <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <header class="mb-12">
+        <p class="eyebrow-mono text-blue-400 mb-3">Legal / Privacy</p>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em] text-white mb-6">
+          Privacy Policy
+        </h1>
+
+        <div class="aeo-summary-box border border-white/10 border-l-2 border-l-blue-500 bg-[#111111]/90 p-5 rounded-r-xl">
+          <p class="text-sm sm:text-base text-zinc-200 leading-relaxed">
+            At TechSeed Lanka, your privacy is our priority. This policy outlines how we collect, use, and safeguard your information when you visit our website or engage our software engineering services.
+          </p>
+        </div>
+      </header>
+
+      <div class="space-y-9 text-sm sm:text-[15px] text-zinc-300 leading-relaxed">
+        <section>
+          <h2 class="text-xl font-bold tracking-[-0.015em] text-white mb-3">1. Information We Collect</h2>
+          <p class="mb-3">We collect information that you voluntarily provide when you express an interest in obtaining information about us or our products and services.</p>
+          <ul class="list-disc pl-6 space-y-2 text-text-secondary">
+            <li><strong class="text-white">Contact Information:</strong> Names, email addresses, phone numbers, and job titles provided via our contact forms.</li>
+            <li><strong class="text-white">Website Analytics:</strong> Automatically collected technical information such as IP addresses, browser types, and usage data to improve site performance.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold tracking-[-0.015em] text-white mb-3">2. How We Use Your Information</h2>
+          <p class="mb-3">We use personal information collected via our website for the following business purposes:</p>
+          <ul class="list-disc pl-6 space-y-2 text-text-secondary">
+            <li>To respond to user inquiries and provide customer support.</li>
+            <li>To share relevant information regarding our services, demos, or updates to our terms.</li>
+            <li>To protect our forms and services against spam and abuse (e.g., Cloudflare Turnstile).</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold tracking-[-0.015em] text-white mb-3">3. Cloudflare Turnstile</h2>
+          <p>To protect our website from automated spam, we use Cloudflare Turnstile. Turnstile analyzes requests to distinguish human visitors from bots without using tracking cookies.</p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold tracking-[-0.015em] text-white mb-3">4. Data Sharing and Disclosure</h2>
+          <p>We only share information with your consent, to comply with applicable laws, to deliver contracted services, or to fulfill legal obligations. We do not sell or rent your personal data to third parties.</p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold tracking-[-0.015em] text-white mb-3">5. Data Security</h2>
+          <p>We implement appropriate technical and organizational safeguards designed to protect personal information we process. No internet transmission can be guaranteed 100% secure, so please avoid sending sensitive credentials over general inquiry forms.</p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold tracking-[-0.015em] text-white mb-3">6. Contact Us</h2>
+          <p class="mb-4">
+            Questions about this notice can be emailed to <a href="mailto:hello@techseed.lk" class="text-blue-400 hover:text-blue-300 underline underline-offset-4 font-medium">hello@techseed.lk</a> or mailed to:
+          </p>
+          <address class="not-italic rounded-xl border border-white/10 bg-[#111111] p-5 inline-block text-sm text-zinc-300">
+            <strong class="text-white">TechSeed Lanka</strong><br />
+            109B, Hanwella Road,<br />
+            Pallegama, Pepiliyawela,<br />
+            Western Province, Sri Lanka. 11741
+          </address>
+        </section>
+
+        <div class="pt-8 border-t border-white/10 font-mono text-xs text-text-muted">
+          <p>Last updated: December 23, 2026</p>
+        </div>
+      </div>
+    </article>
+  </section>
+</Layout>
