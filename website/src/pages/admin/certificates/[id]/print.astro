@@ -209,9 +209,13 @@ const hasNamedSignatory = Boolean(cert?.signatoryName && cert.signatoryName.trim
     .qr-url { font-family: var(--font-mono); font-size: 7.3px; color: var(--blue); margin-bottom: 3px; }
     .qr-note { font-size: 7.5px; line-height: 1.28; color: #475569; max-width: 142px; }
 
+    .security-tag {
+      margin-top: 3.5mm; font-family: var(--font-mono); font-size: 6.9px; font-weight: 600;
+      letter-spacing: 0.04em; color: #334155; text-align: center;
+      padding-top: 2.5mm; border-top: 1px solid #e2e8f0;
+    }
     .disclaimer {
-      margin-top: 4mm; font-size: 6.75px; line-height: 1.38; color: #64748b; text-align: center;
-      padding-top: 3mm; border-top: 1px solid #f1f5f9;
+      margin-top: 1.8mm; font-size: 6.65px; line-height: 1.36; color: #64748b; text-align: center;
     }
 
     @page { size: A4 portrait; margin: 0; }
@@ -393,6 +397,9 @@ const hasNamedSignatory = Boolean(cert?.signatoryName && cert.signatoryName.trim
                 </div>
               </div>
 
+              <div class="security-tag">
+                PDPA-Aligned Architecture (Sri Lanka Act No. 9 of 2022) &nbsp;·&nbsp; Encrypted TLS &amp; RBAC &nbsp;·&nbsp; Immutable Audit Trails &nbsp;·&nbsp; Isolated Client Data
+              </div>
               <div class="disclaimer">
                 <strong>Attestation Scope Notice:</strong> This credential confirms active software licensing and digital
                 operational capability on the TechSeed platform as of the issue date, subject to ongoing live status

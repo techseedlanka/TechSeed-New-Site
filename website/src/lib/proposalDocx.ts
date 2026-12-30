@@ -1096,7 +1096,58 @@ export async function generateProposalPackDocx(cert: CertificateRecord): Promise
     );
   }
 
-  page3Children.push(new Paragraph({ spacing: { before: 170, after: 0 }, text: '' }));
+  page3Children.push(new Paragraph({ spacing: { before: 120, after: 0 }, text: '' }));
+
+  // Compact Security & Regulatory Alignment Strip
+  page3Children.push(
+    new Table({
+      width: { size: 100, type: WidthType.PERCENTAGE },
+      borders: {
+        top: { style: BorderStyle.SINGLE, size: 6, color: C.borderMid },
+        bottom: { style: BorderStyle.SINGLE, size: 6, color: C.borderMid },
+        left: { style: BorderStyle.SINGLE, size: 6, color: C.borderMid },
+        right: { style: BorderStyle.SINGLE, size: 6, color: C.borderMid },
+        insideHorizontal: NO_BORDER,
+        insideVertical: { style: BorderStyle.SINGLE, size: 4, color: C.borderLight },
+      },
+      rows: [
+        new TableRow({
+          children: [
+            ['PDPA-ALIGNED', 'SL Act No. 9 of 2022'],
+            ['ENCRYPTED & RBAC', 'TLS + Role Scoping'],
+            ['IMMUTABLE AUDITS', 'User + Timestamp Logs'],
+            ['ISOLATED DATA', 'Client-Owned + Backups'],
+          ].map(
+            ([title, sub]) =>
+              new TableCell({
+                width: { size: 25, type: WidthType.PERCENTAGE },
+                shading: { type: ShadingType.CLEAR, color: 'auto', fill: C.lightBg },
+                margins: { top: 65, bottom: 65, left: 90, right: 90 },
+                verticalAlign: VerticalAlign.CENTER,
+                children: [
+                  new Paragraph({
+                    alignment: AlignmentType.CENTER,
+                    spacing: { before: 0, after: 14 },
+                    children: [
+                      new TextRun({ text: title, bold: true, color: C.navy, size: 13, font: MONO }),
+                    ],
+                  }),
+                  new Paragraph({
+                    alignment: AlignmentType.CENTER,
+                    spacing: { before: 0, after: 0 },
+                    children: [
+                      new TextRun({ text: sub, color: C.muted, size: 12, font: FONT }),
+                    ],
+                  }),
+                ],
+              })
+          ),
+        }),
+      ],
+    })
+  );
+
+  page3Children.push(new Paragraph({ spacing: { before: 120, after: 0 }, text: '' }));
 
   // TechSeed Lanka Credentials Footer Card
   page3Children.push(
