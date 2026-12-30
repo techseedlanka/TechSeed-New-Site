@@ -46,6 +46,8 @@ export interface CertificateRecord {
   source?: 'mysql' | 'json';
 }
 
+export const COMPANY_LEGAL_NAME = 'TechSeed Lanka (Pvt) Ltd';
+export const COMPANY_REG_NO = 'PV 00216836';
 export const STANDARD_CAPABILITIES: StandardCapabilityDef[] = standardCapabilitiesJson;
 
 export function emptyCapabilitiesMap(): Record<string, CapabilityState> {
@@ -169,7 +171,7 @@ function rowToRecord(row: CertRow): CertificateRecord {
     status,
     issuedDate: row.issued_date,
     validUntil: row.valid_until,
-    signatoryName: row.signatory_name || 'Authorized Signatory',
+    signatoryName: (row.signatory_name ?? '').trim(),
     signatoryTitle: row.signatory_title || 'Director — TechSeed Lanka (Pvt) Ltd',
     customNote: row.custom_note || null,
     capabilities,
@@ -345,7 +347,7 @@ export async function upsertCertificate(input: UpsertCertificateInput): Promise<
       input.status,
       input.issuedDate.trim(),
       input.validUntil.trim(),
-      input.signatoryName.trim() || 'Authorized Signatory',
+      input.signatoryName.trim(),
       input.signatoryTitle.trim() || 'Director — TechSeed Lanka (Pvt) Ltd',
       input.customNote?.trim() || null,
       JSON.stringify(input.capabilities),

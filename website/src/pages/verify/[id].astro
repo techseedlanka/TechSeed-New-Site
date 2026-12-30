@@ -1,6 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import {
+  COMPANY_LEGAL_NAME,
+  COMPANY_REG_NO,
   computeEffectiveStatus,
   getCertificateById,
   resolveCapabilities,
@@ -256,10 +258,17 @@ const pageDescription = cert
 
           <!-- Scope & Attestation Disclaimer -->
           <div class="p-4 sm:p-5 rounded-xl bg-white/[0.02] border border-white/[0.08] text-xs text-zinc-400 leading-relaxed">
-            <strong class="text-zinc-200">Scope of Verification:</strong> TechSeed Lanka (Pvt) Ltd verifies active
-            software licensing, configured module scope, and credential validity status at the time of inspection.
-            Issued by <span class="text-zinc-300">{cert.signatoryName}</span> ({cert.signatoryTitle}). This record
-            does not replace physical site audits, statutory security licenses, or commercial service-level agreements.
+            <strong class="text-zinc-200">Scope of Verification:</strong> {COMPANY_LEGAL_NAME} (Reg. No:{' '}
+            <span class="font-mono text-zinc-300">{COMPANY_REG_NO}</span>) verifies active software licensing,
+            configured module scope, and credential validity status at the time of inspection.{' '}
+            {cert.signatoryName?.trim() ? (
+              <>
+                Issued by <span class="text-zinc-300">{cert.signatoryName.trim()}</span> ({cert.signatoryTitle}).
+              </>
+            ) : (
+              <>Electronically issued credential — valid without manual signature.</>
+            )}{' '}
+            This record does not replace physical site audits, statutory security licenses, or commercial service-level agreements.
           </div>
 
           <!-- Subtle B2B CTA -->

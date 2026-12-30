@@ -140,29 +140,32 @@ const customCapabilitiesJson = JSON.stringify(initial.customCapabilities ?? []);
 
       <div>
         <label for="f-sig-name" class="block text-xs font-medium text-zinc-300 mb-1.5">
-          Signatory Name *
+          Signatory Name (Optional)
         </label>
         <input
           id="f-sig-name"
           name="signatoryName"
           type="text"
-          required
           value={initial.signatoryName}
-          class="w-full min-h-[44px] px-3.5 rounded-lg bg-[#0A0A0A] border border-white/15 text-white text-sm focus:outline-none focus:border-[#2563EB]"
+          placeholder="Leave blank for Digital Issuing Authority block"
+          class="w-full min-h-[44px] px-3.5 rounded-lg bg-[#0A0A0A] border border-white/15 text-white placeholder:text-zinc-500 text-sm focus:outline-none focus:border-[#2563EB]"
         />
+        <p class="text-[11px] text-zinc-500 mt-1">
+          Leave blank to display TechSeed Lanka (Pvt) Ltd (Reg. No: PV 00216836) as an electronically verified credential. Enter a name to show a named authority above the divider.
+        </p>
       </div>
 
       <div>
         <label for="f-sig-title" class="block text-xs font-medium text-zinc-300 mb-1.5">
-          Signatory Title *
+          Signatory Title (Optional)
         </label>
         <input
           id="f-sig-title"
           name="signatoryTitle"
           type="text"
-          required
           value={initial.signatoryTitle}
-          class="w-full min-h-[44px] px-3.5 rounded-lg bg-[#0A0A0A] border border-white/15 text-white text-sm focus:outline-none focus:border-[#2563EB]"
+          placeholder="Director — TechSeed Lanka (Pvt) Ltd"
+          class="w-full min-h-[44px] px-3.5 rounded-lg bg-[#0A0A0A] border border-white/15 text-white placeholder:text-zinc-500 text-sm focus:outline-none focus:border-[#2563EB]"
         />
       </div>
 

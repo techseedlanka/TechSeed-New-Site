@@ -83,7 +83,7 @@ const certificatesCollection = defineCollection({
       status: z.enum(['active', 'expired', 'revoked']).default('active'),
       issuedDate: z.string(),
       validUntil: z.string(),
-      signatoryName: z.string().default('Authorized Signatory'),
+      signatoryName: z.string().default(''),
       signatoryTitle: z.string().default('Director — TechSeed Lanka (Pvt) Ltd'),
       customNote: z.string().optional(),
       capabilities: z.object({

@@ -19,6 +19,8 @@ import {
   WidthType,
 } from 'docx';
 import {
+  COMPANY_LEGAL_NAME,
+  COMPANY_REG_NO,
   resolveCapabilities,
   type CertificateRecord,
   type ResolvedCapability,
@@ -1120,9 +1122,15 @@ export async function generateProposalPackDocx(cert: CertificateRecord): Promise
                   ],
                 }),
                 new Paragraph({
+                  spacing: { before: 0, after: 18 },
+                  children: [
+                    new TextRun({ text: COMPANY_LEGAL_NAME, bold: true, color: C.white, size: 24, font: FONT }),
+                  ],
+                }),
+                new Paragraph({
                   spacing: { before: 0, after: 45 },
                   children: [
-                    new TextRun({ text: 'TechSeed Lanka (Pvt) Ltd', bold: true, color: C.white, size: 24, font: FONT }),
+                    new TextRun({ text: `Company Reg. No: ${COMPANY_REG_NO}  ·  Sri Lanka`, color: '94A3B8', size: 13, font: MONO }),
                   ],
                 }),
                 new Paragraph({
@@ -1197,7 +1205,9 @@ export async function generateProposalPackDocx(cert: CertificateRecord): Promise
       children: [
         new TextRun({ text: 'Attestation Scope Notice: ', bold: true, color: C.muted, size: 13, font: FONT }),
         new TextRun({
-          text: `Issued under credential ${cert.certificateId} (${cert.issuedDate} to ${cert.validUntil}) by ${cert.signatoryName}, ${cert.signatoryTitle}. TechSeed Lanka verifies active software licensing and digital operational capability as of inspection time and does not certify physical guarding performance, statutory personnel licensing, or assume third-party service liability.`,
+          text: cert.signatoryName.trim()
+          ? `Issued under credential ${cert.certificateId} (${cert.issuedDate} to ${cert.validUntil}) by ${cert.signatoryName.trim()} (${cert.signatoryTitle}), ${COMPANY_LEGAL_NAME} (Reg. No: ${COMPANY_REG_NO}). TechSeed Lanka verifies active software licensing and digital operational capability as of inspection time and does not certify physical guarding performance, statutory personnel licensing, or assume third-party service liability.`
+          : `Issued electronically under credential ${cert.certificateId} (${cert.issuedDate} to ${cert.validUntil}) by ${COMPANY_LEGAL_NAME} (Reg. No: ${COMPANY_REG_NO}). TechSeed Lanka verifies active software licensing and digital operational capability as of inspection time and does not certify physical guarding performance, statutory personnel licensing, or assume third-party service liability.`,
           color: C.muted,
           size: 13,
           font: FONT,

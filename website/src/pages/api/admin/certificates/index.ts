@@ -111,7 +111,7 @@ export const POST: APIRoute = async ({ cookies, request }) => {
       status = sanitizeStatus(form.get('status'));
       issuedDate = String(form.get('issuedDate') ?? '').trim();
       validUntil = String(form.get('validUntil') ?? '').trim();
-      signatoryName = String(form.get('signatoryName') ?? '').trim() || 'Authorized Signatory';
+      signatoryName = String(form.get('signatoryName') ?? '').trim();
       signatoryTitle =
         String(form.get('signatoryTitle') ?? '').trim() || 'Director — TechSeed Lanka (Pvt) Ltd';
       const noteRaw = String(form.get('customNote') ?? '').trim();
@@ -173,7 +173,7 @@ export const POST: APIRoute = async ({ cookies, request }) => {
       status = sanitizeStatus(body?.status);
       issuedDate = String(body?.issuedDate ?? '').trim();
       validUntil = String(body?.validUntil ?? '').trim();
-      signatoryName = String(body?.signatoryName ?? '').trim() || 'Authorized Signatory';
+      signatoryName = String(body?.signatoryName ?? '').trim();
       signatoryTitle =
         String(body?.signatoryTitle ?? '').trim() || 'Director — TechSeed Lanka (Pvt) Ltd';
       customNote = typeof body?.customNote === 'string' && body.customNote.trim() ? body.customNote.trim() : null;

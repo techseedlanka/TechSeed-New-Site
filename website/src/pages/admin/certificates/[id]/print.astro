@@ -1,7 +1,12 @@
 ---
 import QRCode from 'qrcode';
 import { getAdminSession } from '../../../../lib/adminAuth';
-import { getCertificateById, resolveCapabilities } from '../../../../lib/certificates';
+import {
+  COMPANY_LEGAL_NAME,
+  COMPANY_REG_NO,
+  getCertificateById,
+  resolveCapabilities,
+} from '../../../../lib/certificates';
 
 if (!getAdminSession(Astro.cookies)) {
   return Astro.redirect('/admin/login');
@@ -28,6 +33,7 @@ const qrSvg = cert
 const { active, upcoming } = cert ? resolveCapabilities(cert) : { active: [], upcoming: [] };
 const isDense = active.length >= 8 || (active.length >= 6 && upcoming.length >= 3);
 const year = (cert?.issuedDate || '2026').slice(0, 4);
+const hasNamedSignatory = Boolean(cert?.signatoryName && cert.signatoryName.trim().length > 0);
 ---
 
 <!doctype html>
@@ -181,11 +187,16 @@ const year = (cert?.issuedDate || '2026').slice(0, 4);
       margin-top: auto; padding-top: 5.5mm; border-top: 1.5px solid #e2e8f0;
       display: flex; align-items: flex-end; justify-content: space-between; gap: 14px;
     }
-    .sig-block { flex: 1; }
-    .sig-line { width: 64mm; border-bottom: 1.5px solid var(--navy); height: 13mm; display: flex; align-items: flex-end; padding-bottom: 3px; margin-bottom: 5px; }
-    .sig-script { font-family: Georgia, serif; font-style: italic; font-size: 18px; color: #1e3a8a; opacity: 0.8; }
-    .sig-name { font-size: 10.2px; font-weight: 700; color: var(--navy); margin: 0; }
-    .sig-title { font-size: 8.8px; color: var(--muted); margin: 1px 0 8px; }
+    .sig-block { flex: 1; min-width: 0; }
+    .authority-eyebrow { font-family: var(--font-mono); font-size: 7.2px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); margin: 0 0 5px; }
+    .authority-brand { display: flex; align-items: center; gap: 7px; margin: 0 0 2px; }
+    .authority-brand svg { width: 26px; height: 13px; fill: var(--navy); flex-shrink: 0; }
+    .authority-brand strong { font-family: var(--font-display); font-size: 12px; font-weight: 800; color: var(--navy); letter-spacing: -0.01em; }
+    .authority-reg { font-family: var(--font-mono); font-size: 8px; color: #475569; margin: 0 0 5px; }
+    .authority-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 7.6px; font-weight: 600; color: #047857; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 4px; padding: 2px 7px; margin: 0 0 10px; }
+    .named-sig-name { font-family: var(--font-display); font-size: 13px; font-weight: 800; color: var(--navy); width: 66mm; border-bottom: 1.5px solid var(--navy); padding-bottom: 4px; margin: 0 0 5px; letter-spacing: -0.01em; }
+    .named-sig-title { font-size: 9px; font-weight: 600; color: var(--slate); margin: 0 0 2px; }
+    .named-sig-reg { font-family: var(--font-mono); font-size: 7.8px; color: var(--muted); margin: 0 0 10px; }
     .dates { display: flex; gap: 18px; }
     .dates span { display: block; font-family: var(--font-mono); font-size: 7.2px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
     .dates strong { display: block; font-family: var(--font-mono); font-size: 9.6px; font-weight: 600; color: var(--navy); margin-top: 1px; }
@@ -338,11 +349,27 @@ const year = (cert?.issuedDate || '2026').slice(0, 4);
 
               <div class="footer">
                 <div class="sig-block">
-                  <div class="sig-line">
-                    <span class="sig-script">{cert.signatoryName}</span>
-                  </div>
-                  <p class="sig-name">{cert.signatoryName}</p>
-                  <p class="sig-title">{cert.signatoryTitle}</p>
+                  {hasNamedSignatory ? (
+                    <>
+                      <p class="authority-eyebrow">Issued &amp; Authorized By</p>
+                      <p class="named-sig-name">{cert.signatoryName.trim()}</p>
+                      <p class="named-sig-title">{cert.signatoryTitle}</p>
+                      <p class="named-sig-reg">{COMPANY_LEGAL_NAME} · Reg. No: {COMPANY_REG_NO}</p>
+                    </>
+                  ) : (
+                    <>
+                      <p class="authority-eyebrow">Issued &amp; Digitally Verified By</p>
+                      <div class="authority-brand">
+                        <svg viewBox="0 0 382.27 196.86" aria-hidden="true">
+                          <path d="M111.3,27.79c-27.74-5.6-51.62,10.28-53.46,11.54-3.11,2.13-25.46,18-30.39,47.55-5.09,30.54,10.46,63.35,37.71,77.38,23,11.87,46.17,6,51.77,4.5,16.24-4.38,29.9-17.24,56.55-42.77,21.63-20.72,40.24-40.52,40.24-40.52C233,65,247.7,47.7,265.49,45.52a65.83,65.83,0,0,1,20.82,1.12,57.74,57.74,0,0,1,14.92,5.91,95.81,95.81,0,0,0-25.33,11c-4.56,2.83-9,6.14-16.32,12.67a281.26,281.26,0,0,0-26.16,26.73s-15,17.61-40,41.83c-28.51,27.68-44.23,42.57-69.78,49.05a99.84,99.84,0,0,1-37.14,2.25c-10.48-1.35-42.2-7.17-65.28-36C-3.67,128.87-.18,93.74.63,87,4.49,54.76,24.47,24.34,55,9.78c29.29-13.95,56.85-7.86,67-5.62a105.64,105.64,0,0,1,36.58,17.72c3.53,2.66,10.14,8.08,11.82,16.32.88,4.33-.18,6.59-.56,7.32-2.25,4.24-8,5.65-11.82,5.62-8.45,0-11.9-7.11-21.67-13.78C127,31,118,29.13,111.3,27.79Z" />
+                          <path d="M272.19,169.27c27.83,5.11,51.44-11.18,53.25-12.47,3.08-2.19,25.15-18.43,29.56-48.07C359.56,78.1,343.43,45.57,316,32c-23.26-11.47-46.27-5.2-51.84-3.6-16.17,4.66-29.6,17.75-55.8,43.75-21.27,21.1-39.53,41.21-39.53,41.21-18.91,20.84-33.31,38.36-51.06,40.85a65.71,65.71,0,0,1-20.84-.76,57.39,57.39,0,0,1-15-5.64A95.82,95.82,0,0,0,107,136.41c4.51-2.9,8.93-6.29,16.1-12.94a282,282,0,0,0,25.7-27.19S163.49,78.41,188,53.76c28-28.17,43.48-43.33,68.91-50.26A100,100,0,0,1,294,.6c10.51,1.17,42.32,6.43,65.9,34.87,25.47,30.73,22.6,65.92,21.91,72.69-3.3,32.28-22.75,63.05-53.05,78.13-29,14.46-56.7,8.85-66.85,6.8A105.87,105.87,0,0,1,225,176c-3.57-2.59-10.28-7.9-12.1-16.11-1-4.31.07-6.59.44-7.32,2.18-4.29,7.9-5.79,11.72-5.84,8.44-.1,12,6.91,21.9,13.41C256.47,166.38,265.52,168,272.19,169.27Z" />
+                        </svg>
+                        <strong>{COMPANY_LEGAL_NAME}</strong>
+                      </div>
+                      <p class="authority-reg">Company Reg. No: {COMPANY_REG_NO} · Sri Lanka</p>
+                      <p class="authority-badge">✓ Electronically issued — valid without manual signature</p>
+                    </>
+                  )}
                   <div class="dates">
                     <div>
                       <span>Issued Date</span>
