@@ -517,34 +517,77 @@ const customCapabilitiesJson = JSON.stringify(initial.customCapabilities ?? []);
         saveBtn.disabled = true;
         saveBtn.textContent = 'Saving…';
 
-        const fd = new FormData(form);
-        fd.set('capabilities', JSON.stringify(caps));
-        fd.set(
-          'customCapabilities',
-          JSON.stringify(customCaps.filter((c) => c.name.trim().length > 0))
-        );
-        if (removeCb?.checked) fd.set('removeLogo', 'true');
+        const resetBtn = () => {
+          saveBtn.disabled = false;
+          saveBtn.textContent =
+            form.dataset.mode === 'new' ? 'Issue Certificate & Activate QR' : 'Save Changes';
+        };
+
+        const showError = (msg: string) => {
+          errBox.textContent = msg;
+          errBox.classList.remove('hidden');
+          resetBtn();
+          errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        };
 
         try {
+          const fd = new FormData(form);
+          let clientLogoDataUrl: string | undefined;
+          const logoFile = logoInput?.files?.[0];
+          if (logoFile && logoFile.size > 0) {
+            if (logoFile.size > 3 * 1024 * 1024) {
+              showError('Logo image must be 3 MB or smaller.');
+              return;
+            }
+            clientLogoDataUrl = await new Promise<string>((resolve, reject) => {
+              const reader = new FileReader();
+              reader.onload = () => resolve(String(reader.result || ''));
+              reader.onerror = () => reject(new Error('Could not read logo file.'));
+              reader.readAsDataURL(logoFile);
+            });
+          }
+
+          const payload = {
+            certificateId: String(fd.get('certificateId') ?? ''),
+            clientName: String(fd.get('clientName') ?? ''),
+            industry: String(fd.get('industry') ?? ''),
+            tier: String(fd.get('tier') ?? ''),
+            status: String(fd.get('status') ?? ''),
+            issuedDate: String(fd.get('issuedDate') ?? ''),
+            validUntil: String(fd.get('validUntil') ?? ''),
+            signatoryName: String(fd.get('signatoryName') ?? ''),
+            signatoryTitle: String(fd.get('signatoryTitle') ?? ''),
+            customNote: String(fd.get('customNote') ?? ''),
+            capabilities: caps,
+            customCapabilities: customCaps.filter((c) => c.name.trim().length > 0),
+            removeLogo: Boolean(removeCb?.checked),
+            ...(clientLogoDataUrl ? { clientLogoDataUrl } : {}),
+          };
+
           const res = await fetch('/api/admin/certificates', {
             method: 'POST',
-            body: fd,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
           });
-          const data = await res.json();
-          if (!res.ok || !data?.ok) {
-            errBox.textContent = data?.error || 'Failed to save certificate.';
-            errBox.classList.remove('hidden');
-            saveBtn.disabled = false;
-            saveBtn.textContent = form.dataset.mode === 'new' ? 'Issue Certificate & Activate QR' : 'Save Changes';
-            errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            return;
+
+          const isJson = res.headers.get('content-type')?.includes('application/json');
+          if (isJson) {
+            const data = await res.json();
+            if (!res.ok || !data?.ok) {
+              showError(data?.error || `Failed to save certificate (HTTP ${res.status}).`);
+              return;
+            }
+            window.location.href = `/admin/certificates?saved=${encodeURIComponent(data.certificateId)}`;
+          } else {
+            const text = (await res.text()).replace(/<[^>]*>/g, '').trim().slice(0, 140);
+            showError(
+              `Server returned HTTP ${res.status}${text ? `: ${text}` : '. Please check server logs.'}`
+            );
           }
-          window.location.href = `/admin/certificates?saved=${encodeURIComponent(data.certificateId)}`;
-        } catch {
-          errBox.textContent = 'Network error while saving.';
-          errBox.classList.remove('hidden');
-          saveBtn.disabled = false;
-          saveBtn.textContent = form.dataset.mode === 'new' ? 'Issue Certificate & Activate QR' : 'Save Changes';
+        } catch (err) {
+          showError(
+            err instanceof Error ? err.message : 'Network error while saving.'
+          );
         }
       },
       { signal }

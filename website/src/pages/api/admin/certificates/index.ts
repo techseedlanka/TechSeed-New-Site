@@ -179,7 +179,28 @@ export const POST: APIRoute = async ({ cookies, request }) => {
       customNote = typeof body?.customNote === 'string' && body.customNote.trim() ? body.customNote.trim() : null;
       capabilities = sanitizeCapabilities(body?.capabilities);
       customCapabilities = sanitizeCustomCapabilities(body?.customCapabilities);
-      if (body?.removeLogo === true) {
+      if (typeof body?.clientLogoDataUrl === 'string' && body.clientLogoDataUrl.startsWith('data:image/')) {
+        const match = body.clientLogoDataUrl.match(/^data:(image\/(?:png|jpeg|jpg|webp));base64,([A-Za-z0-9+/=\s]+)$/);
+        if (!match) {
+          return new Response(
+            JSON.stringify({ ok: false, error: 'Logo must be a valid PNG, JPG, or WebP image.' }),
+            { status: 400, headers: { 'Content-Type': 'application/json' } }
+          );
+        }
+        const rawBuf = Buffer.from(match[2], 'base64');
+        if (rawBuf.length > 4 * 1024 * 1024) {
+          return new Response(
+            JSON.stringify({ ok: false, error: 'Logo image must be 4 MB or smaller.' }),
+            { status: 400, headers: { 'Content-Type': 'application/json' } }
+          );
+        }
+        const optimized = await sharp(rawBuf)
+          .resize({ width: 360, height: 140, fit: 'inside', withoutEnlargement: true })
+          .png({ compressionLevel: 9 })
+          .toBuffer();
+        clientLogoBase64 = `data:image/png;base64,${optimized.toString('base64')}`;
+        preserveExistingLogo = false;
+      } else if (body?.removeLogo === true) {
         clientLogoBase64 = null;
         preserveExistingLogo = false;
       }

@@ -8,6 +8,9 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://techseed.lk',
   output: 'server',
+  security: {
+    checkOrigin: false
+  },
   adapter: node({
     mode: 'standalone'
   }),
