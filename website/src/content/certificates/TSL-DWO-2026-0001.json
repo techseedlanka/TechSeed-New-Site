@@ -1,0 +1,32 @@
+{
+  "certificateId": "TSL-DWO-2026-0001",
+  "clientName": "Sentinel Guard Security Services (Pvt) Ltd",
+  "industry": "Security & Guarding Services",
+  "tier": "Operations Verified",
+  "status": "active",
+  "issuedDate": "2026-12-30",
+  "validUntil": "2027-12-30",
+  "signatoryName": "Authorized Signatory",
+  "signatoryTitle": "Director — TechSeed Lanka (Pvt) Ltd",
+  "customNote": "Phase 1 live deployment — Selected modules scheduled for future rollout",
+  "capabilities": {
+    "attendance": "active",
+    "vo_audits": "active",
+    "approval_lock": "active",
+    "ho_dashboard": "active",
+    "biometric_sync": "active",
+    "payroll": "active",
+    "pointguard": "upcoming",
+    "supplymaster": "excluded",
+    "wialon": "excluded",
+    "client_portal": "upcoming"
+  },
+  "customCapabilities": [
+    {
+      "name": "24/7 WhatsApp Escalation Alerts",
+      "tag": "Custom",
+      "desc": "Automated instant notifications to duty managers for unfilled posts and missed inspections.",
+      "status": "active"
+    }
+  ]
+}

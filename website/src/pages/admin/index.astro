@@ -1,0 +1,6 @@
+---
+import { getAdminSession } from '../../lib/adminAuth';
+
+const session = getAdminSession(Astro.cookies);
+return Astro.redirect(session ? '/admin/certificates' : '/admin/login');
+---

@@ -5,6 +5,7 @@ export interface Props {
   image?: string;
   type?: 'website' | 'article' | 'profile';
   aeoSummary?: string; // High-density Answer Engine Optimization summary
+  noindex?: boolean;
 }
 
 const {
@@ -13,6 +14,7 @@ const {
   image = '/og-image.png',
   type = 'website',
   aeoSummary,
+  noindex = false,
 } = Astro.props;
 
 const siteUrl = Astro.site || new URL('https://techseed.lk');
@@ -75,7 +77,7 @@ const schemas = [organizationSchema, webSiteSchema, webPageSchema];
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta name="theme-color" content="#0A0A0A" />
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1"} />
 <meta name="generator" content={Astro.generator} />
 
 <!-- Favicons & App Icons -->

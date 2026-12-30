@@ -14,9 +14,10 @@ export interface Props {
   type?: 'website' | 'article' | 'profile';
   aeoSummary?: string;
   headerStyle?: 'transparent' | 'solid';
+  noindex?: boolean;
 }
 
-const { title, description, image, type, aeoSummary, headerStyle = 'transparent' } = Astro.props;
+const { title, description, image, type, aeoSummary, headerStyle = 'transparent', noindex = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -28,7 +29,8 @@ const { title, description, image, type, aeoSummary, headerStyle = 'transparent'
       description={description} 
       image={image} 
       type={type} 
-      aeoSummary={aeoSummary} 
+      aeoSummary={aeoSummary}
+      noindex={noindex}
     />
   </head>
   <body class="bg-background text-foreground min-h-screen flex flex-col antialiased selection:bg-primary-light selection:text-white overflow-x-hidden">

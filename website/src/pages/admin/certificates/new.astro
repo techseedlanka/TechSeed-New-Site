@@ -1,0 +1,65 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import CertificateForm from '../../../components/CertificateForm.astro';
+import { getAdminSession } from '../../../lib/adminAuth';
+import { getNextCertificateId, type CertificateRecord } from '../../../lib/certificates';
+import { isDbConfigured } from '../../../lib/db';
+
+if (!getAdminSession(Astro.cookies)) {
+  return Astro.redirect('/admin/login');
+}
+
+const nextId = await getNextCertificateId();
+const today = new Date();
+const issuedDate = today.toISOString().slice(0, 10);
+const nextYear = new Date(today);
+nextYear.setFullYear(nextYear.getFullYear() + 1);
+const validUntil = nextYear.toISOString().slice(0, 10);
+
+const initial: CertificateRecord = {
+  certificateId: nextId,
+  clientName: '',
+  industry: 'Security & Guarding Services',
+  tier: 'Operations Verified',
+  status: 'active',
+  issuedDate,
+  validUntil,
+  signatoryName: 'Authorized Signatory',
+  signatoryTitle: 'Director — TechSeed Lanka (Pvt) Ltd',
+  customNote: '',
+  capabilities: {
+    attendance: 'active',
+    vo_audits: 'active',
+    approval_lock: 'active',
+    ho_dashboard: 'active',
+    biometric_sync: 'excluded',
+    payroll: 'excluded',
+    pointguard: 'excluded',
+    supplymaster: 'excluded',
+    wialon: 'excluded',
+    client_portal: 'excluded',
+  },
+  customCapabilities: [],
+  clientLogoBase64: null,
+};
+---
+
+<Layout title="Issue New Certificate" description="Create a new TechSeed Verified certificate." headerStyle="solid" noindex={true}>
+  <section class="bg-[#0A0A0A] pt-28 pb-20 lg:pt-32 lg:pb-24 min-h-[82vh]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-6">
+        <a href="/admin/certificates" class="text-sm text-zinc-400 hover:text-white transition-colors">
+          ← Back to Certificates
+        </a>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-white mt-3">
+          Issue New Certificate
+        </h1>
+        <p class="text-sm text-zinc-400 mt-1">
+          Auto-suggested serial: <code class="font-mono text-[#93C5FD]">{nextId}</code>
+        </p>
+      </div>
+
+      <CertificateForm mode="new" initial={initial} usingDb={isDbConfigured()} />
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,154 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getAdminSession, isAdminConfigured } from '../../lib/adminAuth';
+
+if (getAdminSession(Astro.cookies)) {
+  return Astro.redirect('/admin/certificates');
+}
+
+const configured = isAdminConfigured();
+---
+
+<Layout
+  title="Admin Sign In"
+  description="TechSeed Lanka Certificate Registry Admin Console."
+  headerStyle="solid"
+  noindex={true}
+>
+  <section class="relative bg-[#0A0A0A] pt-28 pb-20 lg:pt-36 lg:pb-28 min-h-[78vh] flex items-center">
+    <div
+      class="pointer-events-none absolute inset-x-0 top-0 h-[360px] bg-[radial-gradient(ellipse_65%_55%_at_50%_0%,rgba(37,99,235,0.16),transparent_70%)]"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative w-full max-w-md mx-auto px-4 sm:px-6">
+      <div class="bg-[#0F1014] border border-white/10 rounded-xl p-7 sm:p-8 shadow-2xl shadow-black/50">
+        <div class="mb-7">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#60A5FA] mb-2">
+            Internal Console
+          </p>
+          <h1 class="text-2xl font-bold tracking-[-0.025em] text-white">
+            TechSeed Admin
+          </h1>
+          <p class="text-sm text-zinc-400 mt-1.5">
+            Sign in to issue certificates, upload client logos, and generate proposal packs.
+          </p>
+        </div>
+
+        {!configured && (
+          <div class="mb-5 p-3.5 rounded-lg bg-amber-500/10 border border-amber-500/35 text-xs text-amber-200 leading-relaxed">
+            <strong class="block font-mono uppercase tracking-wider text-amber-300 mb-1">Setup Required</strong>
+            Set <code class="font-mono">ADMIN_EMAIL</code>, <code class="font-mono">ADMIN_PASSWORD_HASH</code>, and{' '}
+            <code class="font-mono">ADMIN_SESSION_SECRET</code> in your environment variables. Run{' '}
+            <code class="font-mono">node website/scripts/hash-admin-password.mjs "YourPassword"</code> to generate them.
+          </div>
+        )}
+
+        <div
+          id="login-error"
+          role="alert"
+          class="hidden mb-5 p-3 rounded-lg bg-red-500/10 border border-red-500/35 text-xs text-red-300"
+        ></div>
+
+        <form id="admin-login-form" class="space-y-4">
+          <div>
+            <label for="admin-email" class="block text-xs font-medium text-zinc-300 mb-1.5">
+              Email Address
+            </label>
+            <input
+              id="admin-email"
+              name="email"
+              type="email"
+              required
+              autocomplete="username"
+              placeholder="admin@techseed.lk"
+              class="w-full min-h-[44px] px-3.5 rounded-lg bg-[#0A0A0A] border border-white/15 text-white placeholder:text-zinc-500 text-sm focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/30"
+            />
+          </div>
+
+          <div>
+            <label for="admin-password" class="block text-xs font-medium text-zinc-300 mb-1.5">
+              Password
+            </label>
+            <input
+              id="admin-password"
+              name="password"
+              type="password"
+              required
+              autocomplete="current-password"
+              placeholder="••••••••••••"
+              class="w-full min-h-[44px] px-3.5 rounded-lg bg-[#0A0A0A] border border-white/15 text-white placeholder:text-zinc-500 text-sm focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/30"
+            />
+          </div>
+
+          <button
+            id="login-submit-btn"
+            type="submit"
+            class="w-full min-h-[46px] rounded-lg bg-[#2563EB] hover:bg-[#3B82F6] text-white text-sm font-semibold transition-colors cursor-pointer disabled:opacity-60"
+          >
+            Sign In
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    let loginCtrl: AbortController | null = null;
+
+    function initAdminLogin() {
+      if (loginCtrl) loginCtrl.abort();
+      loginCtrl = new AbortController();
+
+      const form = document.getElementById('admin-login-form') as HTMLFormElement | null;
+      const errBox = document.getElementById('login-error') as HTMLDivElement | null;
+      const btn = document.getElementById('login-submit-btn') as HTMLButtonElement | null;
+      if (!form || !errBox || !btn) return;
+
+      form.addEventListener(
+        'submit',
+        async (e) => {
+          e.preventDefault();
+          errBox.classList.add('hidden');
+          btn.disabled = true;
+          btn.textContent = 'Signing in…';
+
+          const fd = new FormData(form);
+          try {
+            const res = await fetch('/api/admin/login', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                email: fd.get('email'),
+                password: fd.get('password'),
+              }),
+            });
+            const data = await res.json();
+            if (!res.ok || !data?.ok) {
+              errBox.textContent = data?.error || 'Sign-in failed.';
+              errBox.classList.remove('hidden');
+              btn.disabled = false;
+              btn.textContent = 'Sign In';
+              return;
+            }
+            window.location.href = '/admin/certificates';
+          } catch {
+            errBox.textContent = 'Network error. Please try again.';
+            errBox.classList.remove('hidden');
+            btn.disabled = false;
+            btn.textContent = 'Sign In';
+          }
+        },
+        { signal: loginCtrl.signal }
+      );
+    }
+
+    document.addEventListener('astro:page-load', initAdminLogin);
+    document.addEventListener('astro:before-swap', () => {
+      if (loginCtrl) {
+        loginCtrl.abort();
+        loginCtrl = null;
+      }
+    });
+  </script>
+</Layout>

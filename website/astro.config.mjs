@@ -13,7 +13,7 @@ export default defineConfig({
   }),
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/insights') && !page.includes('/api/')
+      filter: (page) => !page.includes('/insights') && !page.includes('/api/') && !page.includes('/verify/') && !page.includes('/admin')
     })
   ],
   vite: {

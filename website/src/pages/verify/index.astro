@@ -1,0 +1,179 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const queryId = Astro.url.searchParams.get('id')?.trim();
+if (queryId) {
+  const sanitized = queryId.replace(/[^a-zA-Z0-9_-]/g, '').toUpperCase();
+  if (sanitized) {
+    return Astro.redirect(`/verify/${encodeURIComponent(sanitized)}`);
+  }
+}
+---
+
+<Layout
+  title="Verify Certificate"
+  description="Verify the live status and deployed module scope of any TechSeed Verified Digital Workforce Operations certificate."
+  headerStyle="solid"
+  aeoSummary="Official TechSeed Lanka credential verification portal. Enter a certificate ID or scan its QR code to confirm live status, validity dates, and active versus scheduled software capabilities."
+>
+  <section class="relative bg-[#0A0A0A] pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden border-b border-white/10">
+    <!-- Subtle radial glow & grid -->
+    <div
+      class="pointer-events-none absolute inset-0 bg-grid-dark opacity-40"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_70%_55%_at_50%_0%,rgba(37,99,235,0.16),transparent_70%)]"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-300">
+          Live Credential Registry
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-white leading-[1.12] mb-5">
+        Verify a TechSeed<br class="hidden sm:inline" /> Credential
+      </h1>
+      <p class="text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto leading-relaxed mb-10">
+        Confirm the authenticity, validity period, and exact deployed module scope of any
+        <span class="text-zinc-200 font-medium">TechSeed Verified</span> certificate issued to a client organization.
+      </p>
+
+      <!-- Lookup Form Card -->
+      <div class="bg-[#0F1014] border border-white/10 rounded-xl p-5 sm:p-7 text-left shadow-2xl shadow-black/40">
+        <form id="verify-lookup-form" action="/verify" method="get" class="flex flex-col sm:flex-row gap-3">
+          <div class="flex-1">
+            <label for="certificate-id-input" class="sr-only">Certificate ID</label>
+            <input
+              id="certificate-id-input"
+              name="id"
+              type="text"
+              required
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Enter Certificate ID (e.g. TSL-DWO-2026-0001)"
+              class="w-full min-h-[48px] px-4 rounded-lg bg-[#0A0A0A] border border-white/15 text-white placeholder:text-zinc-500 font-mono text-sm tracking-wide uppercase focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/30 transition-colors"
+            />
+          </div>
+          <button
+            type="submit"
+            class="min-h-[48px] px-6 rounded-lg bg-[#2563EB] hover:bg-[#3B82F6] text-white text-sm font-semibold tracking-tight transition-colors inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA]"
+          >
+            <span>Verify Credential</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </form>
+        <p class="mt-3.5 text-xs text-zinc-500 flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-zinc-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+          </svg>
+          <span>You can also scan the QR code printed on the bottom-right corner of any official certificate.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- What This Credential Confirms -->
+  <section class="bg-[#0F1014] py-16 lg:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <p class="eyebrow-mono text-[#60A5FA] mb-2">Verification Standard</p>
+        <h2 class="text-2xl md:text-3xl font-bold tracking-[-0.02em] text-white">
+          What a TechSeed Verified credential confirms
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-[#111111] border border-white/10 rounded-xl p-6">
+          <div class="w-10 h-10 rounded-lg bg-white/[0.04] border border-white/10 flex items-center justify-center text-zinc-200 mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <h3 class="text-base font-semibold text-white mb-2">Live Registry Status</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            Instantly check whether a credential is currently <span class="text-zinc-200">Active</span>, <span class="text-zinc-200">Expired</span>, or <span class="text-zinc-200">Revoked</span> directly from our authoritative registry.
+          </p>
+        </div>
+
+        <div class="bg-[#111111] border border-white/10 rounded-xl p-6">
+          <div class="w-10 h-10 rounded-lg bg-white/[0.04] border border-white/10 flex items-center justify-center text-zinc-200 mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+            </svg>
+          </div>
+          <h3 class="text-base font-semibold text-white mb-2">Active vs. Planned Scope</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            Every record separates live, deployed capabilities from scheduled future enhancements — eliminating ambiguity during tender evaluations.
+          </p>
+        </div>
+
+        <div class="bg-[#111111] border border-white/10 rounded-xl p-6">
+          <div class="w-10 h-10 rounded-lg bg-white/[0.04] border border-white/10 flex items-center justify-center text-zinc-200 mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+          <h3 class="text-base font-semibold text-white mb-2">Tamper-Resistant Controls</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            Certificates link to our online registry so printed PDFs cannot be altered to claim expired validity or unlicensed software modules.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-8 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <p class="text-sm text-zinc-400">
+          Need assistance validating a tender document or requesting a formal confirmation letter?
+        </p>
+        <a
+          href="/contact"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-[#60A5FA] transition-colors shrink-0"
+        >
+          Contact TechSeed Lanka
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    let lookupController: AbortController | null = null;
+
+    function initVerifyLookup() {
+      if (lookupController) lookupController.abort();
+      lookupController = new AbortController();
+
+      const form = document.getElementById('verify-lookup-form') as HTMLFormElement | null;
+      const input = document.getElementById('certificate-id-input') as HTMLInputElement | null;
+      if (!form || !input) return;
+
+      form.addEventListener(
+        'submit',
+        (event) => {
+          event.preventDefault();
+          const cleaned = input.value.trim().replace(/[^a-zA-Z0-9_-]/g, '').toUpperCase();
+          if (!cleaned) {
+            input.focus();
+            return;
+          }
+          window.location.href = `/verify/${encodeURIComponent(cleaned)}`;
+        },
+        { signal: lookupController.signal }
+      );
+    }
+
+    document.addEventListener('astro:page-load', initVerifyLookup);
+    document.addEventListener('astro:before-swap', () => {
+      if (lookupController) {
+        lookupController.abort();
+        lookupController = null;
+      }
+    });
+  </script>
+</Layout>

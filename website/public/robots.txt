@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /api/admin
 
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 

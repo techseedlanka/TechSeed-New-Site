@@ -1,0 +1,564 @@
+---
+import { STANDARD_CAPABILITIES, type CertificateRecord } from '../lib/certificates';
+
+export interface Props {
+  mode: 'new' | 'edit';
+  initial: CertificateRecord;
+  usingDb: boolean;
+}
+
+const { mode, initial, usingDb } = Astro.props;
+const capabilitiesJson = JSON.stringify(initial.capabilities);
+const customCapabilitiesJson = JSON.stringify(initial.customCapabilities ?? []);
+---
+
+<form id="certificate-editor-form" class="space-y-6" data-mode={mode}>
+  {!usingDb && (
+    <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/35 text-xs text-amber-200 leading-relaxed">
+      <strong class="font-mono uppercase tracking-wider text-amber-300">MySQL Not Configured Yet: </strong>
+      You can preview the form layout now, but saving requires <code class="font-mono">DB_HOST</code>,{' '}
+      <code class="font-mono">DB_USER</code>, <code class="font-mono">DB_PASSWORD</code>, and{' '}
+      <code class="font-mono">DB_NAME</code> in Hostinger <code class="font-mono">.env</code>.
+    </div>
+  )}
+
+  <div
+    id="form-error"
+    role="alert"
+    class="hidden p-4 rounded-xl bg-red-500/10 border border-red-500/40 text-sm text-red-200"
+  ></div>
+
+  <!-- Section 1: Core Details -->
+  <div class="bg-[#0F1014] border border-white/10 rounded-xl p-5 sm:p-6">
+    <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#60A5FA] mb-5">
+      01 · Client &amp; Credential Identity
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <label for="f-cert-id" class="block text-xs font-medium text-zinc-300 mb-1.5">
+          Certificate ID *
+        </label>
+        <input
+          id="f-cert-id"
+          name="certificateId"
+          type="text"
+          required
+          value={initial.certificateId}
+          readonly={mode === 'edit'}
+          class="w-full min-h-[44px] px-3.5 rounded-lg bg-[#0A0A0A] border border-white/15 text-white font-mono text-sm uppercase tracking-wide focus:outline-none focus:border-[#2563EB] read-only:opacity-70"
+        />
+        <p class="text-[11px] text-zinc-500 mt-1">Standard format: TSL-DWO-YYYY-XXXX</p>
+      </div>
+
+      <div>
+        <label for="f-status" class="block text-xs font-medium text-zinc-300 mb-1.5">
+          Live Verification Status *
+        </label>
+        <select
+          id="f-status"
+          name="status"
+          class="w-full min-h-[44px] px-3.5 rounded-lg bg-[#0A0A0A] border border-white/15 text-white text-sm focus:outline-none focus:border-[#2563EB]"
+        >
+          <option value="active" selected={initial.status === 'active'}>Active (Verified)</option>
+          <option value="expired" selected={initial.status === 'expired'}>Expired</option>
+          <option value="revoked" selected={initial.status === 'revoked'}>Revoked</option>
+        </select>
+      </div>
+
+      <div class="md:col-span-2">
+        <label for="f-client-name" class="block text-xs font-medium text-zinc-300 mb-1.5">
+          Client Legal Name *
+        </label>
+        <input
+          id="f-client-name"
+          name="clientName"
+          type="text"
+          required
+          value={initial.clientName}
+          placeholder="e.g. Sentinel Guard Security Services (Pvt) Ltd"
+          class="w-full min-h-[44px] px-3.5 rounded-lg bg-[#0A0A0A] border border-white/15 text-white placeholder:text-zinc-500 text-sm focus:outline-none focus:border-[#2563EB]"
+        />
+      </div>
+
+      <div>
+        <label for="f-industry" class="block text-xs font-medium text-zinc-300 mb-1.5">
+          Industry / Sector *
+        </label>
+        <input
+          id="f-industry"
+          name="industry"
+          type="text"
+          required
+          value={initial.industry}
+          class="w-full min-h-[44px] px-3.5 rounded-lg bg-[#0A0A0A] border border-white/15 text-white text-sm focus:outline-none focus:border-[#2563EB]"
+        />
+      </div>
+
+      <div>
+        <label for="f-tier" class="block text-xs font-medium text-zinc-300 mb-1.5">
+          Verification Tier *
+        </label>
+        <select
+          id="f-tier"
+          name="tier"
+          class="w-full min-h-[44px] px-3.5 rounded-lg bg-[#0A0A0A] border border-white/15 text-white text-sm focus:outline-none focus:border-[#2563EB]"
+        >
+          <option value="Core Verified" selected={initial.tier === 'Core Verified'}>Core Verified</option>
+          <option value="Operations Verified" selected={initial.tier === 'Operations Verified'}>Operations Verified</option>
+          <option value="Full-Spectrum Verified" selected={initial.tier === 'Full-Spectrum Verified'}>Full-Spectrum Verified</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="f-issued" class="block text-xs font-medium text-zinc-300 mb-1.5">
+          Issued Date *
+        </label>
+        <input
+          id="f-issued"
+          name="issuedDate"
+          type="date"
+          required
+          value={initial.issuedDate}
+          class="w-full min-h-[44px] px-3.5 rounded-lg bg-[#0A0A0A] border border-white/15 text-white font-mono text-sm focus:outline-none focus:border-[#2563EB]"
+        />
+      </div>
+
+      <div>
+        <label for="f-valid" class="block text-xs font-medium text-zinc-300 mb-1.5">
+          Valid Until *
+        </label>
+        <input
+          id="f-valid"
+          name="validUntil"
+          type="date"
+          required
+          value={initial.validUntil}
+          class="w-full min-h-[44px] px-3.5 rounded-lg bg-[#0A0A0A] border border-white/15 text-white font-mono text-sm focus:outline-none focus:border-[#2563EB]"
+        />
+      </div>
+
+      <div>
+        <label for="f-sig-name" class="block text-xs font-medium text-zinc-300 mb-1.5">
+          Signatory Name *
+        </label>
+        <input
+          id="f-sig-name"
+          name="signatoryName"
+          type="text"
+          required
+          value={initial.signatoryName}
+          class="w-full min-h-[44px] px-3.5 rounded-lg bg-[#0A0A0A] border border-white/15 text-white text-sm focus:outline-none focus:border-[#2563EB]"
+        />
+      </div>
+
+      <div>
+        <label for="f-sig-title" class="block text-xs font-medium text-zinc-300 mb-1.5">
+          Signatory Title *
+        </label>
+        <input
+          id="f-sig-title"
+          name="signatoryTitle"
+          type="text"
+          required
+          value={initial.signatoryTitle}
+          class="w-full min-h-[44px] px-3.5 rounded-lg bg-[#0A0A0A] border border-white/15 text-white text-sm focus:outline-none focus:border-[#2563EB]"
+        />
+      </div>
+
+      <div class="md:col-span-2">
+        <label for="f-note" class="block text-xs font-medium text-zinc-300 mb-1.5">
+          Optional Scope Note
+        </label>
+        <input
+          id="f-note"
+          name="customNote"
+          type="text"
+          value={initial.customNote ?? ''}
+          placeholder="e.g. Phase 1 live deployment — Selected modules scheduled for future rollout"
+          class="w-full min-h-[44px] px-3.5 rounded-lg bg-[#0A0A0A] border border-white/15 text-white placeholder:text-zinc-500 text-sm focus:outline-none focus:border-[#2563EB]"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2: Client Logo Upload -->
+  <div class="bg-[#0F1014] border border-white/10 rounded-xl p-5 sm:p-6">
+    <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#60A5FA] mb-4">
+      02 · Client Logo (Optional)
+    </h2>
+
+    <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+      <div
+        id="logo-preview-wrap"
+        class:list={[
+          'w-32 h-20 rounded-lg bg-white/95 border border-white/20 p-2 flex items-center justify-center shrink-0',
+          !initial.clientLogoBase64 && 'hidden',
+        ]}
+      >
+        <img
+          id="logo-preview-img"
+          src={initial.clientLogoBase64 ?? ''}
+          alt="Client logo preview"
+          class="max-w-full max-h-full object-contain"
+        />
+      </div>
+
+      <div class="flex-1 space-y-2">
+        <input
+          id="f-logo"
+          name="clientLogo"
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          class="block w-full text-xs text-zinc-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border file:border-white/15 file:bg-white/[0.06] file:text-white file:font-semibold file:cursor-pointer hover:file:bg-white/[0.12]"
+        />
+        <p class="text-xs text-zinc-500">
+          PNG, JPG, or WebP up to 3 MB. Automatically resized and saved permanently in MySQL (appears on certificate PDF, 3-page .docx, and live QR page).
+        </p>
+        <label class:list={['inline-flex items-center gap-2 text-xs text-red-300 cursor-pointer', !initial.clientLogoBase64 && 'hidden']} id="remove-logo-label">
+          <input id="f-remove-logo" type="checkbox" name="removeLogo" value="true" class="rounded border-white/20 bg-black" />
+          <span>Remove existing logo on save</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 3: 10 Standardized Capabilities -->
+  <div class="bg-[#0F1014] border border-white/10 rounded-xl p-5 sm:p-6">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+      <div>
+        <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#60A5FA]">
+          03 · Standardized Capabilities (10 Modules)
+        </h2>
+        <p class="text-xs text-zinc-400 mt-1">
+          Set each module to <strong class="text-emerald-300">Active</strong>,{' '}
+          <strong class="text-amber-300">Upcoming</strong>, or <strong class="text-zinc-300">Off</strong>.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button type="button" class="preset-quick-btn px-2.5 py-1.5 rounded-md bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 text-[11px] font-medium text-zinc-200 cursor-pointer" data-preset="partial">
+          Partial + Upcoming
+        </button>
+        <button type="button" class="preset-quick-btn px-2.5 py-1.5 rounded-md bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 text-[11px] font-medium text-zinc-200 cursor-pointer" data-preset="full">
+          All Active
+        </button>
+        <button type="button" class="preset-quick-btn px-2.5 py-1.5 rounded-md bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 text-[11px] font-medium text-zinc-200 cursor-pointer" data-preset="core">
+          Core Only
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="std-caps-grid">
+      {STANDARD_CAPABILITIES.map((cap) => (
+        <div class="p-3.5 rounded-lg bg-[#14161C] border border-white/[0.08]" data-cap-row={cap.id}>
+          <div class="flex items-start justify-between gap-2 mb-2.5">
+            <div class="min-w-0">
+              <p class="text-sm font-semibold text-white leading-snug">{cap.name}</p>
+              <p class="text-[11px] text-zinc-500 mt-0.5">{cap.desc}</p>
+            </div>
+            <span class="font-mono text-[10px] text-[#93C5FD] bg-[#2563EB]/15 border border-[#3B82F6]/30 px-2 py-0.5 rounded shrink-0">
+              {cap.tag}
+            </span>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" class="cap-state-btn min-h-[34px] rounded-md text-xs font-semibold border cursor-pointer transition-colors" data-cap={cap.id} data-val="active">Active</button>
+            <button type="button" class="cap-state-btn min-h-[34px] rounded-md text-xs font-semibold border cursor-pointer transition-colors" data-cap={cap.id} data-val="upcoming">Upcoming</button>
+            <button type="button" class="cap-state-btn min-h-[34px] rounded-md text-xs font-semibold border cursor-pointer transition-colors" data-cap={cap.id} data-val="excluded">Off</button>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Section 4: Custom / Manual Features -->
+  <div class="bg-[#0F1014] border border-white/10 rounded-xl p-5 sm:p-6">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div>
+        <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#60A5FA]">
+          04 · Additional / Custom Features (Manual)
+        </h2>
+        <p class="text-xs text-zinc-400 mt-1">
+          Add any client-specific or newly launched capabilities not in the 10-module list above.
+        </p>
+      </div>
+      <button
+        type="button"
+        id="add-custom-cap-btn"
+        class="min-h-[40px] px-3.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-xs font-semibold text-white cursor-pointer"
+      >
+        + Add Custom Feature
+      </button>
+    </div>
+
+    <div id="custom-caps-list" class="space-y-3"></div>
+    <p id="custom-caps-empty" class="text-xs text-zinc-500 py-3">
+      No custom features added yet. Click <strong class="text-zinc-300">+ Add Custom Feature</strong> to add one.
+    </p>
+  </div>
+
+  <!-- Save Bar -->
+  <div class="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 pt-2">
+    <a
+      href="/admin/certificates"
+      class="min-h-[46px] px-5 rounded-lg bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-zinc-200 text-sm font-semibold inline-flex items-center justify-center"
+    >
+      Cancel
+    </a>
+    <button
+      id="save-cert-btn"
+      type="submit"
+      class="min-h-[46px] px-7 rounded-lg bg-[#2563EB] hover:bg-[#3B82F6] text-white text-sm font-semibold cursor-pointer transition-colors disabled:opacity-60"
+    >
+      {mode === 'new' ? 'Issue Certificate & Activate QR' : 'Save Changes'}
+    </button>
+  </div>
+
+  <input type="hidden" id="init-caps" value={capabilitiesJson} />
+  <input type="hidden" id="init-custom-caps" value={customCapabilitiesJson} />
+</form>
+
+<script>
+  let editorCtrl: AbortController | null = null;
+
+  function initCertificateEditor() {
+    if (editorCtrl) editorCtrl.abort();
+    editorCtrl = new AbortController();
+    const { signal } = editorCtrl;
+
+    const form = document.getElementById('certificate-editor-form') as HTMLFormElement | null;
+    if (!form) return;
+
+    const initCapsEl = document.getElementById('init-caps') as HTMLInputElement;
+    const initCustomEl = document.getElementById('init-custom-caps') as HTMLInputElement;
+    let caps: Record<string, string> = JSON.parse(initCapsEl.value || '{}');
+    let customCaps: Array<{ name: string; tag: string; desc: string; status: string }> = JSON.parse(
+      initCustomEl.value || '[]'
+    );
+
+    const errBox = document.getElementById('form-error') as HTMLDivElement;
+    const saveBtn = document.getElementById('save-cert-btn') as HTMLButtonElement;
+    const customList = document.getElementById('custom-caps-list') as HTMLDivElement;
+    const customEmpty = document.getElementById('custom-caps-empty') as HTMLParagraphElement;
+
+    function paintStandardButtons() {
+      document.querySelectorAll<HTMLButtonElement>('.cap-state-btn').forEach((btn) => {
+        const capId = btn.dataset.cap || '';
+        const val = btn.dataset.val || 'excluded';
+        const isOn = (caps[capId] || 'excluded') === val;
+        btn.className =
+          'cap-state-btn min-h-[34px] rounded-md text-xs font-semibold border cursor-pointer transition-colors ' +
+          (isOn
+            ? val === 'active'
+              ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-300'
+              : val === 'upcoming'
+                ? 'bg-amber-500/20 border-amber-500/50 text-amber-300'
+                : 'bg-white/15 border-white/30 text-white'
+            : 'bg-white/[0.03] border-white/10 text-zinc-500 hover:text-zinc-200');
+      });
+    }
+
+    function escapeAttr(s: string) {
+      return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderCustomRows() {
+      customEmpty.classList.toggle('hidden', customCaps.length > 0);
+      customList.innerHTML = customCaps
+        .map(
+          (item, idx) => `
+          <div class="p-3.5 rounded-lg bg-[#14161C] border border-white/[0.08] grid grid-cols-1 md:grid-cols-12 gap-2.5 items-end" data-custom-idx="${idx}">
+            <div class="md:col-span-4">
+              <label class="block text-[10.5px] text-zinc-400 mb-1">Feature Title *</label>
+              <input type="text" class="cc-name w-full min-h-[38px] px-3 rounded-md bg-[#0A0A0A] border border-white/15 text-white text-xs focus:outline-none focus:border-[#2563EB]" value="${escapeAttr(item.name)}" placeholder="e.g. 24/7 WhatsApp Escalation" />
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-[10.5px] text-zinc-400 mb-1">Tag</label>
+              <input type="text" class="cc-tag w-full min-h-[38px] px-3 rounded-md bg-[#0A0A0A] border border-white/15 text-white text-xs focus:outline-none focus:border-[#2563EB]" value="${escapeAttr(item.tag || 'Custom')}" placeholder="Custom" />
+            </div>
+            <div class="md:col-span-3">
+              <label class="block text-[10.5px] text-zinc-400 mb-1">Short Description</label>
+              <input type="text" class="cc-desc w-full min-h-[38px] px-3 rounded-md bg-[#0A0A0A] border border-white/15 text-white text-xs focus:outline-none focus:border-[#2563EB]" value="${escapeAttr(item.desc)}" placeholder="1-line executive summary" />
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-[10.5px] text-zinc-400 mb-1">Status</label>
+              <select class="cc-status w-full min-h-[38px] px-2.5 rounded-md bg-[#0A0A0A] border border-white/15 text-white text-xs focus:outline-none focus:border-[#2563EB]">
+                <option value="active" ${item.status !== 'upcoming' ? 'selected' : ''}>Active</option>
+                <option value="upcoming" ${item.status === 'upcoming' ? 'selected' : ''}>Upcoming</option>
+              </select>
+            </div>
+            <div class="md:col-span-1">
+              <button type="button" class="cc-remove w-full min-h-[38px] rounded-md bg-red-500/10 hover:bg-red-500/25 border border-red-500/30 text-xs text-red-300 font-semibold cursor-pointer">✕</button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      customList.querySelectorAll<HTMLElement>('[data-custom-idx]').forEach((row) => {
+        const i = Number(row.dataset.customIdx);
+        row.querySelector('.cc-name')?.addEventListener('input', (e) => {
+          customCaps[i].name = (e.target as HTMLInputElement).value;
+        });
+        row.querySelector('.cc-tag')?.addEventListener('input', (e) => {
+          customCaps[i].tag = (e.target as HTMLInputElement).value;
+        });
+        row.querySelector('.cc-desc')?.addEventListener('input', (e) => {
+          customCaps[i].desc = (e.target as HTMLInputElement).value;
+        });
+        row.querySelector('.cc-status')?.addEventListener('change', (e) => {
+          customCaps[i].status = (e.target as HTMLSelectElement).value;
+        });
+        row.querySelector('.cc-remove')?.addEventListener('click', () => {
+          customCaps.splice(i, 1);
+          renderCustomRows();
+        });
+      });
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('.cap-state-btn').forEach((btn) => {
+      btn.addEventListener(
+        'click',
+        () => {
+          caps[btn.dataset.cap || ''] = btn.dataset.val || 'excluded';
+          paintStandardButtons();
+        },
+        { signal }
+      );
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('.preset-quick-btn').forEach((btn) => {
+      btn.addEventListener(
+        'click',
+        () => {
+          const p = btn.dataset.preset;
+          if (p === 'partial') {
+            caps = {
+              attendance: 'active',
+              vo_audits: 'active',
+              approval_lock: 'active',
+              ho_dashboard: 'active',
+              biometric_sync: 'active',
+              payroll: 'active',
+              pointguard: 'upcoming',
+              supplymaster: 'excluded',
+              wialon: 'excluded',
+              client_portal: 'upcoming',
+            };
+          } else if (p === 'full') {
+            caps = {
+              attendance: 'active',
+              vo_audits: 'active',
+              approval_lock: 'active',
+              ho_dashboard: 'active',
+              biometric_sync: 'active',
+              payroll: 'active',
+              pointguard: 'active',
+              supplymaster: 'active',
+              wialon: 'active',
+              client_portal: 'active',
+            };
+          } else if (p === 'core') {
+            caps = {
+              attendance: 'active',
+              vo_audits: 'active',
+              approval_lock: 'active',
+              ho_dashboard: 'active',
+              biometric_sync: 'excluded',
+              payroll: 'excluded',
+              pointguard: 'excluded',
+              supplymaster: 'excluded',
+              wialon: 'excluded',
+              client_portal: 'excluded',
+            };
+          }
+          paintStandardButtons();
+        },
+        { signal }
+      );
+    });
+
+    document.getElementById('add-custom-cap-btn')?.addEventListener(
+      'click',
+      () => {
+        customCaps.push({ name: '', tag: 'Custom', desc: '', status: 'active' });
+        renderCustomRows();
+      },
+      { signal }
+    );
+
+    // Live logo preview
+    const logoInput = document.getElementById('f-logo') as HTMLInputElement | null;
+    const previewWrap = document.getElementById('logo-preview-wrap');
+    const previewImg = document.getElementById('logo-preview-img') as HTMLImageElement | null;
+    const removeCb = document.getElementById('f-remove-logo') as HTMLInputElement | null;
+
+    logoInput?.addEventListener(
+      'change',
+      () => {
+        const file = logoInput.files?.[0];
+        if (!file || !previewWrap || !previewImg) return;
+        if (removeCb) removeCb.checked = false;
+        const reader = new FileReader();
+        reader.onload = () => {
+          previewImg.src = String(reader.result || '');
+          previewWrap.classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      },
+      { signal }
+    );
+
+    form.addEventListener(
+      'submit',
+      async (e) => {
+        e.preventDefault();
+        errBox.classList.add('hidden');
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Saving…';
+
+        const fd = new FormData(form);
+        fd.set('capabilities', JSON.stringify(caps));
+        fd.set(
+          'customCapabilities',
+          JSON.stringify(customCaps.filter((c) => c.name.trim().length > 0))
+        );
+        if (removeCb?.checked) fd.set('removeLogo', 'true');
+
+        try {
+          const res = await fetch('/api/admin/certificates', {
+            method: 'POST',
+            body: fd,
+          });
+          const data = await res.json();
+          if (!res.ok || !data?.ok) {
+            errBox.textContent = data?.error || 'Failed to save certificate.';
+            errBox.classList.remove('hidden');
+            saveBtn.disabled = false;
+            saveBtn.textContent = form.dataset.mode === 'new' ? 'Issue Certificate & Activate QR' : 'Save Changes';
+            errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+          }
+          window.location.href = `/admin/certificates?saved=${encodeURIComponent(data.certificateId)}`;
+        } catch {
+          errBox.textContent = 'Network error while saving.';
+          errBox.classList.remove('hidden');
+          saveBtn.disabled = false;
+          saveBtn.textContent = form.dataset.mode === 'new' ? 'Issue Certificate & Activate QR' : 'Save Changes';
+        }
+      },
+      { signal }
+    );
+
+    paintStandardButtons();
+    renderCustomRows();
+  }
+
+  document.addEventListener('astro:page-load', initCertificateEditor);
+  document.addEventListener('astro:before-swap', () => {
+    if (editorCtrl) {
+      editorCtrl.abort();
+      editorCtrl = null;
+    }
+  });
+</script>

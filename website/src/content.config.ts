@@ -69,10 +69,53 @@ const careersCollection = defineCollection({
     }),
 });
 
+// 5. Certificates Collection (TechSeed Verified Credentials)
+const capabilityState = z.enum(['active', 'upcoming', 'excluded']).default('excluded');
+
+const certificatesCollection = defineCollection({
+  loader: glob({ pattern: "**/*.json", base: "./src/content/certificates" }),
+  schema: () =>
+    z.object({
+      certificateId: z.string(),
+      clientName: z.string(),
+      industry: z.string().default('Security & Guarding Services'),
+      tier: z.enum(['Core Verified', 'Operations Verified', 'Full-Spectrum Verified']),
+      status: z.enum(['active', 'expired', 'revoked']).default('active'),
+      issuedDate: z.string(),
+      validUntil: z.string(),
+      signatoryName: z.string().default('Authorized Signatory'),
+      signatoryTitle: z.string().default('Director — TechSeed Lanka (Pvt) Ltd'),
+      customNote: z.string().optional(),
+      capabilities: z.object({
+        attendance: capabilityState,
+        vo_audits: capabilityState,
+        approval_lock: capabilityState,
+        ho_dashboard: capabilityState,
+        biometric_sync: capabilityState,
+        payroll: capabilityState,
+        pointguard: capabilityState,
+        supplymaster: capabilityState,
+        wialon: capabilityState,
+        client_portal: capabilityState,
+      }),
+      customCapabilities: z
+        .array(
+          z.object({
+            name: z.string(),
+            tag: z.string().default('Custom'),
+            desc: z.string(),
+            status: z.enum(['active', 'upcoming']).default('active'),
+          })
+        )
+        .default([]),
+    }),
+});
+
 // Export a single `collections` object to register our collections
 export const collections = {
   'case-studies': caseStudiesCollection,
   'services': servicesCollection,
   'blog': blogCollection,
   'careers': careersCollection,
+  'certificates': certificatesCollection,
 };

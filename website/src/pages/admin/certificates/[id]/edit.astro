@@ -1,0 +1,66 @@
+---
+import Layout from '../../../../layouts/Layout.astro';
+import CertificateForm from '../../../../components/CertificateForm.astro';
+import { getAdminSession } from '../../../../lib/adminAuth';
+import { getCertificateById } from '../../../../lib/certificates';
+import { isDbConfigured } from '../../../../lib/db';
+
+if (!getAdminSession(Astro.cookies)) {
+  return Astro.redirect('/admin/login');
+}
+
+const id = Astro.params.id ?? '';
+const cert = await getCertificateById(id);
+
+if (!cert) {
+  return Astro.redirect('/admin/certificates');
+}
+---
+
+<Layout
+  title={`Edit ${cert.certificateId}`}
+  description={`Edit TechSeed Verified certificate ${cert.certificateId}.`}
+  headerStyle="solid"
+  noindex={true}
+>
+  <section class="bg-[#0A0A0A] pt-28 pb-20 lg:pt-32 lg:pb-24 min-h-[82vh]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <div>
+          <a href="/admin/certificates" class="text-sm text-zinc-400 hover:text-white transition-colors">
+            ← Back to Certificates
+          </a>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-white mt-3">
+            Edit {cert.certificateId}
+          </h1>
+          <p class="text-sm text-zinc-400 mt-1">{cert.clientName}</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <a
+            href={`/verify/${encodeURIComponent(cert.certificateId)}`}
+            target="_blank"
+            rel="noopener"
+            class="min-h-[40px] px-3.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 text-xs font-semibold text-zinc-200 inline-flex items-center"
+          >
+            View Live QR Page ↗
+          </a>
+          <a
+            href={`/admin/certificates/${encodeURIComponent(cert.certificateId)}/print`}
+            class="min-h-[40px] px-3.5 rounded-lg bg-[#2563EB]/20 hover:bg-[#2563EB]/35 border border-[#3B82F6]/40 text-xs font-semibold text-[#93C5FD] inline-flex items-center"
+          >
+            Print / Save PDF
+          </a>
+          <a
+            href={`/api/admin/certificates/${encodeURIComponent(cert.certificateId)}/docx`}
+            class="min-h-[40px] px-3.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 text-xs font-semibold text-zinc-200 inline-flex items-center"
+          >
+            3-Page .docx
+          </a>
+        </div>
+      </div>
+
+      <CertificateForm mode="edit" initial={cert} usingDb={isDbConfigured()} />
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,15 @@
+{
+  "name": "techseed-certificate-generator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Generates print-ready 1-page A4 Portrait TechSeed Verified .docx certificates with real scannable QR codes from website/src/content/certificates/*.json.",
+  "scripts": {
+    "generate": "node generate.mjs"
+  },
+  "dependencies": {
+    "docx": "^9.5.1",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.34.5"
+  }
+}

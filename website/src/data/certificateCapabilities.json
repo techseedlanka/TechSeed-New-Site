@@ -1,0 +1,62 @@
+[
+  {
+    "id": "attendance",
+    "name": "Digital Attendance & Cadre Control",
+    "tag": "WorkForce",
+    "desc": "Real-time shift capture with understaffing & excess-duty alerts."
+  },
+  {
+    "id": "vo_audits",
+    "name": "GPS-Verified Visiting Officer Audits",
+    "tag": "WorkForce",
+    "desc": "Timestamped, geo-fenced site inspection logs with photo proof."
+  },
+  {
+    "id": "approval_lock",
+    "name": "Multi-Tier Attendance Approval Lock",
+    "tag": "WorkForce",
+    "desc": "Structured manager sign-off preventing unauthorized post-approval edits."
+  },
+  {
+    "id": "ho_dashboard",
+    "name": "Head Office Live Monitoring Dashboard",
+    "tag": "WorkForce",
+    "desc": "Centralized visibility into site coverage, absences, and shift exceptions."
+  },
+  {
+    "id": "biometric_sync",
+    "name": "Biometric Attendance Sync — Hik-Connect",
+    "tag": "WorkForce",
+    "desc": "Automated synchronization from compatible site biometric terminals."
+  },
+  {
+    "id": "payroll",
+    "name": "Integrated Payroll & Statutory Compliance",
+    "tag": "PayMaster",
+    "desc": "EPF/ETF/APIT-ready salary processing linked directly to approved shifts."
+  },
+  {
+    "id": "pointguard",
+    "name": "24/7 Guard Tour & Patrol Verification",
+    "tag": "PointGuard",
+    "desc": "NFC/QR checkpoint patrols with missed-tour alerts and incident trails."
+  },
+  {
+    "id": "supplymaster",
+    "name": "Uniform, Equipment & Site Inventory",
+    "tag": "SupplyMaster",
+    "desc": "3-level PO approvals, uniform loans, and barrack/site stock tracking."
+  },
+  {
+    "id": "wialon",
+    "name": "Fleet & Patrol Vehicle GPS Telemetry",
+    "tag": "Wialon",
+    "desc": "Live route history, stop reports, and response-vehicle oversight."
+  },
+  {
+    "id": "client_portal",
+    "name": "Dedicated Client Transparency Portal",
+    "tag": "WorkForce Portal",
+    "desc": "Self-service attendance visibility, billing verification, and issue logging."
+  }
+]

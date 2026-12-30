@@ -1,0 +1,383 @@
+---
+import QRCode from 'qrcode';
+import { getAdminSession } from '../../../../lib/adminAuth';
+import { getCertificateById, resolveCapabilities } from '../../../../lib/certificates';
+
+if (!getAdminSession(Astro.cookies)) {
+  return Astro.redirect('/admin/login');
+}
+
+const id = Astro.params.id ?? '';
+const cert = await getCertificateById(id);
+
+if (!cert) {
+  Astro.response.status = 404;
+}
+
+const verifyUrl = cert ? `https://techseed.lk/verify/${cert.certificateId}` : '';
+const shortVerifyUrl = cert ? `techseed.lk/verify/${cert.certificateId}` : '';
+const qrSvg = cert
+  ? await QRCode.toString(verifyUrl, {
+      type: 'svg',
+      margin: 0,
+      errorCorrectionLevel: 'Q',
+      color: { dark: '#0f172a', light: '#ffffff' },
+    })
+  : '';
+
+const { active, upcoming } = cert ? resolveCapabilities(cert) : { active: [], upcoming: [] };
+const isDense = active.length >= 8 || (active.length >= 6 && upcoming.length >= 3);
+const year = (cert?.issuedDate || '2026').slice(0, 4);
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>{cert ? `${cert.certificateId} — Certificate PDF` : 'Certificate Not Found'}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --navy: #0f172a;
+      --blue: #1d4ed8;
+      --slate: #334155;
+      --muted: #64748b;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; background: #111318; color: #fff;
+      font-family: var(--font-sans); -webkit-font-smoothing: antialiased;
+    }
+    .toolbar {
+      position: sticky; top: 0; z-index: 40; height: 58px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 0 20px; background: rgba(10, 10, 10, 0.94); border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .toolbar a, .toolbar button {
+      appearance: none; display: inline-flex; align-items: center; gap: 7px;
+      height: 38px; padding: 0 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      text-decoration: none; cursor: pointer;
+    }
+    .btn-ghost { background: rgba(255,255,255,0.06); color: #e4e4e7; border: 1px solid rgba(255,255,255,0.12); }
+    .btn-primary { background: #2563eb; color: #fff; border: 1px solid #3b82f6; }
+    .desk { padding: 28px 16px 56px; display: flex; justify-content: center; overflow-x: auto; }
+
+    .sheet {
+      position: relative; width: 210mm; height: 297mm; background: #fff; color: var(--navy);
+      padding: 9mm; box-shadow: 0 30px 70px rgba(0,0,0,0.55); overflow: hidden;
+      display: flex; flex-direction: column; flex-shrink: 0;
+    }
+    .outer-frame {
+      position: relative; flex: 1; border: 2.5px solid var(--navy); padding: 4px;
+      display: flex; flex-direction: column; background: #fff;
+    }
+    .inner-frame {
+      position: relative; flex: 1; border: 1px solid var(--blue); padding: 11mm 12mm 8.5mm;
+      display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+    }
+    .tick { position: absolute; width: 18px; height: 18px; border-color: var(--navy); border-style: solid; }
+    .tick.tl { top: -1px; left: -1px; border-width: 3.5px 0 0 3.5px; }
+    .tick.tr { top: -1px; right: -1px; border-width: 3.5px 3.5px 0 0; }
+    .tick.bl { bottom: -1px; left: -1px; border-width: 0 0 3.5px 3.5px; }
+    .tick.br { bottom: -1px; right: -1px; border-width: 0 3.5px 3.5px 0; }
+
+    .watermark {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -46%);
+      width: 138mm; opacity: 0.036; pointer-events: none; z-index: 0; fill: var(--navy);
+    }
+    .content { position: relative; z-index: 1; display: flex; flex-direction: column; height: 100%; }
+
+    .header {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 5.5mm; border-bottom: 1.5px solid #e2e8f0;
+    }
+    .brand-group { display: flex; align-items: center; gap: 12px; }
+    .brand-logo { width: 46px; height: 24px; fill: var(--navy); flex-shrink: 0; }
+    .brand-text strong { display: block; font-family: var(--font-display); font-size: 17px; font-weight: 800; color: var(--navy); line-height: 1.1; }
+    .brand-text span { display: block; font-size: 8.8px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+    .client-logo-box { padding-left: 12px; border-left: 1px solid #e2e8f0; display: flex; align-items: center; }
+    .client-logo-box img { max-height: 36px; max-width: 96px; object-fit: contain; }
+
+    .seal {
+      display: flex; align-items: center; gap: 9px; padding: 6px 12px 6px 7px;
+      border: 1.5px solid var(--navy); border-radius: 999px; background: #f8fafc; flex-shrink: 0;
+    }
+    .seal-ring {
+      width: 34px; height: 34px; border-radius: 999px; border: 1.5px solid var(--blue);
+      background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center;
+    }
+    .seal-ring svg { width: 16px; height: 16px; }
+    .seal-meta strong { display: block; font-family: var(--font-mono); font-size: 9px; font-weight: 700; letter-spacing: 0.09em; color: var(--navy); }
+    .seal-meta span { display: block; font-family: var(--font-mono); font-size: 8px; font-weight: 600; letter-spacing: 0.06em; color: var(--blue); margin-top: 1px; }
+
+    .hero { text-align: center; padding: 7mm 4mm 5mm; }
+    .eyebrow { font-family: var(--font-mono); font-size: 8.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--blue); margin-bottom: 8px; }
+    .title { font-family: var(--font-display); font-size: 27px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.12; color: var(--navy); margin: 0; }
+    .divider { width: 64px; height: 2.5px; background: linear-gradient(90deg, var(--navy), var(--blue)); margin: 11px auto; border-radius: 2px; }
+    .lead { font-size: 10.5px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+    .client-name { font-family: var(--font-display); font-size: 23px; font-weight: 800; letter-spacing: -0.02em; color: var(--navy); margin: 0; line-height: 1.18; }
+    .client-industry { font-size: 10.5px; color: var(--muted); margin: 4px 0 11px; }
+    .tier-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 5px 14px; border-radius: 999px;
+      background: var(--navy); color: #fff; font-family: var(--font-mono); font-size: 9.5px;
+      font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 10px;
+    }
+    .tier-pill.tier-full { background: linear-gradient(90deg, #0f172a, #1d4ed8); }
+    .tier-dot { width: 6px; height: 6px; border-radius: 999px; background: #34d399; }
+    .attestation { max-width: 158mm; margin: 0 auto; font-size: 10.4px; line-height: 1.54; color: var(--slate); }
+    .scope-note {
+      display: inline-block; margin-top: 8px; padding: 3px 10px; background: #f1f5f9;
+      border: 1px solid #cbd5e1; border-radius: 4px; font-family: var(--font-mono); font-size: 8.6px; color: #334155;
+    }
+
+    .zones { flex: 1; display: flex; flex-direction: column; gap: 9px; margin-top: 3.5mm; }
+    .zone-head {
+      display: flex; align-items: center; justify-content: space-between; padding: 5px 9px;
+      border-radius: 4px 4px 0 0; background: var(--navy); color: #f8fafc;
+      font-family: var(--font-mono); font-size: 8.4px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .zone-head .count { color: #6ee7b7; }
+    .cap-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px;
+      border: 1px solid #cbd5e1; border-top: 0; border-radius: 0 0 5px 5px; background: #f8fafc;
+    }
+    .cap-grid.dense { gap: 4.5px; padding: 6px; }
+    .cap-card { display: flex; align-items: flex-start; gap: 7px; padding: 6.5px 8px; background: #fff; border: 1px solid #e2e8f0; border-radius: 4px; }
+    .cap-grid.dense .cap-card { padding: 4.8px 6.5px; }
+    .cap-check {
+      width: 15px; height: 15px; border-radius: 999px; background: #ecfdf5; border: 1px solid #10b981;
+      color: #047857; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 800; flex-shrink: 0; margin-top: 1px;
+    }
+    .cap-title-row { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+    .cap-title { font-size: 9.5px; font-weight: 700; color: var(--navy); line-height: 1.24; }
+    .cap-grid.dense .cap-title { font-size: 9px; }
+    .cap-tag {
+      font-family: var(--font-mono); font-size: 7.2px; font-weight: 600; color: var(--blue);
+      background: #eff6ff; border: 1px solid #bfdbfe; padding: 1px 4px; border-radius: 3px; white-space: nowrap; flex-shrink: 0;
+    }
+    .cap-desc { font-size: 8px; line-height: 1.3; color: #475569; margin: 2px 0 0; }
+    .cap-grid.dense .cap-desc { font-size: 7.4px; line-height: 1.24; }
+
+    .zone-upcoming {
+      background: #fffbeb; border: 1px solid #fcd34d; border-left: 3.5px solid #d97706;
+      border-radius: 4px; padding: 7px 10px;
+    }
+    .up-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+    .up-title { font-family: var(--font-mono); font-size: 8px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #92400e; }
+    .up-badge { font-family: var(--font-mono); font-size: 7px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #92400e; background: #fef3c7; border: 1px solid #f59e0b; padding: 1.5px 6px; border-radius: 999px; }
+    .up-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5px 10px; font-size: 8.5px; color: #78350f; }
+
+    .footer {
+      margin-top: auto; padding-top: 5.5mm; border-top: 1.5px solid #e2e8f0;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 14px;
+    }
+    .sig-block { flex: 1; }
+    .sig-line { width: 64mm; border-bottom: 1.5px solid var(--navy); height: 13mm; display: flex; align-items: flex-end; padding-bottom: 3px; margin-bottom: 5px; }
+    .sig-script { font-family: Georgia, serif; font-style: italic; font-size: 18px; color: #1e3a8a; opacity: 0.8; }
+    .sig-name { font-size: 10.2px; font-weight: 700; color: var(--navy); margin: 0; }
+    .sig-title { font-size: 8.8px; color: var(--muted); margin: 1px 0 8px; }
+    .dates { display: flex; gap: 18px; }
+    .dates span { display: block; font-family: var(--font-mono); font-size: 7.2px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .dates strong { display: block; font-family: var(--font-mono); font-size: 9.6px; font-weight: 600; color: var(--navy); margin-top: 1px; }
+
+    .qr-box { display: flex; align-items: center; gap: 10px; padding: 7px 10px 7px 7px; border: 1.25px solid #cbd5e1; border-radius: 6px; background: #f8fafc; }
+    .qr-wrap { width: 70px; height: 70px; background: #fff; border: 1px solid #e2e8f0; padding: 3px; border-radius: 4px; flex-shrink: 0; }
+    .qr-wrap :global(svg) { width: 100%; height: 100%; display: block; }
+    .qr-label { font-family: var(--font-mono); font-size: 7px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .qr-id { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--navy); margin: 1px 0 3px; }
+    .qr-url { font-family: var(--font-mono); font-size: 7.3px; color: var(--blue); margin-bottom: 3px; }
+    .qr-note { font-size: 7.5px; line-height: 1.28; color: #475569; max-width: 142px; }
+
+    .disclaimer {
+      margin-top: 4mm; font-size: 6.75px; line-height: 1.38; color: #64748b; text-align: center;
+      padding-top: 3mm; border-top: 1px solid #f1f5f9;
+    }
+
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      html, body { width: 210mm !important; height: 297mm !important; background: #fff !important; overflow: hidden !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .toolbar { display: none !important; }
+      .desk { padding: 0 !important; display: block !important; }
+      .sheet { box-shadow: none !important; margin: 0 !important; page-break-after: avoid !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div style="display:flex;align-items:center;gap:10px">
+      <a href="/admin/certificates" class="btn-ghost">← Dashboard</a>
+      {cert && (
+        <a href={`/api/admin/certificates/${encodeURIComponent(cert.certificateId)}/docx`} class="btn-ghost">
+          Download 3-Page .docx
+        </a>
+      )}
+    </div>
+    {cert && (
+      <button type="button" class="btn-primary" onclick="window.print()">
+        Print / Save as PDF
+      </button>
+    )}
+  </div>
+
+  <div class="desk">
+    {!cert ? (
+      <p style="color:#a1a1aa;padding:60px">Certificate not found.</p>
+    ) : (
+      <article class="sheet">
+        <div class="outer-frame">
+          <div class="tick tl"></div>
+          <div class="tick tr"></div>
+          <div class="tick bl"></div>
+          <div class="tick br"></div>
+
+          <div class="inner-frame">
+            <svg class="watermark" viewBox="0 0 382.27 196.86" aria-hidden="true">
+              <path d="M111.3,27.79c-27.74-5.6-51.62,10.28-53.46,11.54-3.11,2.13-25.46,18-30.39,47.55-5.09,30.54,10.46,63.35,37.71,77.38,23,11.87,46.17,6,51.77,4.5,16.24-4.38,29.9-17.24,56.55-42.77,21.63-20.72,40.24-40.52,40.24-40.52C233,65,247.7,47.7,265.49,45.52a65.83,65.83,0,0,1,20.82,1.12,57.74,57.74,0,0,1,14.92,5.91,95.81,95.81,0,0,0-25.33,11c-4.56,2.83-9,6.14-16.32,12.67a281.26,281.26,0,0,0-26.16,26.73s-15,17.61-40,41.83c-28.51,27.68-44.23,42.57-69.78,49.05a99.84,99.84,0,0,1-37.14,2.25c-10.48-1.35-42.2-7.17-65.28-36C-3.67,128.87-.18,93.74.63,87,4.49,54.76,24.47,24.34,55,9.78c29.29-13.95,56.85-7.86,67-5.62a105.64,105.64,0,0,1,36.58,17.72c3.53,2.66,10.14,8.08,11.82,16.32.88,4.33-.18,6.59-.56,7.32-2.25,4.24-8,5.65-11.82,5.62-8.45,0-11.9-7.11-21.67-13.78C127,31,118,29.13,111.3,27.79Z" />
+              <path d="M272.19,169.27c27.83,5.11,51.44-11.18,53.25-12.47,3.08-2.19,25.15-18.43,29.56-48.07C359.56,78.1,343.43,45.57,316,32c-23.26-11.47-46.27-5.2-51.84-3.6-16.17,4.66-29.6,17.75-55.8,43.75-21.27,21.1-39.53,41.21-39.53,41.21-18.91,20.84-33.31,38.36-51.06,40.85a65.71,65.71,0,0,1-20.84-.76,57.39,57.39,0,0,1-15-5.64A95.82,95.82,0,0,0,107,136.41c4.51-2.9,8.93-6.29,16.1-12.94a282,282,0,0,0,25.7-27.19S163.49,78.41,188,53.76c28-28.17,43.48-43.33,68.91-50.26A100,100,0,0,1,294,.6c10.51,1.17,42.32,6.43,65.9,34.87,25.47,30.73,22.6,65.92,21.91,72.69-3.3,32.28-22.75,63.05-53.05,78.13-29,14.46-56.7,8.85-66.85,6.8A105.87,105.87,0,0,1,225,176c-3.57-2.59-10.28-7.9-12.1-16.11-1-4.31.07-6.59.44-7.32,2.18-4.29,7.9-5.79,11.72-5.84,8.44-.1,12,6.91,21.9,13.41C256.47,166.38,265.52,168,272.19,169.27Z" />
+            </svg>
+
+            <div class="content">
+              <div class="header">
+                <div class="brand-group">
+                  <svg class="brand-logo" viewBox="0 0 382.27 196.86" aria-hidden="true">
+                    <path d="M111.3,27.79c-27.74-5.6-51.62,10.28-53.46,11.54-3.11,2.13-25.46,18-30.39,47.55-5.09,30.54,10.46,63.35,37.71,77.38,23,11.87,46.17,6,51.77,4.5,16.24-4.38,29.9-17.24,56.55-42.77,21.63-20.72,40.24-40.52,40.24-40.52C233,65,247.7,47.7,265.49,45.52a65.83,65.83,0,0,1,20.82,1.12,57.74,57.74,0,0,1,14.92,5.91,95.81,95.81,0,0,0-25.33,11c-4.56,2.83-9,6.14-16.32,12.67a281.26,281.26,0,0,0-26.16,26.73s-15,17.61-40,41.83c-28.51,27.68-44.23,42.57-69.78,49.05a99.84,99.84,0,0,1-37.14,2.25c-10.48-1.35-42.2-7.17-65.28-36C-3.67,128.87-.18,93.74.63,87,4.49,54.76,24.47,24.34,55,9.78c29.29-13.95,56.85-7.86,67-5.62a105.64,105.64,0,0,1,36.58,17.72c3.53,2.66,10.14,8.08,11.82,16.32.88,4.33-.18,6.59-.56,7.32-2.25,4.24-8,5.65-11.82,5.62-8.45,0-11.9-7.11-21.67-13.78C127,31,118,29.13,111.3,27.79Z" />
+                    <path d="M272.19,169.27c27.83,5.11,51.44-11.18,53.25-12.47,3.08-2.19,25.15-18.43,29.56-48.07C359.56,78.1,343.43,45.57,316,32c-23.26-11.47-46.27-5.2-51.84-3.6-16.17,4.66-29.6,17.75-55.8,43.75-21.27,21.1-39.53,41.21-39.53,41.21-18.91,20.84-33.31,38.36-51.06,40.85a65.71,65.71,0,0,1-20.84-.76,57.39,57.39,0,0,1-15-5.64A95.82,95.82,0,0,0,107,136.41c4.51-2.9,8.93-6.29,16.1-12.94a282,282,0,0,0,25.7-27.19S163.49,78.41,188,53.76c28-28.17,43.48-43.33,68.91-50.26A100,100,0,0,1,294,.6c10.51,1.17,42.32,6.43,65.9,34.87,25.47,30.73,22.6,65.92,21.91,72.69-3.3,32.28-22.75,63.05-53.05,78.13-29,14.46-56.7,8.85-66.85,6.8A105.87,105.87,0,0,1,225,176c-3.57-2.59-10.28-7.9-12.1-16.11-1-4.31.07-6.59.44-7.32,2.18-4.29,7.9-5.79,11.72-5.84,8.44-.1,12,6.91,21.9,13.41C256.47,166.38,265.52,168,272.19,169.27Z" />
+                  </svg>
+                  <div class="brand-text">
+                    <strong>TechSeed Lanka</strong>
+                    <span>Digital Workforce &amp; Enterprise Systems</span>
+                  </div>
+                  {cert.clientLogoBase64 && (
+                    <div class="client-logo-box">
+                      <img src={cert.clientLogoBase64} alt={`${cert.clientName} logo`} />
+                    </div>
+                  )}
+                </div>
+
+                <div class="seal">
+                  <div class="seal-ring">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <path d="M12 2l7 3.5v6c0 5-3.3 9-7 10.5-3.7-1.5-7-5.5-7-10.5v-6L12 2z" />
+                      <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                  <div class="seal-meta">
+                    <strong>TECHSEED VERIFIED</strong>
+                    <span>CREDENTIAL · {year}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero">
+                <div class="eyebrow">Official Technology Verification Credential</div>
+                <h1 class="title">Certificate of Digital<br />Workforce Operations</h1>
+                <div class="divider"></div>
+                <p class="lead">This certifies that</p>
+                <h2 class="client-name">{cert.clientName}</h2>
+                <p class="client-industry">{cert.industry}</p>
+                <div class:list={['tier-pill', cert.tier === 'Full-Spectrum Verified' && 'tier-full']}>
+                  <span class="tier-dot"></span>
+                  <span>{cert.tier}</span>
+                </div>
+                <p class="attestation">
+                  has actively deployed TechSeed&rsquo;s verified digital workforce management platform to enforce
+                  transparent attendance capture, supervisory field accountability, multi-tier approval controls,
+                  and audit-ready operational governance across its contracted operations.
+                </p>
+                {cert.customNote && <div class="scope-note">{cert.customNote}</div>}
+              </div>
+
+              <div class="zones">
+                <div>
+                  <div class="zone-head">
+                    <span>✓ Active &amp; Verified Capabilities</span>
+                    <span class="count">{active.length} Module{active.length === 1 ? '' : 's'} Deployed</span>
+                  </div>
+                  <div class:list={['cap-grid', isDense && 'dense']}>
+                    {active.map((cap) => (
+                      <div class="cap-card">
+                        <div class="cap-check">✓</div>
+                        <div style="flex:1;min-width:0">
+                          <div class="cap-title-row">
+                            <span class="cap-title">{cap.name}</span>
+                            <span class="cap-tag">{cap.tag}</span>
+                          </div>
+                          <p class="cap-desc">{cap.desc}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {upcoming.length > 0 && (
+                  <div class="zone-upcoming">
+                    <div class="up-head">
+                      <span class="up-title">◷ Scheduled / Upcoming Enhancements</span>
+                      <span class="up-badge">Planned Future Integration — Not Yet Active</span>
+                    </div>
+                    <div class="up-grid">
+                      {upcoming.map((cap) => (
+                        <div>
+                          <strong>◷ {cap.name}</strong> ({cap.tag})
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div class="footer">
+                <div class="sig-block">
+                  <div class="sig-line">
+                    <span class="sig-script">{cert.signatoryName}</span>
+                  </div>
+                  <p class="sig-name">{cert.signatoryName}</p>
+                  <p class="sig-title">{cert.signatoryTitle}</p>
+                  <div class="dates">
+                    <div>
+                      <span>Issued Date</span>
+                      <strong>{cert.issuedDate}</strong>
+                    </div>
+                    <div>
+                      <span>Valid Through</span>
+                      <strong>{cert.validUntil}</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="qr-box">
+                  <div class="qr-wrap" set:html={qrSvg} />
+                  <div>
+                    <div class="qr-label">Certificate ID</div>
+                    <div class="qr-id">{cert.certificateId}</div>
+                    <div class="qr-url">{shortVerifyUrl}</div>
+                    <div class="qr-note">Scan QR code to verify live status &amp; active module scope online.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="disclaimer">
+                <strong>Attestation Scope Notice:</strong> This credential confirms active software licensing and digital
+                operational capability on the TechSeed platform as of the issue date, subject to ongoing live status
+                verification at the QR URL above. TechSeed Lanka (Pvt) Ltd is a technology provider and does not certify
+                physical guarding performance, personnel licensing, or assume third-party operational liability. Unlawful
+                alteration renders this certificate void.
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    )}
+  </div>
+</body>
+</html>
