@@ -52,6 +52,12 @@ function sanitizeCustomCapabilities(raw: unknown): CustomCapability[] {
         tag: typeof obj.tag === 'string' && obj.tag.trim() ? obj.tag.trim() : 'Custom',
         desc: typeof obj.desc === 'string' ? obj.desc.trim() : '',
         status: obj.status === 'upcoming' ? 'upcoming' : 'active',
+        ...(typeof obj.buyerBenefitTitle === 'string' && obj.buyerBenefitTitle.trim()
+          ? { buyerBenefitTitle: obj.buyerBenefitTitle.trim() }
+          : {}),
+        ...(typeof obj.buyerBenefitDesc === 'string' && obj.buyerBenefitDesc.trim()
+          ? { buyerBenefitDesc: obj.buyerBenefitDesc.trim() }
+          : {}),
       };
     });
 }

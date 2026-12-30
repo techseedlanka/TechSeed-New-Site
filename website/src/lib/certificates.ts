@@ -12,6 +12,8 @@ export interface StandardCapabilityDef {
   name: string;
   tag: string;
   desc: string;
+  buyerBenefitTitle?: string;
+  buyerBenefitDesc?: string;
 }
 
 export interface CustomCapability {
@@ -19,6 +21,8 @@ export interface CustomCapability {
   tag: string;
   desc: string;
   status: 'active' | 'upcoming';
+  buyerBenefitTitle?: string;
+  buyerBenefitDesc?: string;
 }
 
 export interface ResolvedCapability {
@@ -26,6 +30,8 @@ export interface ResolvedCapability {
   tag: string;
   desc: string;
   status: 'active' | 'upcoming';
+  buyerBenefitTitle?: string;
+  buyerBenefitDesc?: string;
 }
 
 export interface CertificateRecord {
@@ -75,9 +81,23 @@ export function resolveCapabilities(cert: CertificateRecord): {
   for (const cap of STANDARD_CAPABILITIES) {
     const state = cert.capabilities?.[cap.id] ?? 'excluded';
     if (state === 'active') {
-      active.push({ name: cap.name, tag: cap.tag, desc: cap.desc, status: 'active' });
+      active.push({
+        name: cap.name,
+        tag: cap.tag,
+        desc: cap.desc,
+        status: 'active',
+        buyerBenefitTitle: cap.buyerBenefitTitle,
+        buyerBenefitDesc: cap.buyerBenefitDesc,
+      });
     } else if (state === 'upcoming') {
-      upcoming.push({ name: cap.name, tag: cap.tag, desc: cap.desc, status: 'upcoming' });
+      upcoming.push({
+        name: cap.name,
+        tag: cap.tag,
+        desc: cap.desc,
+        status: 'upcoming',
+        buyerBenefitTitle: cap.buyerBenefitTitle,
+        buyerBenefitDesc: cap.buyerBenefitDesc,
+      });
     }
   }
 
@@ -88,6 +108,8 @@ export function resolveCapabilities(cert: CertificateRecord): {
       tag: (custom.tag || 'Custom').trim(),
       desc: (custom.desc || '').trim(),
       status: custom.status === 'upcoming' ? 'upcoming' : 'active',
+      buyerBenefitTitle: custom.buyerBenefitTitle?.trim() || undefined,
+      buyerBenefitDesc: custom.buyerBenefitDesc?.trim() || undefined,
     };
     if (item.status === 'upcoming') upcoming.push(item);
     else active.push(item);
@@ -149,6 +171,14 @@ function rowToRecord(row: CertRow): CertificateRecord {
           tag: typeof c.tag === 'string' && c.tag.trim() ? c.tag.trim() : 'Custom',
           desc: typeof c.desc === 'string' ? c.desc.trim() : '',
           status: c.status === 'upcoming' ? 'upcoming' : 'active',
+          buyerBenefitTitle:
+            typeof c.buyerBenefitTitle === 'string' && c.buyerBenefitTitle.trim()
+              ? c.buyerBenefitTitle.trim()
+              : undefined,
+          buyerBenefitDesc:
+            typeof c.buyerBenefitDesc === 'string' && c.buyerBenefitDesc.trim()
+              ? c.buyerBenefitDesc.trim()
+              : undefined,
         }));
     }
   } catch {

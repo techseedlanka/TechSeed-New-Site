@@ -26,7 +26,9 @@
       "name": "24/7 WhatsApp Escalation Alerts",
       "tag": "Custom",
       "desc": "Automated instant notifications to duty managers for unfilled posts and missed inspections.",
-      "status": "active"
+      "status": "active",
+      "buyerBenefitTitle": "Instant Shift-Gap Escalation",
+      "buyerBenefitDesc": "Duty managers receive immediate WhatsApp alerts on unfilled posts so replacements are dispatched fast."
     }
   ]
 }

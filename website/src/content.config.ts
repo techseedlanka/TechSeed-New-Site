@@ -105,6 +105,8 @@ const certificatesCollection = defineCollection({
             tag: z.string().default('Custom'),
             desc: z.string(),
             status: z.enum(['active', 'upcoming']).default('active'),
+            buyerBenefitTitle: z.string().optional(),
+            buyerBenefitDesc: z.string().optional(),
           })
         )
         .default([]),

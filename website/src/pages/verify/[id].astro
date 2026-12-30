@@ -22,6 +22,13 @@ const { active: activeList, upcoming: upcomingList } = cert
   ? resolveCapabilities(cert)
   : { active: [], upcoming: [] };
 
+const buyerBenefits = activeList
+  .filter((cap) => cap.buyerBenefitTitle || cap.buyerBenefitDesc)
+  .map((cap) => ({
+    title: cap.buyerBenefitTitle || cap.name,
+    desc: cap.buyerBenefitDesc || cap.desc,
+  }));
+
 const pageTitle = cert
   ? `Verification — ${cert.certificateId}`
   : `Certificate Not Found — ${normalizedId || 'Unknown'}`;
@@ -186,6 +193,41 @@ const pageDescription = cert
             </dl>
           </div>
 
+          <!-- What This Means for Your Organization (Dynamic Buyer Assurance) -->
+          {effectiveStatus === 'active' && buyerBenefits.length > 0 && (
+            <div class="bg-[#0F1014] border border-white/10 rounded-xl p-6 sm:p-7">
+              <p class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#60A5FA] mb-1.5">
+                Buyer Assurance
+              </p>
+              <h2 class="text-lg sm:text-xl font-bold tracking-[-0.02em] text-white">
+                What This Means for Your Organization
+              </h2>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 mb-5 leading-relaxed">
+                Because <span class="text-zinc-200 font-medium">{cert.clientName}</span> holds an active
+                TechSeed Verified credential, your operations benefit from:
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {buyerBenefits.map((benefit) => (
+                  <div class="flex items-start gap-3 p-4 rounded-lg bg-[#14161C] border border-white/[0.08]">
+                    <span
+                      class="w-7 h-7 rounded-md bg-white/[0.04] border border-white/10 text-zinc-200 flex items-center justify-center shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    >
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                      </svg>
+                    </span>
+                    <div class="min-w-0">
+                      <h3 class="text-sm font-semibold text-white leading-snug">{benefit.title}</h3>
+                      <p class="text-xs text-zinc-400 mt-1 leading-relaxed">{benefit.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           <!-- Active & Verified Capabilities -->
           <div class="bg-[#0F1014] border border-white/10 rounded-xl p-6 sm:p-7">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
@@ -246,6 +288,12 @@ const pageDescription = cert
                     <div class="min-w-0">
                       <h3 class="text-sm font-semibold text-zinc-100 leading-snug">{cap.name}</h3>
                       <p class="text-xs text-zinc-400 mt-1 leading-relaxed">{cap.desc}</p>
+                      {(cap.buyerBenefitTitle || cap.buyerBenefitDesc) && (
+                        <p class="text-[11px] text-amber-200/80 mt-1.5 leading-snug">
+                          <span class="font-medium text-amber-200">Planned benefit:</span>{' '}
+                          {cap.buyerBenefitDesc || cap.buyerBenefitTitle}
+                        </p>
+                      )}
                       <span class="inline-block mt-2 font-mono text-[10px] text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded">
                         {cap.tag} · Planned
                       </span>

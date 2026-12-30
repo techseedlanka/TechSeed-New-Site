@@ -3,60 +3,80 @@
     "id": "attendance",
     "name": "Digital Attendance & Cadre Control",
     "tag": "WorkForce",
-    "desc": "Real-time shift capture with understaffing & excess-duty alerts."
+    "desc": "Real-time shift capture with understaffing & excess-duty alerts.",
+    "buyerBenefitTitle": "No Unnoticed Understaffing",
+    "buyerBenefitDesc": "Missing guards and unfilled posts are flagged live, not discovered days later on paper sheets."
   },
   {
     "id": "vo_audits",
     "name": "GPS-Verified Visiting Officer Audits",
     "tag": "WorkForce",
-    "desc": "Timestamped, geo-fenced site inspection logs with photo proof."
+    "desc": "Timestamped, geo-fenced site inspection logs with photo proof.",
+    "buyerBenefitTitle": "Verifiable Field Supervision",
+    "buyerBenefitDesc": "Visiting Officer inspections are geo-fenced with GPS and timestamps, eliminating unverified register signatures."
   },
   {
     "id": "approval_lock",
     "name": "Multi-Tier Attendance Approval Lock",
     "tag": "WorkForce",
-    "desc": "Structured manager sign-off preventing unauthorized post-approval edits."
+    "desc": "Structured manager sign-off preventing unauthorized post-approval edits.",
+    "buyerBenefitTitle": "Dispute-Free Monthly Billing",
+    "buyerBenefitDesc": "Shift records pass through structured manager sign-off and lock against silent edits before invoicing."
   },
   {
     "id": "ho_dashboard",
     "name": "Head Office Live Monitoring Dashboard",
     "tag": "WorkForce",
-    "desc": "Centralized visibility into site coverage, absences, and shift exceptions."
+    "desc": "Centralized visibility into site coverage, absences, and shift exceptions.",
+    "buyerBenefitTitle": "Real-Time Head Office Oversight",
+    "buyerBenefitDesc": "Central operations monitors live site coverage and shift exceptions for rapid relief deployment."
   },
   {
     "id": "biometric_sync",
     "name": "Biometric Attendance Sync — Hik-Connect",
     "tag": "WorkForce",
-    "desc": "Automated synchronization from compatible site biometric terminals."
+    "desc": "Automated synchronization from compatible site biometric terminals.",
+    "buyerBenefitTitle": "Biometric-Grade Accuracy",
+    "buyerBenefitDesc": "Attendance syncs directly from site biometric terminals with zero manual re-entry."
   },
   {
     "id": "payroll",
     "name": "Integrated Payroll & Statutory Compliance",
     "tag": "PayMaster",
-    "desc": "EPF/ETF/APIT-ready salary processing linked directly to approved shifts."
+    "desc": "EPF/ETF/APIT-ready salary processing linked directly to approved shifts.",
+    "buyerBenefitTitle": "Compliant, Disciplined Workforce",
+    "buyerBenefitDesc": "Accurate, on-time EPF/ETF-compliant salaries tied directly to verified shifts strengthen guard retention."
   },
   {
     "id": "pointguard",
     "name": "24/7 Guard Tour & Patrol Verification",
     "tag": "PointGuard",
-    "desc": "NFC/QR checkpoint patrols with missed-tour alerts and incident trails."
+    "desc": "NFC/QR checkpoint patrols with missed-tour alerts and incident trails.",
+    "buyerBenefitTitle": "Auditable 24/7 Patrol Proof",
+    "buyerBenefitDesc": "Checkpoint scans and missed-patrol alerts confirm active perimeter rounds around the clock."
   },
   {
     "id": "supplymaster",
     "name": "Uniform, Equipment & Site Inventory",
     "tag": "SupplyMaster",
-    "desc": "3-level PO approvals, uniform loans, and barrack/site stock tracking."
+    "desc": "3-level PO approvals, uniform loans, and barrack/site stock tracking.",
+    "buyerBenefitTitle": "Accountable Uniforms & Site Gear",
+    "buyerBenefitDesc": "Issued uniforms, equipment, and site assets are tracked digitally with complete audit trails."
   },
   {
     "id": "wialon",
     "name": "Fleet & Patrol Vehicle GPS Telemetry",
     "tag": "Wialon",
-    "desc": "Live route history, stop reports, and response-vehicle oversight."
+    "desc": "Live route history, stop reports, and response-vehicle oversight.",
+    "buyerBenefitTitle": "Verified Patrol Vehicle Movement",
+    "buyerBenefitDesc": "Live GPS telemetry confirms response-vehicle routes, site visits, and response times."
   },
   {
     "id": "client_portal",
     "name": "Dedicated Client Transparency Portal",
     "tag": "WorkForce Portal",
-    "desc": "Self-service attendance visibility, billing verification, and issue logging."
+    "desc": "Self-service attendance visibility, billing verification, and issue logging.",
+    "buyerBenefitTitle": "Direct Online Visibility",
+    "buyerBenefitDesc": "Your team can review attendance coverage, verify invoices, and log service issues anytime."
   }
 ]
