@@ -1,0 +1,837 @@
+---
+import QRCode from 'qrcode';
+import { getAdminSession } from '../../../../lib/adminAuth';
+import {
+  COMPANY_LEGAL_NAME,
+  COMPANY_REG_NO,
+  getCertificateById,
+  resolveCapabilities,
+} from '../../../../lib/certificates';
+
+if (!getAdminSession(Astro.cookies)) {
+  return Astro.redirect('/admin/login');
+}
+
+const id = Astro.params.id ?? '';
+const cert = await getCertificateById(id);
+
+if (!cert) {
+  Astro.response.status = 404;
+}
+
+const verifyUrl = cert ? `https://techseed.lk/verify/${cert.certificateId}` : '';
+const shortVerifyUrl = cert ? `techseed.lk/verify/${cert.certificateId}` : '';
+const qrSvg = cert
+  ? await QRCode.toString(verifyUrl, {
+      type: 'svg',
+      margin: 0,
+      errorCorrectionLevel: 'Q',
+      color: { dark: '#0f172a', light: '#ffffff' },
+    })
+  : '';
+
+const { active, upcoming } = cert ? resolveCapabilities(cert) : { active: [], upcoming: [] };
+const isDense = active.length >= 8;
+const hasNamedSignatory = Boolean(cert?.signatoryName && cert.signatoryName.trim().length > 0);
+const shortClientLabel = cert
+  ? cert.clientName.length > 34
+    ? `${cert.clientName.slice(0, 33)}…`
+    : cert.clientName
+  : '';
+
+const comparisonRows = [
+  {
+    idx: '01',
+    label: 'Attendance Accuracy',
+    trad: 'Manual logbooks prone to late edits',
+    tradPct: 28,
+    tech: 'Digital & biometric sync with locked audit trail',
+    techPct: 96,
+  },
+  {
+    idx: '02',
+    label: 'Understaffing Prevention',
+    trad: 'Shortfalls noticed days later or month-end',
+    tradPct: 24,
+    tech: 'Live cadre controls flag shortages immediately',
+    techPct: 95,
+  },
+  {
+    idx: '03',
+    label: 'Field Inspection Proof',
+    trad: 'Handwritten signatures; unverified location',
+    tradPct: 22,
+    tech: 'Geo-fenced GPS check-ins & timestamped logs',
+    techPct: 94,
+  },
+  {
+    idx: '04',
+    label: 'Approval Governance',
+    trad: 'Uncontrolled adjustments before billing',
+    tradPct: 30,
+    tech: 'Structured multi-tier manager sign-off lock',
+    techPct: 97,
+  },
+  {
+    idx: '05',
+    label: 'Billing Transparency',
+    trad: 'Lengthy manual tallying & invoice disputes',
+    tradPct: 32,
+    tech: 'Invoices backed by approved shift logs',
+    techPct: 96,
+  },
+];
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>{cert ? `${cert.certificateId} — 3-Page Proposal Pack` : 'Certificate Not Found'}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --navy: #0f172a;
+      --navy-mid: #1e293b;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --slate: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-mid: #cbd5e1;
+      --surface: #f8fafc;
+      --emerald: #047857;
+      --emerald-bar: #10b981;
+      --amber-bg: #fffbeb;
+      --amber-head: #fef3c7;
+      --amber-border: #d97706;
+      --amber-light: #fcd34d;
+      --amber-text: #92400e;
+      --amber-body: #78350f;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; background: #111318; color: #fff;
+      font-family: var(--font-sans); -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      position: sticky; top: 0; z-index: 40; height: 58px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 0 20px; background: rgba(10, 10, 10, 0.94); border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .toolbar a, .toolbar button {
+      appearance: none; display: inline-flex; align-items: center; gap: 7px;
+      height: 38px; padding: 0 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      text-decoration: none; cursor: pointer;
+    }
+    .btn-ghost { background: rgba(255,255,255,0.06); color: #e4e4e7; border: 1px solid rgba(255,255,255,0.12); }
+    .btn-primary { background: #2563eb; color: #fff; border: 1px solid #3b82f6; }
+    .toolbar-note { font-family: var(--font-mono); font-size: 11px; color: #a1a1aa; }
+
+    .desk {
+      padding: 28px 16px 60px;
+      display: flex; flex-direction: column; align-items: center; gap: 26px;
+      overflow-x: auto;
+    }
+
+    /* Exact A4 Portrait Sheets */
+    .sheet {
+      position: relative;
+      width: 210mm;
+      height: 297mm;
+      background: #ffffff;
+      color: var(--navy);
+      padding: 12mm 13mm 11mm;
+      box-shadow: 0 28px 65px rgba(0,0,0,0.55);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    /* Shared Page 2 & 3 Header */
+    .mini-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 3.5mm; border-bottom: 2px solid var(--navy); margin-bottom: 6mm;
+    }
+    .mini-header-left {
+      font-family: var(--font-mono); font-size: 8.5px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue);
+    }
+    .mini-header-id {
+      font-family: var(--font-mono); font-size: 8.8px; font-weight: 700; color: var(--navy);
+    }
+
+    .sec-title {
+      font-family: var(--font-display); font-size: 20px; font-weight: 800;
+      letter-spacing: -0.02em; color: var(--navy); margin: 0 0 5px;
+    }
+    .sec-sub {
+      font-size: 10.5px; line-height: 1.5; color: var(--slate); margin: 0 0 5.5mm;
+    }
+
+    /* PAGE 1 */
+    .masthead {
+      background: var(--navy); color: #fff; border-radius: 8px 8px 0 0;
+      border-bottom: 4px solid var(--blue); padding: 7mm 7.5mm;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .mh-left { flex: 1; min-width: 0; }
+    .mh-brand { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .mh-brand svg { width: 32px; height: 16px; fill: #fff; flex-shrink: 0; }
+    .mh-brand span {
+      font-family: var(--font-mono); font-size: 8.5px; font-weight: 700;
+      letter-spacing: 0.14em; color: #93c5fd; text-transform: uppercase;
+    }
+    .mh-title {
+      font-family: var(--font-display); font-size: 22px; font-weight: 800;
+      letter-spacing: -0.025em; margin: 0 0 4px; line-height: 1.15;
+    }
+    .mh-client { font-size: 11px; color: #cbd5e1; margin: 0; }
+    .mh-logo-box {
+      background: #fff; border-radius: 6px; padding: 6px 10px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      max-width: 108px; max-height: 52px;
+    }
+    .mh-logo-box img { max-width: 88px; max-height: 40px; object-fit: contain; display: block; }
+    .mh-right { text-align: right; flex-shrink: 0; }
+    .mh-label {
+      font-family: var(--font-mono); font-size: 7.2px; font-weight: 600;
+      letter-spacing: 0.12em; color: #94a3b8; text-transform: uppercase;
+    }
+    .mh-id {
+      font-family: var(--font-mono); font-size: 12.5px; font-weight: 700;
+      color: #fff; margin: 2px 0 6px;
+    }
+    .mh-tier {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-family: var(--font-mono); font-size: 7.8px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: #6ee7b7;
+    }
+    .mh-tier .dot { width: 6px; height: 6px; border-radius: 999px; background: #34d399; }
+
+    .exec-box {
+      margin-top: 6mm; padding: 5mm 6mm;
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 4px solid var(--blue); border-radius: 4px;
+    }
+    .exec-eyebrow {
+      font-family: var(--font-mono); font-size: 7.8px; font-weight: 700;
+      letter-spacing: 0.12em; color: var(--blue); text-transform: uppercase; margin: 0 0 5px;
+    }
+    .exec-text { font-size: 10.6px; line-height: 1.56; color: var(--slate); margin: 0; }
+    .exec-note {
+      margin-top: 7px; font-family: var(--font-mono); font-size: 8.2px; color: var(--muted);
+    }
+
+    .safeguards-wrap { margin-top: 6mm; flex: 1; display: flex; flex-direction: column; }
+    .sg-head {
+      background: var(--navy); color: #fff; padding: 6px 12px; border-radius: 5px 5px 0 0;
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: var(--font-mono); font-size: 8.3px; font-weight: 700; letter-spacing: 0.09em;
+    }
+    .sg-head .cnt { color: #6ee7b7; }
+    .sg-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 7px; padding: 9px;
+      background: var(--surface); border: 1px solid var(--border-mid); border-top: 0;
+      border-radius: 0 0 5px 5px;
+    }
+    .sg-grid.dense { gap: 5px; padding: 7px; }
+    .sg-card {
+      background: #fff; border: 1px solid var(--border); border-left: 3px solid var(--emerald-bar);
+      border-radius: 4px; padding: 8px 10px;
+    }
+    .sg-grid.dense .sg-card { padding: 6px 8px; }
+    .sg-title {
+      font-size: 9.8px; font-weight: 700; color: var(--navy); line-height: 1.25; margin: 0 0 3px;
+    }
+    .sg-title .chk { color: var(--emerald); margin-right: 4px; }
+    .sg-grid.dense .sg-title { font-size: 9px; margin-bottom: 2px; }
+    .sg-desc { font-size: 8.2px; line-height: 1.35; color: #475569; margin: 0 0 4px; }
+    .sg-grid.dense .sg-desc { font-size: 7.5px; line-height: 1.26; margin-bottom: 2px; }
+    .sg-tag {
+      display: inline-block; font-family: var(--font-mono); font-size: 7.2px; font-weight: 700;
+      color: var(--blue); background: var(--blue-soft); border: 1px solid var(--blue-border);
+      padding: 1px 5px; border-radius: 3px;
+    }
+
+    .qr-strip {
+      margin-top: auto; padding-top: 5mm;
+    }
+    .qr-strip-inner {
+      display: flex; align-items: center; gap: 14px; padding: 9px 14px;
+      background: var(--surface); border: 1.25px solid var(--border-mid); border-radius: 6px;
+    }
+    .qr-wrap {
+      width: 68px; height: 68px; background: #fff; border: 1px solid var(--border);
+      padding: 3px; border-radius: 4px; flex-shrink: 0;
+    }
+    .qr-wrap :global(svg) { width: 100%; height: 100%; display: block; }
+    .qr-info { flex: 1; min-width: 0; }
+    .qr-info-eyebrow {
+      font-family: var(--font-mono); font-size: 7.4px; font-weight: 700;
+      letter-spacing: 0.1em; color: var(--blue); text-transform: uppercase; margin: 0 0 3px;
+    }
+    .qr-info-text { font-size: 8.4px; line-height: 1.38; color: var(--slate); margin: 0 0 4px; }
+    .qr-info-url { font-family: var(--font-mono); font-size: 8px; font-weight: 700; color: var(--navy); }
+    .qr-dates {
+      padding-left: 14px; border-left: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 7px; flex-shrink: 0;
+    }
+    .qr-date-label {
+      font-family: var(--font-mono); font-size: 6.8px; font-weight: 700;
+      letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; display: block;
+    }
+    .qr-date-val {
+      font-family: var(--font-mono); font-size: 9.8px; font-weight: 700; color: var(--navy);
+    }
+
+    /* PAGE 2 — Pure HTML/CSS Workflow & Comparison */
+    .workflow-box {
+      background: var(--surface); border: 1px solid var(--border-mid); border-radius: 10px;
+      padding: 5.5mm 5mm; margin-bottom: 7mm;
+    }
+    .wf-header {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 4.5mm;
+    }
+    .wf-header-left {
+      font-family: var(--font-mono); font-size: 8.2px; font-weight: 700;
+      letter-spacing: 0.12em; color: var(--blue); text-transform: uppercase;
+    }
+    .wf-header-right { font-size: 8.5px; color: var(--muted); }
+    .wf-row {
+      display: grid; grid-template-columns: 1fr 16px 1fr 16px 1fr 16px 1fr;
+      align-items: stretch; gap: 4px;
+    }
+    .wf-arrow {
+      display: flex; align-items: center; justify-content: center; color: #2563eb;
+    }
+    .wf-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 8px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .wf-card.dark { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .wf-top-bar { height: 4px; background: var(--navy); }
+    .wf-top-bar.blue { background: var(--blue); }
+    .wf-top-bar.emerald { background: var(--emerald-bar); }
+    .wf-body { padding: 10px 9px 11px; }
+    .wf-num {
+      display: inline-block; font-family: var(--font-mono); font-size: 8.5px; font-weight: 700;
+      padding: 2px 7px; border-radius: 4px; background: var(--navy); color: #fff; margin-bottom: 8px;
+    }
+    .wf-num.blue { background: var(--blue); }
+    .wf-num.emerald { background: var(--emerald-bar); color: var(--navy); }
+    .wf-title {
+      font-family: var(--font-display); font-size: 10.5px; font-weight: 800;
+      margin: 0 0 4px; color: var(--navy); line-height: 1.2;
+    }
+    .wf-card.dark .wf-title { color: #fff; }
+    .wf-desc { font-size: 8px; line-height: 1.38; color: #475569; margin: 0; }
+    .wf-card.dark .wf-desc { color: #cbd5e1; }
+
+    /* Comparison Chart */
+    .comp-box {
+      border: 2px solid var(--navy); border-radius: 10px; overflow: hidden; margin-bottom: 7mm;
+    }
+    .comp-banner {
+      background: var(--navy); padding: 5.5mm 6.5mm; border-bottom: 4px solid var(--blue);
+    }
+    .comp-eyebrow {
+      font-family: var(--font-mono); font-size: 7.8px; font-weight: 700;
+      letter-spacing: 0.14em; color: #60a5fa; text-transform: uppercase; margin: 0 0 4px;
+    }
+    .comp-heading {
+      font-family: var(--font-display); font-size: 17px; font-weight: 800;
+      color: #fff; margin: 0; letter-spacing: -0.02em;
+    }
+    .comp-body { padding: 4mm 4.5mm 4.5mm; background: #fff; }
+    .comp-cols-head {
+      display: grid; grid-template-columns: 1.15fr 1.25fr 1.75fr; gap: 10px;
+      align-items: center; margin-bottom: 3mm; padding: 0 6px;
+    }
+    .comp-col-label {
+      font-family: var(--font-mono); font-size: 7.2px; font-weight: 700;
+      letter-spacing: 0.08em; color: #475569; text-transform: uppercase;
+    }
+    .comp-col-pill {
+      background: var(--navy); color: #6ee7b7; font-family: var(--font-mono);
+      font-size: 7.1px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+      text-align: center; padding: 5px 8px; border-radius: 5px;
+    }
+    .comp-row {
+      display: grid; grid-template-columns: 1.15fr 1.25fr 1.75fr; gap: 10px;
+      align-items: center; padding: 8px 8px; border: 1px solid var(--border);
+      border-radius: 7px; margin-bottom: 6px; background: #fff;
+    }
+    .comp-row:nth-child(even) { background: var(--surface); }
+    .comp-row:last-child { margin-bottom: 0; }
+    .comp-dim-title { font-size: 10px; font-weight: 700; color: var(--navy); margin: 0 0 2px; }
+    .comp-dim-idx { font-family: var(--font-mono); font-size: 6.8px; color: var(--muted); letter-spacing: 0.06em; }
+    .comp-trad-text { font-size: 8px; color: #64748b; margin: 0 0 5px; line-height: 1.28; }
+    .bar-track { height: 8px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+    .bar-fill-trad { height: 100%; border-radius: 999px; background: #94a3b8; }
+    .comp-tech-cell {
+      background: var(--blue-soft); border: 1px solid var(--blue-border);
+      border-radius: 6px; padding: 6.5px 9px;
+    }
+    .comp-tech-text { font-size: 8.2px; font-weight: 700; color: var(--navy); margin: 0 0 5px; line-height: 1.28; }
+    .comp-tech-bar-row { display: flex; align-items: center; gap: 7px; }
+    .comp-tech-bar-row .bar-track { flex: 1; background: #dbeafe; }
+    .bar-fill-tech { height: 100%; border-radius: 999px; background: var(--blue); }
+    .comp-pct { font-family: var(--font-mono); font-size: 8.5px; font-weight: 700; color: var(--blue); }
+
+    .outcome-box {
+      margin-top: auto; padding: 4.5mm 5.5mm;
+      background: #ecfdf5; border: 1px solid #a7f3d0; border-left: 4px solid var(--emerald-bar);
+      border-radius: 5px; font-size: 9.8px; line-height: 1.5; color: var(--navy);
+    }
+    .outcome-box strong { color: var(--emerald); }
+
+    /* PAGE 3 */
+    .dash-frame {
+      border: 2px solid var(--navy); border-radius: 8px; overflow: hidden; background: #fff;
+      margin-bottom: 6mm;
+    }
+    .dash-frame img { width: 100%; height: auto; display: block; }
+    .dash-caption {
+      background: var(--surface); border-top: 1px solid var(--border); padding: 6px 12px;
+      font-size: 8.1px; font-style: italic; color: var(--muted); text-align: center;
+    }
+
+    .upcoming-box {
+      background: var(--amber-bg); border: 1px solid var(--amber-light);
+      border-left: 4.5px solid var(--amber-border); border-radius: 6px; overflow: hidden;
+      margin-bottom: 5.5mm;
+    }
+    .upcoming-head {
+      background: var(--amber-head); border-bottom: 1px solid var(--amber-light);
+      padding: 8px 13px;
+    }
+    .upcoming-eyebrow {
+      font-family: var(--font-mono); font-size: 7.8px; font-weight: 700;
+      letter-spacing: 0.08em; color: var(--amber-text); margin: 0 0 2px;
+    }
+    .upcoming-note { font-size: 7.9px; color: var(--amber-body); margin: 0; line-height: 1.35; }
+    .upcoming-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 12px; padding: 10px 13px; }
+    .up-item-title { font-size: 8.9px; font-weight: 700; color: var(--amber-body); margin: 0 0 2px; }
+    .up-item-desc { font-size: 7.6px; color: var(--amber-text); margin: 0; line-height: 1.3; }
+
+    .full-box {
+      background: var(--blue-soft); border: 1px solid var(--blue-border);
+      border-left: 4.5px solid var(--blue); border-radius: 6px; padding: 11px 14px;
+      margin-bottom: 5.5mm;
+    }
+    .full-box-eyebrow {
+      font-family: var(--font-mono); font-size: 8px; font-weight: 700;
+      color: var(--blue); letter-spacing: 0.08em; margin: 0 0 4px;
+    }
+    .full-box-text { font-size: 9px; line-height: 1.45; color: var(--navy); margin: 0; }
+
+    .sec-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--border-mid); border-radius: 6px; background: var(--surface);
+      overflow: hidden; margin-bottom: 5.5mm;
+    }
+    .sec-strip-cell {
+      padding: 8px 6px; text-align: center; border-right: 1px solid var(--border);
+    }
+    .sec-strip-cell:last-child { border-right: 0; }
+    .sec-strip-cell strong {
+      display: block; font-family: var(--font-mono); font-size: 7.3px; font-weight: 700;
+      color: var(--navy); margin-bottom: 2px;
+    }
+    .sec-strip-cell span { display: block; font-size: 7px; color: var(--muted); }
+
+    .creds-card {
+      margin-top: auto;
+      display: grid; grid-template-columns: 1.85fr 1fr; border-radius: 7px; overflow: hidden;
+    }
+    .creds-left { background: var(--navy); color: #fff; padding: 14px 16px; }
+    .creds-brand { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .creds-brand svg { width: 28px; height: 14px; fill: #fff; }
+    .creds-brand span {
+      font-family: var(--font-mono); font-size: 7.3px; font-weight: 700;
+      letter-spacing: 0.12em; color: #93c5fd; text-transform: uppercase;
+    }
+    .creds-left h3 { font-family: var(--font-display); font-size: 14.5px; font-weight: 800; margin: 0 0 2px; }
+    .creds-reg { font-family: var(--font-mono); font-size: 7.4px; color: #94a3b8; margin: 0 0 7px; }
+    .creds-desc { font-size: 8.5px; line-height: 1.44; color: #cbd5e1; margin: 0 0 8px; }
+    .creds-stats { font-family: var(--font-mono); font-size: 7.6px; font-weight: 700; color: #6ee7b7; }
+    .creds-right {
+      background: var(--navy-mid); color: #cbd5e1; padding: 14px 15px;
+      border-left: 3px solid var(--blue); display: flex; flex-direction: column; justify-content: center; gap: 4px;
+    }
+    .creds-right-label {
+      font-family: var(--font-mono); font-size: 7px; font-weight: 700;
+      letter-spacing: 0.12em; color: #93c5fd; text-transform: uppercase;
+    }
+    .creds-right-url { font-family: var(--font-mono); font-size: 7.8px; font-weight: 700; color: #fff; margin-bottom: 5px; word-break: break-all; }
+    .creds-right-line { font-size: 8.2px; color: #e2e8f0; }
+
+    .p3-disclaimer {
+      margin-top: 8px; font-size: 6.8px; line-height: 1.38; color: var(--muted); text-align: center;
+    }
+
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      html, body {
+        width: 210mm !important; background: #fff !important;
+        -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+      }
+      .toolbar { display: none !important; }
+      .desk { padding: 0 !important; gap: 0 !important; display: block !important; }
+      .sheet {
+        box-shadow: none !important; margin: 0 !important;
+        width: 210mm !important; height: 297mm !important;
+        page-break-after: always; break-after: page;
+      }
+      .sheet:last-of-type {
+        page-break-after: avoid !important; break-after: avoid !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div style="display:flex;align-items:center;gap:10px">
+      <a href="/admin/certificates" class="btn-ghost">← Dashboard</a>
+      {cert && (
+        <a href={`/admin/certificates/${encodeURIComponent(cert.certificateId)}/print`} class="btn-ghost">
+          1-Page Certificate PDF
+        </a>
+      )}
+    </div>
+    <span class="toolbar-note">3-Page A4 Portrait · Save as PDF for crisp vector graphics</span>
+    {cert && (
+      <button type="button" class="btn-primary" onclick="window.print()">
+        Print / Save 3-Page PDF
+      </button>
+    )}
+  </div>
+
+  <div class="desk">
+    {!cert ? (
+      <p style="color:#a1a1aa;padding:60px">Certificate not found.</p>
+    ) : (
+      <>
+        <!-- PAGE 1: Executive Assurance & Active Operational Controls -->
+        <article class="sheet">
+          <header class="masthead">
+            <div class="mh-left">
+              <div class="mh-brand">
+                <svg viewBox="0 0 382.27 196.86" aria-hidden="true">
+                  <path d="M111.3,27.79c-27.74-5.6-51.62,10.28-53.46,11.54-3.11,2.13-25.46,18-30.39,47.55-5.09,30.54,10.46,63.35,37.71,77.38,23,11.87,46.17,6,51.77,4.5,16.24-4.38,29.9-17.24,56.55-42.77,21.63-20.72,40.24-40.52,40.24-40.52C233,65,247.7,47.7,265.49,45.52a65.83,65.83,0,0,1,20.82,1.12,57.74,57.74,0,0,1,14.92,5.91,95.81,95.81,0,0,0-25.33,11c-4.56,2.83-9,6.14-16.32,12.67a281.26,281.26,0,0,0-26.16,26.73s-15,17.61-40,41.83c-28.51,27.68-44.23,42.57-69.78,49.05a99.84,99.84,0,0,1-37.14,2.25c-10.48-1.35-42.2-7.17-65.28-36C-3.67,128.87-.18,93.74.63,87,4.49,54.76,24.47,24.34,55,9.78c29.29-13.95,56.85-7.86,67-5.62a105.64,105.64,0,0,1,36.58,17.72c3.53,2.66,10.14,8.08,11.82,16.32.88,4.33-.18,6.59-.56,7.32-2.25,4.24-8,5.65-11.82,5.62-8.45,0-11.9-7.11-21.67-13.78C127,31,118,29.13,111.3,27.79Z" />
+                  <path d="M272.19,169.27c27.83,5.11,51.44-11.18,53.25-12.47,3.08-2.19,25.15-18.43,29.56-48.07C359.56,78.1,343.43,45.57,316,32c-23.26-11.47-46.27-5.2-51.84-3.6-16.17,4.66-29.6,17.75-55.8,43.75-21.27,21.1-39.53,41.21-39.53,41.21-18.91,20.84-33.31,38.36-51.06,40.85a65.71,65.71,0,0,1-20.84-.76,57.39,57.39,0,0,1-15-5.64A95.82,95.82,0,0,0,107,136.41c4.51-2.9,8.93-6.29,16.1-12.94a282,282,0,0,0,25.7-27.19S163.49,78.41,188,53.76c28-28.17,43.48-43.33,68.91-50.26A100,100,0,0,1,294,.6c10.51,1.17,42.32,6.43,65.9,34.87,25.47,30.73,22.6,65.92,21.91,72.69-3.3,32.28-22.75,63.05-53.05,78.13-29,14.46-56.7,8.85-66.85,6.8A105.87,105.87,0,0,1,225,176c-3.57-2.59-10.28-7.9-12.1-16.11-1-4.31.07-6.59.44-7.32,2.18-4.29,7.9-5.79,11.72-5.84,8.44-.1,12,6.91,21.9,13.41C256.47,166.38,265.52,168,272.19,169.27Z" />
+                </svg>
+                <span>TechSeed Lanka · Technology Assurance</span>
+              </div>
+              <h1 class="mh-title">Technology Assurance Overview</h1>
+              <p class="mh-client">Prepared for {cert.clientName}</p>
+            </div>
+
+            {cert.clientLogoBase64 && (
+              <div class="mh-logo-box">
+                <img src={cert.clientLogoBase64} alt={`${cert.clientName} logo`} />
+              </div>
+            )}
+
+            <div class="mh-right">
+              <div class="mh-label">Credential Serial</div>
+              <div class="mh-id">{cert.certificateId}</div>
+              <div class="mh-tier">
+                <span class="dot"></span>
+                <span>{cert.tier}</span>
+              </div>
+            </div>
+          </header>
+
+          <section class="exec-box">
+            <p class="exec-eyebrow">Executive Summary</p>
+            <p class="exec-text">
+              Choosing <strong>{cert.clientName}</strong> provides your organization with verifiable,
+              technology-backed operational governance across {cert.industry.toLowerCase()}. Every deployed
+              capability listed below operates on TechSeed&rsquo;s verified digital platform — delivering transparent
+              shift capture, structured management approval controls, and audit-ready records with no extra
+              administrative burden for your team.
+            </p>
+            {cert.customNote && <p class="exec-note">Scope Note: {cert.customNote}</p>}
+          </section>
+
+          <section class="safeguards-wrap">
+            <div class="sg-head">
+              <span>✓ ACTIVE &amp; VERIFIED OPERATIONAL SAFEGUARDS</span>
+              <span class="cnt">{active.length} Deployed Module{active.length === 1 ? '' : 's'}</span>
+            </div>
+            <div class:list={['sg-grid', isDense && 'dense']}>
+              {active.map((cap) => (
+                <div class="sg-card">
+                  <p class="sg-title"><span class="chk">✓</span>{cap.name}</p>
+                  <p class="sg-desc">{cap.desc}</p>
+                  <span class="sg-tag">{cap.tag}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <div class="qr-strip">
+            <div class="qr-strip-inner">
+              <div class="qr-wrap" set:html={qrSvg} />
+              <div class="qr-info">
+                <p class="qr-info-eyebrow">Live Credential Verification</p>
+                <p class="qr-info-text">
+                  Scan this QR code to confirm real-time verification status, active module scope, and renewal
+                  validity directly on TechSeed Lanka&rsquo;s official registry.
+                </p>
+                <div class="qr-info-url">{shortVerifyUrl}</div>
+              </div>
+              <div class="qr-dates">
+                <div>
+                  <span class="qr-date-label">Issued Date</span>
+                  <span class="qr-date-val">{cert.issuedDate}</span>
+                </div>
+                <div>
+                  <span class="qr-date-label">Valid Through</span>
+                  <span class="qr-date-val">{cert.validUntil}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PAGE 2: Accountability Workflow & Enlarged Comparison -->
+        <article class="sheet">
+          <div class="mini-header">
+            <span class="mini-header-left">Page 02 · Operational Accountability &amp; Advantage</span>
+            <span class="mini-header-id">{cert.certificateId}</span>
+          </div>
+
+          <h2 class="sec-title">How Verified Operational Control Works</h2>
+          <p class="sec-sub">
+            Rather than relying on handwritten registers reviewed weeks after the fact, every shift and inspection
+            flows through a four-stage digital control loop designed to catch exceptions in real time.
+          </p>
+
+          <section class="workflow-box">
+            <div class="wf-header">
+              <span class="wf-header-left">Digital Accountability Workflow</span>
+              <span class="wf-header-right">End-to-End Verified Control Cycle</span>
+            </div>
+
+            <div class="wf-row">
+              <div class="wf-card">
+                <div class="wf-top-bar"></div>
+                <div class="wf-body">
+                  <span class="wf-num">01</span>
+                  <h3 class="wf-title">Site Data Capture</h3>
+                  <p class="wf-desc">Digital shift attendance, biometric sync, and GPS-verified Visiting Officer site inspections.</p>
+                </div>
+              </div>
+              <div class="wf-arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="wf-card">
+                <div class="wf-top-bar blue"></div>
+                <div class="wf-body">
+                  <span class="wf-num blue">02</span>
+                  <h3 class="wf-title">Live Head Office</h3>
+                  <p class="wf-desc">Central control room monitors real-time coverage, shortages, and instant shift exceptions.</p>
+                </div>
+              </div>
+              <div class="wf-arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="wf-card">
+                <div class="wf-top-bar"></div>
+                <div class="wf-body">
+                  <span class="wf-num">03</span>
+                  <h3 class="wf-title">Approval Lock</h3>
+                  <p class="wf-desc">Multi-tier manager review locks verified shifts — preventing silent edits or billing disputes.</p>
+                </div>
+              </div>
+              <div class="wf-arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="wf-card dark">
+                <div class="wf-top-bar emerald"></div>
+                <div class="wf-body">
+                  <span class="wf-num emerald">04</span>
+                  <h3 class="wf-title">Audit-Ready</h3>
+                  <p class="wf-desc">Accurate payroll, transparent invoicing, and traceable compliance reporting on demand.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="comp-box">
+            <div class="comp-banner">
+              <p class="comp-eyebrow">Operational Assurance Comparison</p>
+              <h3 class="comp-heading">Why Choose a Technology-Enabled Service Provider</h3>
+            </div>
+            <div class="comp-body">
+              <div class="comp-cols-head">
+                <span class="comp-col-label">Evaluation Criteria</span>
+                <span class="comp-col-label">Traditional Paper-Based Firms</span>
+                <span class="comp-col-pill">{shortClientLabel} (Tech-Enabled)</span>
+              </div>
+
+              {comparisonRows.map((row) => (
+                <div class="comp-row">
+                  <div>
+                    <p class="comp-dim-title">{row.label}</p>
+                    <span class="comp-dim-idx">ASSURANCE DIMENSION {row.idx}</span>
+                  </div>
+                  <div>
+                    <p class="comp-trad-text">✕ {row.trad}</p>
+                    <div class="bar-track">
+                      <div class="bar-fill-trad" style={`width:${row.tradPct}%`}></div>
+                    </div>
+                  </div>
+                  <div class="comp-tech-cell">
+                    <p class="comp-tech-text">✓ {row.tech}</p>
+                    <div class="comp-tech-bar-row">
+                      <div class="bar-track">
+                        <div class="bar-fill-tech" style={`width:${row.techPct}%`}></div>
+                      </div>
+                      <span class="comp-pct">{row.techPct}%</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <div class="outcome-box">
+            <strong>Client Outcome:</strong> Verified presence at every contracted post, stronger deterrence, fewer
+            missed checks, rapid relief deployment on shift exceptions, and transparent monthly billing backed by
+            approved digital records.
+          </div>
+        </article>
+
+        <!-- PAGE 3: Command Dashboard, Upcoming Roadmap & TechSeed Credentials -->
+        <article class="sheet">
+          <div class="mini-header">
+            <span class="mini-header-left">Page 03 · Platform Visibility, Roadmap &amp; Credentials</span>
+            <span class="mini-header-id">{cert.certificateId}</span>
+          </div>
+
+          <h2 class="sec-title">Centralized Head Office Visibility</h2>
+          <p class="sec-sub">
+            Operations managers at {cert.clientName} monitor real-time attendance status, site coverage compliance,
+            and approval exceptions through TechSeed&rsquo;s centralized command dashboard.
+          </p>
+
+          <div class="dash-frame">
+            <img src="/assets/workforce-dashboard-doc.png" alt="TechSeed WorkForce Live Command Dashboard" />
+            <div class="dash-caption">
+              TechSeed WorkForce Live Command View — Real-time attendance tracking, shift coverage alerts, and executive oversight.
+            </div>
+          </div>
+
+          {upcoming.length > 0 ? (
+            <section class="upcoming-box">
+              <div class="upcoming-head">
+                <p class="upcoming-eyebrow">★ UPCOMING DIGITAL ENHANCEMENT · COMING SOON (PHASED ROLLOUT)</p>
+                <p class="upcoming-note">
+                  The capabilities listed below are scheduled for future activation and are NOT currently live. They
+                  are shared for transparency on the provider&rsquo;s digital modernization roadmap.
+                </p>
+              </div>
+              <div class="upcoming-grid">
+                {upcoming.map((cap) => (
+                  <div>
+                    <p class="up-item-title">◷ {cap.name} <span style="font-weight:500">({cap.tag})</span></p>
+                    <p class="up-item-desc">{cap.buyerBenefitDesc || cap.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : (
+            <section class="full-box">
+              <p class="full-box-eyebrow">✓ FULL DEPLOYED SCOPE — CONTINUOUS AUDIT READINESS</p>
+              <p class="full-box-text">
+                {cert.clientName} has activated all modules included in its assigned TechSeed Verified scope,
+                establishing unified digital oversight from field operations through head-office approvals and
+                statutory compliance reporting.
+              </p>
+            </section>
+          )}
+
+          <div class="sec-strip">
+            <div class="sec-strip-cell">
+              <strong>PDPA-ALIGNED</strong>
+              <span>SL Act No. 9 of 2022</span>
+            </div>
+            <div class="sec-strip-cell">
+              <strong>ENCRYPTED &amp; RBAC</strong>
+              <span>TLS + Role Scoping</span>
+            </div>
+            <div class="sec-strip-cell">
+              <strong>IMMUTABLE AUDITS</strong>
+              <span>User + Timestamp Logs</span>
+            </div>
+            <div class="sec-strip-cell">
+              <strong>ISOLATED DATA</strong>
+              <span>Client-Owned + Backups</span>
+            </div>
+          </div>
+
+          <footer class="creds-card">
+            <div class="creds-left">
+              <div class="creds-brand">
+                <svg viewBox="0 0 382.27 196.86" aria-hidden="true">
+                  <path d="M111.3,27.79c-27.74-5.6-51.62,10.28-53.46,11.54-3.11,2.13-25.46,18-30.39,47.55-5.09,30.54,10.46,63.35,37.71,77.38,23,11.87,46.17,6,51.77,4.5,16.24-4.38,29.9-17.24,56.55-42.77,21.63-20.72,40.24-40.52,40.24-40.52C233,65,247.7,47.7,265.49,45.52a65.83,65.83,0,0,1,20.82,1.12,57.74,57.74,0,0,1,14.92,5.91,95.81,95.81,0,0,0-25.33,11c-4.56,2.83-9,6.14-16.32,12.67a281.26,281.26,0,0,0-26.16,26.73s-15,17.61-40,41.83c-28.51,27.68-44.23,42.57-69.78,49.05a99.84,99.84,0,0,1-37.14,2.25c-10.48-1.35-42.2-7.17-65.28-36C-3.67,128.87-.18,93.74.63,87,4.49,54.76,24.47,24.34,55,9.78c29.29-13.95,56.85-7.86,67-5.62a105.64,105.64,0,0,1,36.58,17.72c3.53,2.66,10.14,8.08,11.82,16.32.88,4.33-.18,6.59-.56,7.32-2.25,4.24-8,5.65-11.82,5.62-8.45,0-11.9-7.11-21.67-13.78C127,31,118,29.13,111.3,27.79Z" />
+                  <path d="M272.19,169.27c27.83,5.11,51.44-11.18,53.25-12.47,3.08-2.19,25.15-18.43,29.56-48.07C359.56,78.1,343.43,45.57,316,32c-23.26-11.47-46.27-5.2-51.84-3.6-16.17,4.66-29.6,17.75-55.8,43.75-21.27,21.1-39.53,41.21-39.53,41.21-18.91,20.84-33.31,38.36-51.06,40.85a65.71,65.71,0,0,1-20.84-.76,57.39,57.39,0,0,1-15-5.64A95.82,95.82,0,0,0,107,136.41c4.51-2.9,8.93-6.29,16.1-12.94a282,282,0,0,0,25.7-27.19S163.49,78.41,188,53.76c28-28.17,43.48-43.33,68.91-50.26A100,100,0,0,1,294,.6c10.51,1.17,42.32,6.43,65.9,34.87,25.47,30.73,22.6,65.92,21.91,72.69-3.3,32.28-22.75,63.05-53.05,78.13-29,14.46-56.7,8.85-66.85,6.8A105.87,105.87,0,0,1,225,176c-3.57-2.59-10.28-7.9-12.1-16.11-1-4.31.07-6.59.44-7.32,2.18-4.29,7.9-5.79,11.72-5.84,8.44-.1,12,6.91,21.9,13.41C256.47,166.38,265.52,168,272.19,169.27Z" />
+                </svg>
+                <span>About the Technology Partner</span>
+              </div>
+              <h3>{COMPANY_LEGAL_NAME}</h3>
+              <p class="creds-reg">Company Reg. No: {COMPANY_REG_NO} · Sri Lanka</p>
+              <p class="creds-desc">
+                Engineering custom software and enterprise workforce, payroll, patrol, and inventory platforms for
+                Sri Lankan SMEs and enterprises since 2015.
+              </p>
+              <p class="creds-stats">11+ Years Experience · 70+ Projects Delivered · 50+ Client Organizations</p>
+            </div>
+            <div class="creds-right">
+              <span class="creds-right-label">Verify Online</span>
+              <span class="creds-right-url">{shortVerifyUrl}</span>
+              <span class="creds-right-line">hello@techseed.lk</span>
+              <span class="creds-right-line">+94 77 240 51 77</span>
+              <span class="creds-right-line" style="color:#93c5fd">https://techseed.lk</span>
+            </div>
+          </footer>
+
+          <p class="p3-disclaimer">
+            <strong>Attestation Scope Notice:</strong>{' '}
+            {hasNamedSignatory
+              ? `Issued under credential ${cert.certificateId} (${cert.issuedDate} to ${cert.validUntil}) by ${cert.signatoryName.trim()} (${cert.signatoryTitle}), ${COMPANY_LEGAL_NAME} (Reg. No: ${COMPANY_REG_NO}).`
+              : `Issued electronically under credential ${cert.certificateId} (${cert.issuedDate} to ${cert.validUntil}) by ${COMPANY_LEGAL_NAME} (Reg. No: ${COMPANY_REG_NO}).`}{' '}
+            TechSeed Lanka verifies active software licensing and digital operational capability as of inspection
+            time and does not certify physical guarding performance, statutory personnel licensing, or assume
+            third-party service liability.
+          </p>
+        </article>
+      </>
+    )}
+  </div>
+</body>
+</html>

@@ -232,8 +232,8 @@ const hasNamedSignatory = Boolean(cert?.signatoryName && cert.signatoryName.trim
     <div style="display:flex;align-items:center;gap:10px">
       <a href="/admin/certificates" class="btn-ghost">← Dashboard</a>
       {cert && (
-        <a href={`/api/admin/certificates/${encodeURIComponent(cert.certificateId)}/docx`} class="btn-ghost">
-          Download 3-Page .docx
+        <a href={`/admin/certificates/${encodeURIComponent(cert.certificateId)}/proposal`} class="btn-ghost">
+          3-Page Proposal PDF
         </a>
       )}
     </div>

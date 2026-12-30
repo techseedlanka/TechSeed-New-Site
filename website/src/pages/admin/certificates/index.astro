@@ -232,11 +232,11 @@ const stats = {
                           PDF
                         </a>
                         <a
-                          href={`/api/admin/certificates/${encodeURIComponent(item.certificateId)}/docx`}
+                          href={`/admin/certificates/${encodeURIComponent(item.certificateId)}/proposal`}
                           class="px-2.5 py-1.5 rounded-md bg-white/[0.05] hover:bg-white/[0.12] border border-white/10 text-xs font-medium text-zinc-200 transition-colors"
-                          title="Download 3-Page Detailed Proposal Pack (.docx)"
+                          title="Open 3-Page Print/PDF Proposal Pack"
                         >
-                          .docx
+                          Proposal
                         </a>
                         {item.source === 'mysql' && (
                           <button
