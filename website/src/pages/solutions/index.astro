@@ -5,7 +5,7 @@ import Layout from '../../layouts/Layout.astro';
 import CtaSection from '../../components/CtaSection.astro';
 import { getProductLogo } from '../../utils/productLogos';
 
-const techSeedPosLogo = getProductLogo('TechSeedPos.png');
+const seedPointLogo = getProductLogo('SeedPointLogo.png');
 
 const title = "Software Solutions — Custom Engineering, Payroll & POS";
 const description = "Explore TechSeed Lanka's custom software engineering and ready-made business software — Payroll & HR, Field Operations, Inventory, Patrol Monitoring, Restaurant & Retail POS, and Web Development.";
@@ -174,10 +174,10 @@ const faqSchema = {
           >
             <div>
               <div class="flex items-center justify-between gap-2 mb-5">
-                {(product.data.logo ?? (product.id === 'retail-pos' ? techSeedPosLogo : undefined)) ? (
+                {(product.data.logo ?? (product.id === 'retail-pos' ? seedPointLogo : undefined)) ? (
                   <div class="shrink-0" transition:name={`product-logo-${product.id}`}>
                     <Image
-                      src={(product.data.logo ?? techSeedPosLogo)!}
+                      src={(product.data.logo ?? seedPointLogo)!}
                       alt={product.data.logoAlt || `${product.data.title} logo`}
                       width={40}
                       height={40}

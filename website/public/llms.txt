@@ -12,7 +12,7 @@
 - [SupplyMaster (Procurement & Inventory)](https://techseed.lk/solutions/supplymaster): PayMaster ecosystem app featuring 3-level PO approvals, SSCL/VAT purchasing, GRN/SRN gatekeeping, uniform loans (outbox payroll deductions), barrack/site issuance, and month-end period locks.
 - [PointGuard (Guard Patrol App)](https://techseed.lk/solutions/pointguard): Standalone GPS & QR checkpoint patrolling and monitoring platform with checklists, proactive missed-punch alerts, escalations, and a live Client Portal.
 - [DineStream (Restaurant POS)](https://techseed.lk/solutions/restaurant-pos): Commercial restaurant POS with 6 independent pricing channels (Dine-In, Takeaway, Delivery, BYOB, PickMe, Uber Eats), locked KOT/BOT printing, Bain-Marie portion control, and 4-tab Dual-COGS P&L.
-- [TechSeed POS (Retail & Grocery POS)](https://techseed.lk/solutions/retail-pos): Fast retail POS tuned for 4 GB RAM Windows PCs with 50,000+ SKU sub-100ms billing, English & 203-DPI Sinhala thermal receipts, pack auto-break WAC, mobile billing, web back-office, cloud multi-branch sync, and pharmacy FEFO mode.
+- [SeedPoint (Retail & Grocery POS)](https://techseed.lk/solutions/retail-pos): Fast retail POS tuned for 4 GB RAM Windows PCs with 50,000+ SKU sub-100ms billing, English & 203-DPI Sinhala thermal receipts, pack auto-break WAC, mobile billing, web back-office, cloud multi-branch sync, and pharmacy FEFO mode.
 
 ## Proof, Guides & Company
 - [All Solutions](https://techseed.lk/solutions)

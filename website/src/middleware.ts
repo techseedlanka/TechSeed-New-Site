@@ -23,7 +23,7 @@ We engineer tailored software and digital transformation systems for Sri Lankan 
 - **SupplyMaster** (3-level PO approvals, GRN/SRN, uniform loans & inventory): https://techseed.lk/solutions/supplymaster
 - **PointGuard** (Standalone GPS & QR guard patrol monitoring & Client Portal): https://techseed.lk/solutions/pointguard
 - **DineStream** (Commercial 6-channel Restaurant POS, KOT/BOT, Bain-Marie & 4-tab P&L): https://techseed.lk/solutions/restaurant-pos
-- **TechSeed POS** (Fast 4 GB RAM Retail POS, EN/SI receipts, pack auto-break, mobile/cloud & pharmacy FEFO): https://techseed.lk/solutions/retail-pos
+- **SeedPoint** (Fast 4 GB RAM Retail POS, EN/SI receipts, pack auto-break, mobile/cloud & pharmacy FEFO): https://techseed.lk/solutions/retail-pos
 
 ## Explore More
 - **Solutions Overview:** https://techseed.lk/solutions

@@ -7,7 +7,7 @@ isActive: true
 ---
 ## About the Role
 
-We are looking for a **Senior Full Stack Engineer** to join TechSeed Lanka's core engineering team. Since 2015, we have built custom software and connected business platforms—including **PayMaster**, **WorkForce**, **SupplyMaster**, **PointGuard**, **DineStream**, and **TechSeed POS**—powering daily operations for 50+ businesses across Sri Lanka and overseas.
+We are looking for a **Senior Full Stack Engineer** to join TechSeed Lanka's core engineering team. Since 2015, we have built custom software and connected business platforms—including **PayMaster**, **WorkForce**, **SupplyMaster**, **PointGuard**, **DineStream**, and **SeedPoint**—powering daily operations for 50+ businesses across Sri Lanka and overseas.
 
 In this role, you will own features end-to-end: from understanding real client workflows and designing database schemas to shipping fast, dependable interfaces and APIs that run smoothly in production.
 

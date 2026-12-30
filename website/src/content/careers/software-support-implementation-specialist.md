@@ -7,7 +7,7 @@ isActive: true
 ---
 ## About the Role
 
-We are looking for a **Client Success & Application Support Executive** to be the trusted first point of contact for TechSeed Lanka's clients. Our software—including **PayMaster**, **WorkForce**, **SupplyMaster**, **PointGuard**, **DineStream**, and **TechSeed POS**—runs daily payroll, inventory, patrol, and point-of-sale operations for 50+ Sri Lankan and regional businesses.
+We are looking for a **Client Success & Application Support Executive** to be the trusted first point of contact for TechSeed Lanka's clients. Our software—including **PayMaster**, **WorkForce**, **SupplyMaster**, **PointGuard**, **DineStream**, and **SeedPoint**—runs daily payroll, inventory, patrol, and point-of-sale operations for 50+ Sri Lankan and regional businesses.
 
 In this role, you will guide clients through onboarding, resolve day-to-day operational questions smoothly, and work hand-in-hand with our engineering team to keep every client running without interruption.
 

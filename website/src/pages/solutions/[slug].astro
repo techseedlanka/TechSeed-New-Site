@@ -7,7 +7,7 @@ import Layout from '../../layouts/Layout.astro';
 import CtaSection from '../../components/CtaSection.astro';
 import { getProductLogo } from '../../utils/productLogos';
 
-const techSeedPosLogo = getProductLogo('TechSeedPos.png');
+const seedPointLogo = getProductLogo('SeedPointLogo.png');
 
 export async function getStaticPaths() {
   const services = await getCollection('services');
@@ -280,9 +280,9 @@ if (service.data.faqs && service.data.faqs.length > 0) {
             class="group p-5 rounded-xl border border-white/10 bg-[#111111]/90 hover:border-white/25 hover:bg-[#15161A] transition-all flex flex-col justify-between"
           >
             <div>
-              {(other.data.logo ?? (other.id === 'retail-pos' ? techSeedPosLogo : undefined)) ? (
+              {(other.data.logo ?? (other.id === 'retail-pos' ? seedPointLogo : undefined)) ? (
                 <Image
-                  src={(other.data.logo ?? techSeedPosLogo)!}
+                  src={(other.data.logo ?? seedPointLogo)!}
                   alt={other.data.logoAlt || `${other.data.title} logo`}
                   width={36}
                   height={36}

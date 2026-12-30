@@ -9,7 +9,7 @@ isActive: true
 
 We are hiring a **Business Development Executive** to drive B2B growth for TechSeed Lanka. This is a corporate sales-focused role, ideal for a confident communicator who enjoys building relationships with business leaders and converting prospects into long-term clients.
 
-You will represent our custom software engineering services and ready-made business software suite—including **PayMaster**, **WorkForce**, **SupplyMaster**, **PointGuard**, **DineStream**, and **TechSeed POS**—directly to decision-makers across Sri Lanka.
+You will represent our custom software engineering services and ready-made business software suite—including **PayMaster**, **WorkForce**, **SupplyMaster**, **PointGuard**, **DineStream**, and **SeedPoint**—directly to decision-makers across Sri Lanka.
 
 ## Key Responsibilities
 

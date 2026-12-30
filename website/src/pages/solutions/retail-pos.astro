@@ -7,11 +7,11 @@ import Layout from '../../layouts/Layout.astro';
 import CtaSection from '../../components/CtaSection.astro';
 import { getProductLogo } from '../../utils/productLogos';
 
-const techSeedPosLogo = getProductLogo('TechSeedPos.png');
+const seedPointLogo = getProductLogo('SeedPointLogo.png');
 
-const title = "TechSeed POS — Retail, Grocery & Supermarket POS";
+const title = "SeedPoint — Retail, Grocery & Supermarket POS Software Sri Lanka";
 const description = "Ultra-fast Sri Lankan retail POS engineered for 4 GB RAM Windows PCs with English & Sinhala thermal receipts, pack auto-break, barcode & touch checkout, mobile billing, web back-office, cloud multi-branch sync, and pharmacy FEFO mode.";
-const aeoSummary = "TechSeed POS is an ultra-fast retail, grocery, mini-mart, supermarket, and pharmacy POS engineered to run smoothly even on 4 GB RAM Windows 10/11 PCs. It delivers keyboard-first and touchscreen billing for 50,000+ items, English and 203-DPI Sinhala thermal receipts, pack mapping with auto-break and weighted average costing, offline-first LAN and cloud multi-branch sync, mobile billing and owner apps, web back-office management, and FEFO batch/expiry pharmacy control.";
+const aeoSummary = "SeedPoint by TechSeed is an ultra-fast retail, grocery, mini-mart, supermarket, and pharmacy POS engineered to run smoothly even on 4 GB RAM Windows 10/11 PCs. It delivers keyboard-first and touchscreen billing for 50,000+ items, English and 203-DPI Sinhala thermal receipts, pack mapping with auto-break and weighted average costing, offline-first LAN and cloud multi-branch sync, mobile billing and owner apps, web back-office management, and FEFO batch/expiry pharmacy control.";
 
 const coreModules = [
   {
@@ -210,11 +210,11 @@ const accordions = [
 
 const faqs = [
   {
-    q: "Will TechSeed POS run smoothly on older 4 GB RAM shop PCs?",
-    a: "Yes. TechSeed POS is engineered as a lightweight desktop system with a bundled 64-bit Windows installer tuned specifically for 4 GB RAM Windows 10/11 computers, delivering sub-100ms billing search across 50,000+ SKUs."
+    q: "Will SeedPoint run smoothly on older 4 GB RAM shop PCs?",
+    a: "Yes. SeedPoint is engineered as a lightweight desktop system with a bundled 64-bit Windows installer tuned specifically for 4 GB RAM Windows 10/11 computers, delivering sub-100ms billing search across 50,000+ SKUs."
   },
   {
-    q: "Does TechSeed POS print Sinhala thermal receipts and savings totals?",
+    q: "Does SeedPoint print Sinhala thermal receipts and savings totals?",
     a: "Yes. It uses fast native ESC/POS text mode for English receipts and automatic 203-DPI raster printing for Sinhala receipts and shop logos on both 80mm and 58mm printers, including an MRP & Total Savings template displaying \"YOU SAVED / ඔබ ඉතිරි කළ මුදල\"."
   },
   {
@@ -226,12 +226,12 @@ const faqs = [
     a: "Yes. Multi-counter shops sync locally over your LAN using real-time SSE + fallback polling, and cloud-connected branches use offline outbox queuing with zero duplicate bills. Active draft bills also survive sudden power cuts, and idempotent payment processing prevents double charges."
   },
   {
-    q: "Does TechSeed POS support pharmacies, supermarkets, and mobile billing?",
+    q: "Does SeedPoint support pharmacies, supermarkets, and mobile billing?",
     a: "Yes. Pharmacy Mode handles batch/expiry capture on GRN, automatic FEFO (First-Expired, First-Out) dispensing, near-expiry alerts, and batch-level MRP. Mobile POS apps (Android/iOS) support camera barcode scanning, Bluetooth printing, LankaQR, aisle queue-busting, and live owner dashboards."
   },
   {
     q: "How are database backups and multi-branch pricing managed?",
-    a: "TechSeed POS creates scheduled and one-click pure-JDBC .sql.gz backups with SHA-256 verification and automatic pre-restore snapshots. Through the Web Back-Office Portal, Head Office manages global item catalogs and pushes branch-specific price overrides and inter-branch stock transfers."
+    a: "SeedPoint creates scheduled and one-click pure-JDBC .sql.gz backups with SHA-256 verification and automatic pre-restore snapshots. Through the Web Back-Office Portal, Head Office manages global item catalogs and pushes branch-specific price overrides and inter-branch stock transfers."
   }
 ];
 
@@ -247,7 +247,7 @@ const schemas = [
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "TechSeed POS",
+    "name": "TechSeed SeedPoint",
     "description": description,
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Windows 10/11 (4 GB RAM+), Android, iOS, Web Back-Office",
@@ -303,22 +303,22 @@ const schemas = [
       <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 font-mono text-[10.5px] uppercase tracking-wider text-text-muted mb-7">
         <a href="/solutions" class="hover:text-white transition-colors">Solutions</a>
         <span aria-hidden="true">/</span>
-        <span class="text-zinc-300">TechSeed POS</span>
+        <span class="text-zinc-300">SeedPoint</span>
       </nav>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
         <!-- Left Column -->
         <div class="lg:col-span-7">
-          <!-- Official TechSeed POS Logo Lockup (auto-picks TechSeedPos.png when added) -->
+          <!-- Official SeedPoint Logo Lockup -->
           <div class="inline-flex flex-wrap items-center gap-3 mb-6 p-2 pr-4 rounded-2xl border border-white/10 bg-[#111111]/90">
-            <div transition:name="product-logo-retail-pos" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white/[0.04] border border-white/10 p-1.5 flex items-center justify-center shrink-0">
-              {techSeedPosLogo ? (
+            <div transition:name="product-logo-retail-pos" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden border border-white/15 flex items-center justify-center shrink-0">
+              {seedPointLogo ? (
                 <Image
-                  src={techSeedPosLogo}
-                  alt="TechSeed POS official logo"
-                  width={44}
-                  height={44}
+                  src={seedPointLogo}
+                  alt="SeedPoint official logo"
+                  width={48}
+                  height={48}
                   densities={[1, 2, 3]}
                   format="png"
                   loading="eager"
@@ -333,7 +333,7 @@ const schemas = [
               )}
             </div>
             <div>
-              <div class="text-sm sm:text-base font-bold tracking-[-0.02em] text-white leading-tight">TechSeed POS</div>
+              <div class="text-sm sm:text-base font-bold tracking-[-0.02em] text-white leading-tight">SeedPoint</div>
               <div class="font-mono text-[10px] uppercase tracking-wider text-blue-400 mt-0.5">Retail, Grocery &amp; Supermarket POS</div>
             </div>
           </div>
@@ -394,9 +394,9 @@ const schemas = [
             <!-- Preview Frame Header -->
             <div class="flex items-center justify-between gap-2 pb-3.5 mb-4 border-b border-white/10">
               <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-6.5 h-6.5 rounded-md bg-white/[0.06] border border-white/10 p-1 flex items-center justify-center shrink-0">
-                  {techSeedPosLogo ? (
-                    <Image src={techSeedPosLogo} alt="" width={20} height={20} densities={[1, 2, 3]} format="png" class="w-full h-full object-contain" />
+                <div class="w-6.5 h-6.5 rounded-md overflow-hidden border border-white/15 flex items-center justify-center shrink-0">
+                  {seedPointLogo ? (
+                    <Image src={seedPointLogo} alt="" width={26} height={26} densities={[1, 2, 3]} format="png" class="w-full h-full object-contain" />
                   ) : (
                     <svg class="w-3.5 h-3.5 text-zinc-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
@@ -416,7 +416,7 @@ const schemas = [
             <div
               class="bg-[#F8F8F6] text-zinc-900 rounded-xl p-4 sm:p-5 font-mono text-[11px] leading-snug border border-white/20 tabular-nums shadow-[0_12px_30px_rgba(0,0,0,0.35)]"
               role="img"
-              aria-label="Sample 80mm bilingual English and Sinhala thermal receipt printed by TechSeed POS showing split Cash and LankaQR payment and LKR 200.00 total savings"
+              aria-label="Sample 80mm bilingual English and Sinhala thermal receipt printed by SeedPoint showing split Cash and LankaQR payment and LKR 200.00 total savings"
             >
               <!-- Shop Header -->
               <div class="text-center pb-3 mb-2.5 border-b border-dashed border-zinc-400">
@@ -528,7 +528,7 @@ const schemas = [
               </div>
 
               <div class="text-center text-[9px] text-zinc-500 tracking-wide">
-                INV-2026-04819 · TechSeed POS
+                INV-2026-04819 · SeedPoint
               </div>
             </div>
 
@@ -560,13 +560,13 @@ const schemas = [
           Everything a Modern Sri Lankan Store Needs
         </h2>
         <p class="text-sm text-text-secondary">
-          Tap any area below to explore TechSeed POS across checkout, inventory, pricing, mobile, and multi-branch operations.
+          Tap any area below to explore SeedPoint across checkout, inventory, pricing, mobile, and multi-branch operations.
         </p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start" data-tp-explorer>
         <!-- Mobile 2x2 Grid / Desktop Vertical Rail -->
-        <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-2.5" role="tablist" aria-label="TechSeed POS core modules">
+        <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-2.5" role="tablist" aria-label="SeedPoint core modules">
           {coreModules.map((mod, idx) => (
             <button
               type="button"
@@ -598,7 +598,7 @@ const schemas = [
               <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10">
                 <span class="font-mono text-[10.5px] uppercase tracking-widest text-blue-400">Module {mod.num}</span>
                 <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400 border border-white/10 bg-white/[0.03] px-2.5 py-0.5 rounded-full">
-                  TechSeed POS
+                  SeedPoint
                 </span>
               </div>
 
@@ -760,7 +760,7 @@ const schemas = [
 <script>
   let tpController: AbortController | null = null;
 
-  const initTechSeedPosExplorer = () => {
+  const initSeedPointExplorer = () => {
     if (tpController) tpController.abort();
     const explorer = document.querySelector('[data-tp-explorer]');
     if (!explorer) return;
@@ -800,7 +800,7 @@ const schemas = [
     });
   };
 
-  document.addEventListener('astro:page-load', initTechSeedPosExplorer);
+  document.addEventListener('astro:page-load', initSeedPointExplorer);
   document.addEventListener('astro:before-swap', () => {
     if (tpController) {
       tpController.abort();
